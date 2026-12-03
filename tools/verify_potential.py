@@ -78,7 +78,7 @@ def carries(a, b):
 Phi = lambda x: A * bin(x).count("1") + h[x % m]
 random.seed(19)
 pairs = [(a, b) for a in range(1, 256) for b in range(a, 256)]
-pairs += [(random.getrandbits(random.randint(1, 48)) | 1, random.getrandbits(random.randint(1, 48)) | 1) for _ in range(100000)]
+pairs += [(random.getrandbits(random.randint(1, 48)) or 1, random.getrandbits(random.randint(1, 48)) or 1) for _ in range(100000)]
 for a, b in pairs:
     c = carries(a, b)
     assert c <= Phi(a) + Phi(b) - Phi(a + b + c) + K, (a, b)

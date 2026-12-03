@@ -6,7 +6,7 @@ Taxed arithmetic: the operation a ⊕ b = a + b + (binary carries), and the sets
 
 ## Current state
 
-- `THEOREMS.md`: Theorems 1 and 2, Corollaries 3 and 4 (refereed once by an AI reviewer); Proposition 5 and Corollary 6, added 2026-12-03, refereed once by an AI reviewer the same day (`review/check_prop5.py`); Proposition 7 (λ ≤ 4), added and refereed 2026-12-03 (`review/check_prop7.py`); Proposition 8 (λ ≤ 64/19, computer-assisted), added 2026-12-03, not yet reviewed. One open cosmetic bug (BUG-007).
+- `THEOREMS.md`: Theorems 1 and 2, Corollaries 3 and 4 (refereed once by an AI reviewer); Proposition 5 and Corollary 6, added 2026-12-03, refereed once by an AI reviewer the same day (`review/check_prop5.py`); Proposition 7 (λ ≤ 4), added and refereed 2026-12-03 (`review/check_prop7.py`); Proposition 8 (λ ≤ 64/19, computer-assisted), added and refereed 2026-12-03 (`review/check_prop8.py`). One open cosmetic bug (BUG-007).
 - `CLAIMS.md`: 37 claims: 20 Supported, 10 Proposed, 7 Refuted.
 - Layout: Python scripts in `tools/`, data in `data/`, Rust core in `taxed-rs/`, documents at the top level. Scripts find `data/` from their own location.
 - `tools/taxed.py`: works, base 2 only. `data/results.csv` covers n ≤ 30,000 (from `taxed-rs`, 39 s) and is committed. `witnesses.csv` is not committed (D-012): regenerate it with the `taxed-rs` line below.
@@ -30,9 +30,9 @@ Done 2026-12-03: all three steps. Computed to n = 1,000; C-013 refuted and repla
 
 λ proved finite, 3.33490 ≤ λ ≤ 4 (Proposition 7, C-036; refereed).
 
-Then λ ≤ 64/19 = 3.36842 (Proposition 8, C-037) by a potential found with linear programming and checked exactly by `tools/verify_potential.py`.
+Then λ ≤ 64/19 = 3.36842… (Proposition 8, C-037) by a potential found with linear programming and checked exactly by `tools/verify_potential.py`.
 
-Open next: get Proposition 8 reviewed; narrow 3.33490 ≤ λ ≤ 3.36842 (potentials on the last k bits stop at 64/19 for k = 7, 8, so a richer potential is needed). Prove C-026 from the low 8 bits of the chain. Explain the exceptions and the doubling pattern in hole depths (C-027, C-035). Independent check of the data beyond n = 300 (AV-002).
+Open next: narrow 3.33490 ≤ λ < 3.36843. Potentials on the last k bits gave 64/19 for k = 7 and 8 in an uncertified search, so a different kind of potential is probably needed. Prove C-026 from the low 8 bits of the chain. Explain the exceptions and the doubling pattern in hole depths (C-027, C-035). Independent check of the data beyond n = 300 (AV-002).
 
 ## Invariants
 

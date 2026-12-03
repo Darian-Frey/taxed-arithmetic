@@ -174,7 +174,7 @@ Notation is defined in SPEC.md. Unless an entry says otherwise, Authors is: Shan
 
 **Falsification conditions.** A proof that λ is infinite, or M(n)/n continuing to rise well beyond 3.335 in longer runs.
 
-**Current evidence.** Exact M(n) to n = 30,000 with `taxed-rs`: M(n)/n is 3.3190 at n = 1,000, 3.3328 at 5,000, 3.3339 at 10,000, 3.3344 at 20,000 and 3.33477 at 30,000, still rising slowly. M(n) − 10n/3 is −14.3, 5.7, 21.3 and 43.0 at n = 1,000, 10,000, 20,000 and 30,000. The approach is slow, so 3.335 is a guess at the limit, not an estimate with error bars. The first half of the statement, finiteness, is now proved (C-036: λ ≤ 4, then C-037: λ ≤ 64/19 = 3.36842); the claim stays Proposed for the value.
+**Current evidence.** Exact M(n) to n = 30,000 with `taxed-rs`: M(n)/n is 3.3190 at n = 1,000, 3.3328 at 5,000, 3.3339 at 10,000, 3.3344 at 20,000 and 3.33477 at 30,000, still rising slowly. M(n) − 10n/3 is −14.3, 5.7, 21.3 and 43.0 at n = 1,000, 10,000, 20,000 and 30,000. The approach is slow, so 3.335 is a guess at the limit, not an estimate with error bars. The first half of the statement, finiteness, is now proved (C-036: λ ≤ 4, then C-037: λ ≤ 64/19 = 3.36842…); the claim stays Proposed for the value.
 
 **Reversal conditions.** Refuted if a falsification condition fires; restate the value as data improve.
 
@@ -196,11 +196,11 @@ Notation is defined in SPEC.md. Unless an entry says otherwise, Authors is: Shan
 **Domain:** Mathematical
 **Related:** C-031, C-032, C-036, THEOREMS.md Proposition 8, AV-003
 
-**Statement.** λ ≤ 64/19 = 3.36842…, so 3.33490 ≤ λ ≤ 3.36842.
+**Statement.** λ ≤ 64/19 = 3.36842…, so 3.33490 ≤ λ < 3.36843.
 
-**Falsification conditions.** An error in Lemma 8.1 or 8.2; `tools/verify_potential.py` failing on `data/certificate_lambda_upper.json`; any n with M(n)/n above 64/19 by more than the O(1/n) term of Lemma 8.1.
+**Falsification conditions.** An error in Lemma 8.1 or 8.2; `tools/verify_potential.py` or `review/check_prop8.py` failing on `data/certificate_lambda_upper.json`; any n with M(n) > (64n − 45)/19.
 
-**Current evidence.** Proved 2026-12-03 with a computer-assisted step (THEOREMS.md Proposition 8): a potential using s(x) and the last 7 bits, checked exactly over all cases in 1.8 s. The lower bound is computed (C-031). Potentials of the same form with the last 4, 6 and 8 bits give 32/9, 256/75 and 64/19, so this form seems to stop at 64/19. Not yet reviewed.
+**Current evidence.** Proved 2026-12-03 with a computer-assisted step (THEOREMS.md Proposition 8): a potential using s(x) and the last 7 bits, checked exactly over all cases in 1.8 s. The lower bound is computed (C-031). The Remark after Proposition 8 gives M(n) ≤ (64n − 45)/19 for every n. Potentials of the same form with the last 4, 6 and 8 bits gave 32/9, 256/75 and 64/19 in an uncertified floating-point search, which suggests but does not show that this form stops at 64/19. Refereed 2026-12-03 (THEOREMS.md, Fourth review): correct, with an independent exact checker, `review/check_prop8.py`.
 
 **Reversal conditions.** Refuted if a falsification condition fires.
 

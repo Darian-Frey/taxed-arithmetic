@@ -3,7 +3,7 @@
 > **Status:** Active
 > **Provenance:** Proofs written 2026-12-02; constructions machine-checked by `check_window.py`; revised the same day after an adversarial review
 > **Last reviewed:** 2026-12-03
-> **Why this status:** Two theorems, three propositions and three corollaries proved (Proposition 8 computer-assisted), with the base cases 9 ≤ n ≤ 64 and the sets S(1) to S(8) by computation; Theorems 1–2 and Corollaries 3–4 reviewed adversarially on 2026-12-02, Proposition 5 and Corollary 6, and Proposition 7, on 2026-12-03; no outside review
+> **Why this status:** Two theorems, three propositions and three corollaries proved (Proposition 8 computer-assisted), with the base cases 9 ≤ n ≤ 64 and the sets S(1) to S(8) by computation; Theorems 1–2 and Corollaries 3–4 reviewed adversarially on 2026-12-02, Proposition 5 and Corollary 6, Proposition 7, and Proposition 8, on 2026-12-03; no outside review
 
 ## Definitions
 
@@ -113,7 +113,7 @@ In plain terms: the final total is n plus all the tax paid along the way, so the
 
 ## Proposition 8 (C-037, λ ≤ 64/19, computer-assisted)
 
-λ ≤ 64/19 = 3.36842… . With C-031, 3.33490 ≤ λ ≤ 3.36842.
+λ ≤ 64/19 = 3.36842…, and in fact M(n) ≤ (64n − 45)/19 for every n ≥ 1. With C-031, 3.33490 ≤ λ < 3.36843.
 
 The proof has two lemmas, proved by hand, and one finite computation.
 
@@ -143,13 +143,15 @@ and by Lemma 8.2 this is at most
 
 which depends only on al, bl and ch. So Lemma 8.1 applies with K = sup E.
 
-**The computation.** `data/certificate_lambda_upper.json` gives k = 7, A = 64/19 and 128 exact fractions h(0), …, h(127), with h(1) = −1. `tools/verify_potential.py` checks, in exact integer arithmetic, that E ≤ 0 for every al, bl < 128 and every ch ≤ 4095. For c ≥ 2^12 it uses the bound E ≤ (1 − A)c + A(k + bitlen(c)) + max h − 2 min h. On each range 2^j ≤ c < 2^(j+1) that bound is largest at c = 2^j, it is decreasing in j from j = 12 on, and it is negative at j = 12. So K = 0 works, and λ ≤ 1 + A + h(1) + 0 = 1 + 64/19 − 1 = 64/19. ∎
+**The computation.** `data/certificate_lambda_upper.json` gives k = 7, A = 64/19 and 128 exact fractions h(0), …, h(127), with h(1) = −1. `tools/verify_potential.py` checks, in exact integer arithmetic, that E ≤ 0 for every al, bl < 128 and every ch ≤ 4095 (E is symmetric in al and bl, so the 8,256 pairs with al ≤ bl suffice). Every ch ≥ 2^12 has c ≥ ch ≥ 2^12, and for those the script uses the bound E ≤ (1 − A)c + A(k + bitlen(c)) + max h − 2 min h. This holds because s(vl) − s(abl) ≤ k, and ⌊c/2^k⌋ + ci ≤ c, so its digit sum is at most bitlen(c). On each range 2^j ≤ c < 2^(j+1) the bound is largest at c = 2^j, because 1 − A < 0. Its value at 2^(j+1) minus its value at 2^j is (1 − A)2^j + A, which is negative for every j ≥ 1. And it is negative at j = 12. So K = 0 works, and λ ≤ 1 + A + h(1) + 0 = 1 + 64/19 − 1 = 64/19. ∎
 
-**Computed parts (AV-003).** The check E ≤ 0 over 8,256 low-bit pairs and 4,096 carry counts, and the arithmetic of the tail bound at j = 12. Lemmas 8.1 and 8.2 are proved by hand. The potential was found by linear programming (`tools/potential_lp.py`, which needs scipy); how it was found does not matter to the proof, only that the certificate passes the check.
+**Remark (an explicit bound).** For this certificate Φ(x) ≥ 45/19 = Φ(1) for every x ≥ 1. So Lemma 8.1's inequality v ≤ n(1 + Φ(1) + K) − Φ(v) − K gives M(n) ≤ 64n/19 − 45/19 = (64n − 45)/19 for every n ≥ 1, with equality at n = 1. This also follows less explicitly from λ = sup M(n)/n (Proposition 5). (Pointed out by the fourth reviewer.)
 
-As a check against slips, not part of the proof, the inequality c(a, b) ≤ Φ(a) + Φ(b) − Φ(a ⊕ b) was also tested directly on 132,640 real pairs, and the bound holds for every n ≤ 30,000 in `data/results.csv`.
+**Computed parts (AV-003).** The check E ≤ 0 over 8,256 low-bit pairs and 4,096 carry counts, the arithmetic of the tail bound at j = 12, and the fact min Φ = Φ(1) used in the Remark. Lemmas 8.1 and 8.2 are proved by hand. The potential was found by linear programming (`tools/potential_lp.py`, which needs scipy); how it was found does not matter to the proof, only that the certificate passes the check.
 
-In plain terms: Proposition 7 counted 1 bits. This proof gives each number a score: 64/19 points for each 1 bit, plus a bonus or penalty that depends on its last seven binary digits. The score is chosen so that every single addition pays at most as much tax as the score it loses. The total tax is then at most the total score of the n starting ones, and that caps the dearest ratio at 64/19. A computer found the scores and then checked every case of the last seven digits exactly. Using the last eight digits gives the same bound, so a better one needs a score that looks at more than the last few digits.
+As a check against slips, not part of the proof, the inequality c(a, b) ≤ Φ(a) + Φ(b) − Φ(a ⊕ b) was also tested directly on 132,640 real pairs (and by the reviewer on 515,434, including adversarial ones), and the bound holds for every n ≤ 30,000 in `data/results.csv`.
+
+In plain terms: Proposition 7 counted 1 bits. This proof gives each number a score: 64/19 points for each 1 bit, plus a bonus or penalty that depends on its last seven binary digits. The score is chosen so that every single addition pays at most as much tax as the score it loses. The total tax is then at most the total score of the n starting ones, and that caps the dearest ratio at 64/19. A computer found the scores and then checked every case of the last seven digits exactly. Scores of the same kind on the last eight digits, found by the same uncertified floating-point search, did no better. So a better bound probably needs a different kind of score, though nothing proved here rules out more digits helping.
 
 ## The sets S(1) to S(8)
 
@@ -204,11 +206,18 @@ A separate agent, given only this document, SPEC.md and C-036, refereed Proposit
 - Independent confirmations: every step holds on all 82,500 bracketings with n ≤ 12, with equality only at n = 1; exact M(n) < 4n − 3 for 2 ≤ n ≤ 70; on dearest-halves bracketings to n = 4,000 the largest average tax per addition is 2.33282, at n = 3,883.
 - Where the proof loses ground: at n = 4,000 the 1 bits actually added back average 1.3348 per addition, against the 1.6401 allowed by step 4 and Jensen, while the telescoping is nearly exact. A better upper bound on λ would need a sharper bound on the 1 bits a tax adds back.
 
+### Fourth review, 2026-12-03
+
+A separate agent, given this document, SPEC.md, C-037 and the certificate, refereed Proposition 8. It wrote its own exact checker from the text before reading `tools/verify_potential.py`. Its code is `review/check_prop8.py`; it shares nothing with `tools/` or `taxed-rs/`.
+
+- Verdicts: Lemma 8.1 correct; Lemma 8.2 correct; the reduction to finitely many cases correct (every real pair is covered); the computation correct; Proposition 8 and C-037 correct with gaps. No fatal or major errors.
+- The issues were: the bound rounded down to 3.36842 in several places, slightly overclaiming; the explicit bound M(n) ≤ (64n − 45)/19 left unstated (now the Remark); an unjustified "so" about more digits not helping; loose wording where the exhaustive range meets the tail; the symmetry used to halve the pairs not stated; and the project's direct test sampling only odd random pairs. Seven issues in all, all minor or cosmetic, all repaired in this revision.
+- Independent confirmations: E ≤ 0 exactly over all ordered low-bit pairs and ch ≤ 8,191, with maximum 0 attained 1,745 times; its own tail argument, with the crude bound negative from j = 5; the inequality on 515,434 real pairs with maximum slack 0 at (1, 1); all 30,000 rows of `data/results.csv` consistent; its own brute force agrees with M(n) for n ≤ 40.
+
 ## Not yet done
 
-- The value of λ. Proposition 8 shows λ ≤ 64/19 = 3.36842, against the computed lower bound 3.33490; potentials of the same kind using the last 8 bits give no improvement. Before that, Proposition 7 gave λ ≤ 4: M(n)/n is 3.33477 at n = 30,000 and rising only slowly (C-032). The best ratio of the dearest-halves recursion for n ≤ 30,000 is 98,443/29,519 = 3.33490…, at n = 29,519 (C-031).
+- The value of λ. Proposition 8 shows λ ≤ 64/19 = 3.36842…, against the computed lower bound 3.33490; potentials of the same kind using the last 8 bits gave no improvement in an uncertified floating-point search. Before that, Proposition 7 gave λ ≤ 4: M(n)/n is 3.33477 at n = 30,000 and rising only slowly (C-032). The best ratio of the dearest-halves recursion for n ≤ 30,000 is 98,443/29,519 = 3.33490…, at n = 29,519 (C-031).
 
-- Proposition 8 (added 2026-12-03) has not been reviewed.
-- No review by a person or by an outside mathematician. All three reviewers above are the same kind of model as the author.
+- No review by a person or by an outside mathematician. All four reviewers above are the same kind of model as the author.
 - An earlier version of this document said the base cases had been cross-checked "with separate code". That was wrong: the cross-check reused the same carry routine. The independent check is the one in `review/`.
 - `results.csv` for n > 300 and `witnesses.csv` have not been independently checked. Neither is used by the proofs.

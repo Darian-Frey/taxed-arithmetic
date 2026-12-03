@@ -26,9 +26,10 @@ Format follows [Keep a Changelog](https://keepachangelog.com). No versions relea
 
 - 2026-12-03: THEOREMS.md Proposition 7: every total of n ones is at most 4n − 3, so λ is finite and at most 4. Claim C-036.
 
-- 2026-12-03: THEOREMS.md Proposition 8 (computer-assisted): λ ≤ 64/19 = 3.36842. F-018 `tools/potential_lp.py`, `tools/verify_potential.py`, `data/certificate_lambda_upper.json`. Claim C-037.
+- 2026-12-03: THEOREMS.md Proposition 8 (computer-assisted): λ ≤ 64/19 = 3.36842…. F-018 `tools/potential_lp.py`, `tools/verify_potential.py`, `data/certificate_lambda_upper.json`. Claim C-037.
 
 ### Changed
+- 2026-12-03: THEOREMS.md Proposition 8 revised after a fourth adversarial review (seven minor issues): rounding of 64/19 corrected, explicit bound M(n) ≤ (64n − 45)/19 added, claims about more bits softened; `review/check_prop8.py` added; `tools/verify_potential.py` test pairs no longer all odd.
 - 2026-12-03: THEOREMS.md Proposition 7 revised after a third adversarial review (seven minor issues); fact F3 and a Remark (every total at most 4n − 4 for n ≥ 2) added; `review/check_prop7.py` added.
 - 2026-12-03: THEOREMS.md Proposition 5 and Corollary 6 revised after a second adversarial review (eight minor issues); `review/check_prop5.py` added.
 - 2026-12-03: IMP-008 repository layout: scripts to `tools/`, data to `data/`; `taxed-rs` writes to `data/` by default and gains `--witnesses-to M`.
