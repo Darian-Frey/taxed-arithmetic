@@ -34,6 +34,7 @@ Format follows [Keep a Changelog](https://keepachangelog.com). No versions relea
 - 2026-12-03: F-021 `tools/run_checks.py`: runs the checks in parallel in two tiers, quick (about 16 s) and full (about 3.5 minutes, against 7 minutes one after another).
 
 ### Changed
+- 2026-12-03: ROADMAP.md brought up to date: status line, Phase 0 repository item, C-013 replaced by C-027, Phase 2 status, and new next three actions (prove C-026; write the note and get an outside review; Etherington and OEIS by hand).
 - 2026-12-03: Proposition 10 revised after a sixth adversarial review (correct; one major rounding issue, eight minor): plain-terms caps no longer rounded down, pair count 48,896, tail argument rewritten, uncertified observations labelled, README bound updated. `review/check_prop10.py` added. IMP-011 proposed.
 - 2026-12-03: Corollary 9 revised after a fifth adversarial review: lower bound no longer rounded up anywhere (3.33528 → 3.3352798; printout truncated), figures labelled as lower bounds, implicit step written out. AV-012 added. `review/check_cor9.py` added.
 - 2026-12-03: THEOREMS.md Proposition 8 revised after a fourth adversarial review (seven minor issues): rounding of 64/19 corrected, explicit bound M(n) ≤ (64n − 45)/19 added, claims about more bits softened; `review/check_prop8.py` added; `tools/verify_potential.py` test pairs no longer all odd.

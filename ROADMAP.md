@@ -3,7 +3,7 @@
 > **Status:** Active
 > **Provenance:** Shane Hartley with Claude; invented in conversation 2026-11-30; extended 2026-12-02; restructured 2026-12-03 when the claims register moved to CLAIMS.md (D-010)
 > **Last reviewed:** 2026-12-03
-> **Why this status:** Definition fixed, first computations done, OEIS check clean, computed to n = 30,000, first results proved and refereed once
+> **Why this status:** Phases 0 and 1 essentially done; Phase 2 has its main result (3.3352798 ≤ λ < 3.33914, refereed) with some items open; Phase 3 started in places; Phases 4 and 5 not started
 
 ## 1. What it is
 
@@ -36,7 +36,7 @@ In brief, as of 2026-12-03:
 Goal: a base that later work can trust.
 
 - **Tool, extension to n = 300 and witnesses: done 2026-12-02.** Three of the five conjectures re-checked were wrong as first stated (C-006, C-007, C-008) and one needed an exception (C-004).
-- Still to do: put the tool and data in a repository with the checks as proper tests.
+- **Repository and checks: done 2026-12-03.** Code, data and documents are in the repository (MIT for code, CC BY 4.0 for documents and data, D-011), and `tools/run_checks.py` runs every checker with the value each must print (F-021). A formal test suite is still to do (IMP-005).
 - **Novelty check, OEIS: done (C-011).** None of the max, chain or size sequences is in the OEIS as of 2026-12-02. The min sequence 2n − 1 is the odd numbers and tells us nothing.
 - **Novelty check, literature: done as far as web search allows, 2026-12-02 (C-018).** No source found that defines a + b + carries or studies its bracketings. Not searched: MathSciNet and zbMATH, which need a subscription. What was read:
   - Hein and Huang, "Variations of the Catalan numbers from some nonassociative binary operations" (arXiv 1807.04623). Different operations (linear ones of the form xf + yg), distinct variables, no carries. Not prior art.
@@ -57,7 +57,7 @@ Goal: turn the easiest conjectures into proofs.
 
 1. **C-012, C-004 and C-005: proved 2026-12-02.** See `THEOREMS.md`. The window induction needed only four cases, organised by how far 2n + j sits above a power of two.
 2. **Review: first pass done 2026-12-02.** A separate agent refereed `THEOREMS.md` and re-derived the computations with its own code. No fatal errors; ten issues, all repaired. A pass by a different model or a person is still worth having.
-3. **C-013, holes only near the top.** Look for a local move on bracketings that changes the total by exactly 1.
+3. **Holes near the top.** C-013 (every hole within 5 of the maximum) was refuted at n = 1,000 and replaced by C-027 (within some fixed distance). Still open, and moved to Phase 2. Idea: look for a local move on bracketings that changes the total by exactly 1.
 
 Exit: at least C-004 proved and written up. Met 2026-12-02.
 
@@ -71,6 +71,7 @@ Goal: understand the dearest bracketing.
 - ~~Prove or refute the constant 10/3 in C-014~~: refuted 2026-12-03 (THEOREMS.md Corollary 6). New goal: is the limit λ finite, and what is it (C-032)? Finite: λ ≤ 4, proved 2026-12-03 (Proposition 7, C-036). So 3.33490 ≤ λ ≤ 4; then λ ≤ 64/19 = 3.36842… by a computer-assisted potential argument (Proposition 8, C-037). Then λ ≥ 3.3352798 by an explicit bracketing of 298,679 ones, doubled 100 times (Corollary 9, C-038). Then λ ≤ 384/115 = 3.33913… by a sharper potential that also knows whether a number is small (Proposition 10, C-039). Narrowing the remaining gap, now 3.3352798 ≤ λ ≤ 384/115 < 3.33914, is the open problem; the lower bound looks close to the truth, so the upper bound is the loose side. Potentials that see a fixed, finite part of a number's high bits seem to stop at 384/115 (THEOREMS.md Proposition 10, "What did not help"), so the next step needs a new kind of argument. Explain the irregular jumps (for example 64 to 70 at n = 22 to 23).
 - Work out what is special about n = 88 in C-016, and whether such exceptions recur beyond n = 300. They do: n = 583 is the only other one up to 1,000, again with excess 1 (C-028), and there are 110 up to 30,000, one with excess 3 (C-035).
 - Count how many bracketings give each value, not only which values occur. The distribution across the Catalan-many trees may be cleaner than the extremes.
+- **Status 2026-12-03.** Done: 10/3 refuted; λ bounded to 3.3352798 ≤ λ < 3.33914; 110 dearest-tree exceptions found up to n = 30,000. Open: narrowing λ further (needs a new idea); why the exceptions happen; the shapes of the dearest trees beyond "split in half"; the count of bracketings per value; holes near the top (C-027).
 
 Exit: a formula, a recurrence or a clear statement of why there is none.
 
@@ -164,6 +165,10 @@ The canonical list of failure modes is [ATTACK_VECTORS.md](ATTACK_VECTORS.md). T
 
 ## 5. Next three actions
 
-1. Start Phase 2: the dearest trees, the 10/3 constant and the n = 88 exception.
-2. Read Etherington on commutative non-associative arithmetic.
-3. Optional second review of `THEOREMS.md` by a different model or a person.
+Updated 2026-12-03. Phase 2's main question is answered as far as current methods reach: 3.3352798 ≤ λ < 3.33914 (Propositions 5 to 10 and Corollary 9, all refereed); narrowing it further needs a new kind of argument (THEOREMS.md Proposition 10, "What did not help").
+
+1. Prove the chain constants 86/255 and 119/172 (C-026, Phase 3), probably from a cycle in the last 8 binary digits of the chain.
+2. Write the short note (Phase 5) and put it, with `THEOREMS.md`, in front of a person or a different model for review (AV-004). Every review so far has been by the same kind of model as the author.
+3. By hand, by the author: read Etherington on commutative non-associative arithmetic, and submit the max, chain and size sequences to the OEIS (automated searches and submissions are blocked).
+
+Done from the previous list (2026-12-03): Phase 2 started and its three named problems handled (10/3 refuted, the n = 88 exception shown to recur, λ bounded); five further adversarial reviews.
