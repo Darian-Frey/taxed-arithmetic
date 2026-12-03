@@ -91,7 +91,7 @@ The author and any AI partner working on the project; later, anyone who wants to
 ### F-019 Lower bound on λ
 **Priority:** Should
 **Acceptance:**
-- `python3 tools/lambda_lower.py` rebuilds the bracketing in `data/certificate_lambda_lower.json`, evaluates it with column-by-column carries, doubles it 100 times and prints λ ≥ 3.335279835
+- `python3 tools/lambda_lower.py` rebuilds the bracketing in `data/certificate_lambda_lower.json`, evaluates it with column-by-column carries, doubles it 100 times and prints λ ≥ 3.335279834 (truncated, AV-012)
 - `python3 tools/lambda_lower.py search N` reruns the search (about 100 s for N = 300,000) and rewrites the certificate
 **Status:** Complete (2026-12-03)
 **Notes:** THEOREMS.md Corollary 9, C-038.
@@ -112,7 +112,7 @@ The author and any AI partner working on the project; later, anyone who wants to
 - `review/` contains code that imports nothing from `taxed.py` and counts carries column by column
 - It reproduces the base cases, the minima for n ≤ 8 and the unreachables
 **Status:** Complete (2026-12-02)
-**Notes:** Written by the reviewing agents. AV-002. Do not refactor it to share code with `taxed.py`. `check_prop5.py` (2026-12-03) checks Corollary 6 and C-031: `python3 review/check_prop5.py`, about 14 s. `check_prop7.py` (2026-12-03) checks Proposition 7: `python3 review/check_prop7.py`, about 9 s. `check_prop8.py` (2026-12-03) re-checks the certificate of Proposition 8 independently: `python3 review/check_prop8.py`, about 90 s.
+**Notes:** Written by the reviewing agents. AV-002. Do not refactor it to share code with `taxed.py`. `check_prop5.py` (2026-12-03) checks Corollary 6 and C-031: `python3 review/check_prop5.py`, about 14 s. `check_prop7.py` (2026-12-03) checks Proposition 7: `python3 review/check_prop7.py`, about 9 s. `check_prop8.py` (2026-12-03) re-checks the certificate of Proposition 8 independently: `python3 review/check_prop8.py`, about 90 s. `check_cor9.py` (2026-12-03) re-checks Corollary 9: `python3 review/check_cor9.py`, about 8 s.
 
 ### F-010 Test suite
 **Priority:** Should

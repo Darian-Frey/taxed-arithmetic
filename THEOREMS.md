@@ -3,7 +3,7 @@
 > **Status:** Active
 > **Provenance:** Proofs written 2026-12-02; constructions machine-checked by `check_window.py`; revised the same day after an adversarial review
 > **Last reviewed:** 2026-12-03
-> **Why this status:** Two theorems, three propositions and four corollaries proved (Proposition 8 and Corollary 9 computer-assisted), with the base cases 9 ≤ n ≤ 64 and the sets S(1) to S(8) by computation; Theorems 1–2 and Corollaries 3–4 reviewed adversarially on 2026-12-02, Proposition 5 and Corollary 6, Proposition 7, and Proposition 8, on 2026-12-03; no outside review
+> **Why this status:** Two theorems, three propositions and four corollaries proved (Proposition 8 and Corollary 9 computer-assisted), with the base cases 9 ≤ n ≤ 64 and the sets S(1) to S(8) by computation; Theorems 1–2 and Corollaries 3–4 reviewed adversarially on 2026-12-02, Proposition 5 and Corollary 6, Proposition 7, and Proposition 8, and Corollary 9, on 2026-12-03; no outside review
 
 ## Definitions
 
@@ -90,7 +90,7 @@ The evaluation of the 20,398-character bracketing is by machine. It was done twi
 
 ## Proposition 7 (C-036, λ is finite)
 
-Every element of S(n) is at most 4n − 3. Hence M(n)/n < 4 for every n, and λ ≤ 4. With the computed lower bound of C-031, 3.33490 ≤ λ ≤ 4.
+Every element of S(n) is at most 4n − 3. Hence M(n)/n < 4 for every n, and λ ≤ 4. With the computed lower bound of C-031 (since improved to 3.3352798 by Corollary 9), 3.33490 ≤ λ ≤ 4.
 
 **Proof.** S(1) = {1} = {4 · 1 − 3}. Fix n ≥ 2 and any bracketing of n ones. It performs n − 1 additions; number them j = 1, …, n − 1, and let addition j combine a_j and b_j with tax c_j = c(a_j, b_j), giving v_j = a_j + b_j + c_j. Each addition contributes its two inputs plus its tax, so by induction over the bracketing its final value is v = n + T, where T = c_1 + … + c_(n−1) is the total tax. Write s(x) for the number of 1 bits of x.
 
@@ -113,7 +113,7 @@ In plain terms: the final total is n plus all the tax paid along the way, so the
 
 ## Proposition 8 (C-037, λ ≤ 64/19, computer-assisted)
 
-λ ≤ 64/19 = 3.36842…, and in fact M(n) ≤ (64n − 45)/19 for every n ≥ 1. With C-031, 3.33490 ≤ λ < 3.36843.
+λ ≤ 64/19 = 3.36842…, and in fact M(n) ≤ (64n − 45)/19 for every n ≥ 1. With C-031, 3.33490 ≤ λ < 3.36843; with Corollary 9, 3.3352798 ≤ λ < 3.36843.
 
 The proof has two lemmas, proved by hand, and one finite computation.
 
@@ -157,11 +157,11 @@ In plain terms: Proposition 7 counted 1 bits. This proof gives each number a sco
 
 λ ≥ 3.3352798.
 
-**Proof.** The file `data/certificate_lambda_lower.json` describes a bracketing of n = 298,679 ones by giving, for each block size m that occurs, the number of ones in its left part (4,308 block sizes in all). Its total is 996,166. Joining any bracketing of m ones with a copy of itself gives a bracketing of 2m ones with total v ⊕ v. Doing that 100 times, starting from the certified bracketing, gives an explicit bracketing of 2^100 × 298,679 ones with total V, where V/(2^100 × 298,679) = 3.33527983… . By Proposition 5, λ is at least that. ∎
+**Proof.** The file `data/certificate_lambda_lower.json` describes a bracketing of n = 298,679 ones by giving, for each block size m that occurs, the number of ones in its left part (4,308 block sizes in all). Its total is 996,166. Joining any bracketing of m ones with total v to a copy of itself gives a bracketing of 2m ones with total v ⊕ v = 2v + s(v). The tax is s(v) by F3, since s(2v) = s(v). Doing that 100 times, starting from the certified bracketing, gives an explicit bracketing of 2^100 × 298,679 ones with total V. So V ∈ S(2^100 × 298,679), and M(2^100 × 298,679) ≥ V. The ratio V/(2^100 × 298,679) is 3.33527983465…, which is at least 3.3352798. By Proposition 5, λ ≥ M(m)/m for every m, so λ ≥ 3.3352798. ∎
 
-**Computed parts (AV-003).** The evaluation of the bracketing and of the 100 doublings, by `tools/lambda_lower.py` (column-by-column carries, exact integers, 0.03 s). How the bracketing was found does not matter to the proof. It was found by running the dearest-halves recursion to n = 300,000 (`tools/lambda_lower.py search`, about 100 s), then doubling the 3,000 best candidates.
+**Computed parts (AV-003).** The evaluation of the bracketing and of the 100 doublings. It was done twice, by independent code, with column-by-column carries and exact integers: `tools/lambda_lower.py` (0.03 s), by the author, and `review/check_cor9.py`, by the reviewer. How the bracketing was found does not matter to the proof. It was found by running the dearest-halves recursion to n = 300,000 (`tools/lambda_lower.py search`, about 100 s), then doubling the 3,000 best candidates.
 
-In plain terms: any expensive bracketing proves λ is at least its ratio. Joining a bracketing to a copy of itself always raises the ratio a little, by s(v)/2n, because the two equal halves pay tax on every 1 bit. So one good bracketing, doubled repeatedly, gives a slightly better bound than the bracketing alone. For comparison, the best ratios without doubling are 3.33511 at n = 100,000, 3.33520 at 200,000 and 3.33523 at 300,000. That slowing growth suggests λ is close to 3.3353, though this is not proved.
+In plain terms: any expensive bracketing proves λ is at least its ratio. Joining a bracketing to a copy of itself always raises the ratio a little, by s(v)/2n, because the two equal halves pay tax on every 1 bit. So one good bracketing, doubled repeatedly, gives a slightly better bound than the bracketing alone. For comparison, the dearest-halves ratio L(n)/n, which is a lower bound for M(n)/n, is 3.33511 at n = 100,000, 3.33520 at 200,000 and 3.33523 at 300,000. That slowing growth suggests λ is close to 3.3353, though this is not proved.
 
 ## The sets S(1) to S(8)
 
@@ -224,11 +224,19 @@ A separate agent, given this document, SPEC.md, C-037 and the certificate, refer
 - The issues were: the bound rounded down to 3.36842 in several places, slightly overclaiming; the explicit bound M(n) ≤ (64n − 45)/19 left unstated (now the Remark); an unjustified "so" about more digits not helping; loose wording where the exhaustive range meets the tail; the symmetry used to halve the pairs not stated; and the project's direct test sampling only odd random pairs. Seven issues in all, all minor or cosmetic, all repaired in this revision.
 - Independent confirmations: E ≤ 0 exactly over all ordered low-bit pairs and ch ≤ 8,191, with maximum 0 attained 1,745 times; its own tail argument, with the crude bound negative from j = 5; the inequality on 515,434 real pairs with maximum slack 0 at (1, 1); all 30,000 rows of `data/results.csv` consistent; its own brute force agrees with M(n) for n ≤ 40.
 
+### Fifth review, 2026-12-03
+
+A separate agent, given this document, SPEC.md, C-038 and the certificate, refereed Corollary 9. It wrote its own checker before reading `tools/lambda_lower.py`. Its code is `review/check_cor9.py`; it shares nothing with `tools/` or `taxed-rs/`.
+
+- Verdicts: Corollary 9 correct; C-038 correct with gaps. No fatal errors.
+- One major issue: the lower bound was rounded up to 3.33528 in C-032, ROADMAP.md and CLAUDE.md, and printed as 3.335279835 by `tools/lambda_lower.py` and FEATURES.md. Both are above the proved value 3.33527983465…, so both overclaimed. Fixed, and the failure mode is now AV-012.
+- Minor issues: the 3.33511 / 3.33520 / 3.33523 figures not labelled as dearest-halves lower bounds; the step V ∈ S(2^100 × 298,679) left implicit; C-038's falsification condition tied to one script; older statements quoting the superseded 3.33490 without a cross-reference. All repaired in this revision.
+- Independent confirmations: the certificate's 4,308 splits form a valid bracketing of exactly 298,679 ones with total 996,166; 100 doublings, each checked to equal 2v + s(v), give V = 1262805697608710559946003977320175232 and the ratio 3.33527983465…, which is at least 3.3352798 and below 3.33528; its own dearest-halves recursion to 100,000 agrees with all 1,231 certificate block sizes in that range.
+
 ## Not yet done
 
 - The value of λ. Proposition 8 shows λ ≤ 64/19 = 3.36842…, against the computed lower bound 3.3352798 (Corollary 9); potentials of the same kind using the last 8 bits gave no improvement in an uncertified floating-point search. Before that, Proposition 7 gave λ ≤ 4: M(n)/n is 3.33477 at n = 30,000 and rising only slowly (C-032). The best ratio of the dearest-halves recursion for n ≤ 30,000 is 98,443/29,519 = 3.33490…, at n = 29,519 (C-031).
 
-- Corollary 9 (added 2026-12-03) has not been reviewed; its certificate is checked by one script only.
-- No review by a person or by an outside mathematician. All four reviewers above are the same kind of model as the author.
+- No review by a person or by an outside mathematician. All five reviewers above are the same kind of model as the author.
 - An earlier version of this document said the base cases had been cross-checked "with separate code". That was wrong: the cross-check reused the same carry routine. The independent check is the one in `review/`.
 - `results.csv` for n > 300 and `witnesses.csv` have not been independently checked. Neither is used by the proofs.

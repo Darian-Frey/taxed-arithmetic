@@ -28,13 +28,13 @@ Acceptance: each of those claims has its Current evidence updated with the new r
 
 Done 2026-12-03: all three steps. Computed to n = 1,000; C-013 refuted and replaced by C-027; second exception n = 583 (C-028); chain to 10^9 gives exact-looking constants (C-026). Then to n = 30,000 with `taxed-rs`: C-014 (10/3) refuted by proof (Proposition 5, Corollary 6), taking C-015 and C-030 with it; replacements C-031 to C-034; 110 exceptions (C-035).
 
-λ proved finite, 3.33490 ≤ λ ≤ 4 (Proposition 7, C-036; refereed).
+λ proved finite, λ ≤ 4 (Proposition 7, C-036; refereed).
 
 Then λ ≤ 64/19 = 3.36842… (Proposition 8, C-037) by a potential found with linear programming and checked exactly by `tools/verify_potential.py`.
 
-Then λ ≥ 3.3352798 (Corollary 9, C-038; not reviewed), so λ is in [3.33528, 3.36843]; the lower bound looks near the truth (about 3.3353).
+Then λ ≥ 3.3352798 (Corollary 9, C-038), so 3.3352798 ≤ λ ≤ 64/19 < 3.36843; the lower bound looks near the truth (about 3.3353). Refereed.
 
-Open next: narrow 3.33490 ≤ λ < 3.36843. Potentials on the last k bits gave 64/19 for k = 7 and 8 in an uncertified search, so a different kind of potential is probably needed. Prove C-026 from the low 8 bits of the chain. Explain the exceptions and the doubling pattern in hole depths (C-027, C-035). Independent check of the data beyond n = 300 (AV-002).
+Open next: narrow 3.3352798 ≤ λ ≤ 64/19; the upper bound is the loose side. Potentials on the last k bits gave 64/19 for k = 7 and 8 in an uncertified search, so a different kind of potential is probably needed. Prove C-026 from the low 8 bits of the chain. Explain the exceptions and the doubling pattern in hole depths (C-027, C-035). Independent check of the data beyond n = 300 (AV-002).
 
 ## Invariants
 
@@ -76,6 +76,7 @@ Python 3.10 or later, numpy.
 ## Pitfalls
 
 - See ATTACK_VECTORS.md for the canonical list.
+- Round lower bounds down and upper bounds up, in every document and printout (AV-012).
 - Figures for M(n) beyond n = 30,000 are lower bounds, not values (AV-011). Lower bounds still prove things: any real bracketing bounds λ from below (Proposition 5).
 - The OEIS blocks automated searches; sequence lookups have to be done by hand by the author.
 - `taxed.py` time grows as n^4 (n = 1,000: 11 minutes). `taxed-rs` grows as about n^1.8 (n = 8,000: 30 s), but `witnesses.csv` grows as n^2: 0.9 GB at n = 8,000.

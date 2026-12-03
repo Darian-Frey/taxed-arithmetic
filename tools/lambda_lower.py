@@ -73,6 +73,12 @@ def search(N, J=100):
           f"{len(sizes)} block sizes written to {CERT.name}")
 
 
+def floor_digits(x, d):
+    """x rounded down to d decimal places, as a string (a lower bound must not be rounded up)."""
+    q = (x.numerator * 10 ** d) // x.denominator
+    return f"{q // 10 ** d}.{q % 10 ** d:0{d}d}"
+
+
 def check():
     cert = json.load(open(CERT))
     n, J = cert["n"], cert["J"]
@@ -88,7 +94,7 @@ def check():
     bound = Fraction(v, ones)
     print(f"bracketing of n = {n} ones totals {val[n]} (ratio {val[n] / n:.7f}); "
           f"after {J} doublings: {ones.bit_length() - 1}-bit number of ones, "
-          f"lambda >= {float(bound):.9f}")
+          f"lambda >= {floor_digits(bound, 9)} (digits truncated, not rounded)")
     return bound
 
 

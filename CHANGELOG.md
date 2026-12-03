@@ -31,6 +31,7 @@ Format follows [Keep a Changelog](https://keepachangelog.com). No versions relea
 - 2026-12-03: THEOREMS.md Corollary 9: λ ≥ 3.3352798, from an explicit bracketing of 298,679 ones doubled 100 times. F-019 `tools/lambda_lower.py`, `data/certificate_lambda_lower.json`. Claim C-038.
 
 ### Changed
+- 2026-12-03: Corollary 9 revised after a fifth adversarial review: lower bound no longer rounded up anywhere (3.33528 → 3.3352798; printout truncated), figures labelled as lower bounds, implicit step written out. AV-012 added. `review/check_cor9.py` added.
 - 2026-12-03: THEOREMS.md Proposition 8 revised after a fourth adversarial review (seven minor issues): rounding of 64/19 corrected, explicit bound M(n) ≤ (64n − 45)/19 added, claims about more bits softened; `review/check_prop8.py` added; `tools/verify_potential.py` test pairs no longer all odd.
 - 2026-12-03: THEOREMS.md Proposition 7 revised after a third adversarial review (seven minor issues); fact F3 and a Remark (every total at most 4n − 4 for n ≥ 2) added; `review/check_prop7.py` added.
 - 2026-12-03: THEOREMS.md Proposition 5 and Corollary 6 revised after a second adversarial review (eight minor issues); `review/check_prop5.py` added.

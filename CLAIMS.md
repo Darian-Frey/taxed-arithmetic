@@ -172,9 +172,9 @@ Notation is defined in SPEC.md. Unless an entry says otherwise, Authors is: Shan
 
 **Statement.** λ ≥ 3.3352798. With C-037, 3.3352798 ≤ λ ≤ 64/19 < 3.36843.
 
-**Falsification conditions.** `tools/lambda_lower.py` giving a different value for the bracketing in `data/certificate_lambda_lower.json`; an error in Proposition 5.
+**Falsification conditions.** Any correct evaluation of the bracketing in `data/certificate_lambda_lower.json` giving a total other than 996,166, or a doubled ratio below 3.3352798; an error in Proposition 5.
 
-**Current evidence.** Computed certificate, 2026-12-03 (THEOREMS.md Corollary 9). An explicit bracketing of 298,679 ones totalling 996,166, doubled 100 times, gives 3.33527983…. This improves C-031's 3.33490. Not yet reviewed, and checked by one script only.
+**Current evidence.** Computed certificate, 2026-12-03 (THEOREMS.md Corollary 9). An explicit bracketing of 298,679 ones totalling 996,166, doubled 100 times, gives 3.33527983…. This improves C-031's 3.33490. Refereed 2026-12-03 (THEOREMS.md, Fifth review): correct, with an independent checker, `review/check_cor9.py`. The exact ratio is 3.33527983465…, so any rounded statement of this bound must round down (AV-012).
 
 **Reversal conditions.** Refuted if a falsification condition fires.
 
@@ -187,7 +187,7 @@ Notation is defined in SPEC.md. Unless an entry says otherwise, Authors is: Shan
 
 **Falsification conditions.** A proof that λ is infinite, or M(n)/n continuing to rise well beyond 3.335 in longer runs.
 
-**Current evidence.** Exact M(n) to n = 30,000 with `taxed-rs`: M(n)/n is 3.3190 at n = 1,000, 3.3328 at 5,000, 3.3339 at 10,000, 3.3344 at 20,000 and 3.33477 at 30,000, still rising slowly. M(n) − 10n/3 is −14.3, 5.7, 21.3 and 43.0 at n = 1,000, 10,000, 20,000 and 30,000. The approach is slow, so 3.335 is a guess at the limit, not an estimate with error bars. The first half of the statement, finiteness, is now proved (C-036: λ ≤ 4, then C-037: λ ≤ 64/19 = 3.36842…); the claim stays Proposed for the value. The dearest-halves recursion to n = 300,000 gives ratios 3.33511, 3.33520 and 3.33523 at n = 100,000, 200,000 and 300,000, and a proved lower bound of 3.3352798 (C-038). So λ is in [3.33528, 3.36843], and the data suggest it is near 3.3353.
+**Current evidence.** Exact M(n) to n = 30,000 with `taxed-rs`: M(n)/n is 3.3190 at n = 1,000, 3.3328 at 5,000, 3.3339 at 10,000, 3.3344 at 20,000 and 3.33477 at 30,000, still rising slowly. M(n) − 10n/3 is −14.3, 5.7, 21.3 and 43.0 at n = 1,000, 10,000, 20,000 and 30,000. The approach is slow, so 3.335 is a guess at the limit, not an estimate with error bars. The first half of the statement, finiteness, is now proved (C-036: λ ≤ 4, then C-037: λ ≤ 64/19 = 3.36842…); the claim stays Proposed for the value. The dearest-halves recursion to n = 300,000 gives ratios L(n)/n, lower bounds for M(n)/n, of 3.33511, 3.33520 and 3.33523 at n = 100,000, 200,000 and 300,000, and a proved lower bound of 3.3352798 (C-038). So 3.3352798 ≤ λ ≤ 64/19 < 3.36843, and the data suggest λ is near 3.3353.
 
 **Reversal conditions.** Refuted if a falsification condition fires; restate the value as data improve.
 
@@ -200,7 +200,7 @@ Notation is defined in SPEC.md. Unless an entry says otherwise, Authors is: Shan
 
 **Falsification conditions.** An error in the proof of Proposition 7; any n with M(n) > 4n − 3.
 
-**Current evidence.** The upper bound is proved, with no computed step (THEOREMS.md Proposition 7); the lower bound 3.33490 is computed (C-031). The Remark after Proposition 7 sharpens the bound to 4n − 4 for n ≥ 2, so equality holds only at n = 1. Consistent with the data: M(n)/(4n − 3) never exceeds 0.834 for n ≥ 100, n ≤ 30,000. Refereed 2026-12-03 (THEOREMS.md, Third review): correct, with independent checks in `review/check_prop7.py`.
+**Current evidence.** The upper bound is proved, with no computed step (THEOREMS.md Proposition 7); the lower bound 3.33490 is computed (C-031), and has since been improved to 3.3352798 (C-038). The Remark after Proposition 7 sharpens the bound to 4n − 4 for n ≥ 2, so equality holds only at n = 1. Consistent with the data: M(n)/(4n − 3) never exceeds 0.834 for n ≥ 100, n ≤ 30,000. Refereed 2026-12-03 (THEOREMS.md, Third review): correct, with independent checks in `review/check_prop7.py`.
 
 **Reversal conditions.** Refuted if a falsification condition fires.
 
@@ -212,6 +212,8 @@ Notation is defined in SPEC.md. Unless an entry says otherwise, Authors is: Shan
 **Statement.** λ ≤ 64/19 = 3.36842…, so 3.33490 ≤ λ < 3.36843.
 
 **Falsification conditions.** An error in Lemma 8.1 or 8.2; `tools/verify_potential.py` or `review/check_prop8.py` failing on `data/certificate_lambda_upper.json`; any n with M(n) > (64n − 45)/19.
+
+**Note.** The lower bound in the statement has since been improved to 3.3352798 (C-038).
 
 **Current evidence.** Proved 2026-12-03 with a computer-assisted step (THEOREMS.md Proposition 8): a potential using s(x) and the last 7 bits, checked exactly over all cases in 1.8 s. The lower bound is computed (C-031). The Remark after Proposition 8 gives M(n) ≤ (64n − 45)/19 for every n. Potentials of the same form with the last 4, 6 and 8 bits gave 32/9, 256/75 and 64/19 in an uncertified floating-point search, which suggests but does not show that this form stops at 64/19. Refereed 2026-12-03 (THEOREMS.md, Fourth review): correct, with an independent exact checker, `review/check_prop8.py`.
 
