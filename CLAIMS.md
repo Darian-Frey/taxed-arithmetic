@@ -226,9 +226,9 @@ Notation is defined in SPEC.md. Unless an entry says otherwise, Authors is: Shan
 
 **Statement.** λ ≤ 384/115 = 3.33913…, and M(n) ≤ (384n − 269)/115 for every n ≥ 1. With C-038, 3.3352798 ≤ λ < 3.33914.
 
-**Falsification conditions.** An error in Lemma 8.1, 8.2 or 10.1; `tools/verify_potential_flag.py` failing on `data/certificate_lambda_upper_flag.json`, or any correct independent check of that certificate finding a case with E > 0; any n with M(n) > (384n − 269)/115.
+**Falsification conditions.** An error in Lemma 8.1, 8.2 or 10.1; `tools/verify_potential_flag.py` or `review/check_prop10.py` failing on `data/certificate_lambda_upper_flag.json`, or any other correct check of that certificate finding a case with E > 0; any n with M(n) > (384n − 269)/115.
 
-**Current evidence.** Proved 2026-12-03 with a computer-assisted step (THEOREMS.md Proposition 10): a potential using s(x), the last 7 bits, and whether x < 128, checked exactly over all cases in 4 s. Improves C-037's 64/19. No n ≤ 30,000 breaks the explicit bound. The same kind of potential with the last 8 bits gave 384/115 again in an uncertified floating-point search. Not yet reviewed, and checked by one script only.
+**Current evidence.** Proved 2026-12-03 with a computer-assisted step (THEOREMS.md Proposition 10): a potential using s(x), the last 7 bits, and whether x < 128, checked exactly over all cases in 4 s. Improves C-037's 64/19. No n ≤ 30,000 breaks the explicit bound. The same kind of potential with the last 8 bits gave 384/115 again in an uncertified floating-point search. Refereed 2026-12-03 (THEOREMS.md, Sixth review): correct, with an independent exact checker, `review/check_prop10.py`, which also tested 2.7 million real pairs.
 
 **Reversal conditions.** Refuted if a falsification condition fires.
 

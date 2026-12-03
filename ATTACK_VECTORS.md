@@ -40,9 +40,9 @@ Severity: Critical (must hold) | Major (regression on release blocks) | Minor (t
 ### AV-004 Proofs without independent human review
 **Severity:** Critical
 **Description.** The proofs in THEOREMS.md were written by an AI model and reviewed once by another instance of the same kind of model. Shared blind spots are possible.
-**Detection.** One adversarial review, 2026-12-02 (no fatal errors). Review by a different model or a mathematician: not implemented. Second adversarial review, 2026-12-03, of Proposition 5 and Corollary 6: no fatal or major errors, eight minor issues repaired. Third adversarial review, 2026-12-03, of Proposition 7: correct, seven minor issues repaired. Fourth, of the computer-assisted Proposition 8, with an independently written exact checker: correct, seven minor issues repaired. Fifth, of Corollary 9: correct, one major rounding issue (AV-012) and four minor issues repaired.
-**Related claims.** C-004, C-005, C-012, C-031, C-036, C-037, C-038.
-**History.** The first review found ten issues, all repaired. The second found eight, the third seven, the fourth seven and the fifth five, all repaired.
+**Detection.** One adversarial review, 2026-12-02 (no fatal errors). Review by a different model or a mathematician: not implemented. Second adversarial review, 2026-12-03, of Proposition 5 and Corollary 6: no fatal or major errors, eight minor issues repaired. Third adversarial review, 2026-12-03, of Proposition 7: correct, seven minor issues repaired. Fourth, of the computer-assisted Proposition 8, with an independently written exact checker: correct, seven minor issues repaired. Fifth, of Corollary 9: correct, one major rounding issue (AV-012) and four minor issues repaired. Sixth, of the computer-assisted Proposition 10, with an independent exact checker: correct, one major rounding issue (AV-012) and eight minor issues repaired.
+**Related claims.** C-004, C-005, C-012, C-031, C-036, C-037, C-038, C-039.
+**History.** The first review found ten issues, all repaired. The second found eight, the third seven, the fourth seven, the fifth five and the sixth nine, all repaired.
 
 ### AV-003 Proved and computed results conflated
 **Severity:** Major
@@ -56,8 +56,8 @@ Severity: Critical (must hold) | Major (regression on release blocks) | Minor (t
 **Severity:** Major
 **Description.** A proved bound is quoted as a rounded decimal and rounded the unsafe way, so the text claims more than is proved. A lower bound rounded up, or an upper bound rounded down, is false, even when the error is in the sixth decimal place.
 **Detection.** Manual: round lower bounds down and upper bounds up, write exact fractions where possible, and mark truncated decimals with "…". Scripts that print bounds must truncate in the safe direction rather than use ordinary formatting (`tools/lambda_lower.py` does). Reviewers are asked to search every document for each bound.
-**Related claims.** C-037, C-038, C-032.
-**History.** Happened twice on 2026-12-03: 64/19 = 3.368421… quoted as "λ ≤ 3.36842" (fourth review), and 3.33527983… quoted as "λ in [3.33528, …]" and printed as 3.335279835 (fifth review). Both fixed.
+**Related claims.** C-037, C-038, C-039, C-032.
+**History.** Happened three times on 2026-12-03: 64/19 = 3.368421… quoted as "λ ≤ 3.36842" (fourth review); 3.33527983… quoted as "λ in [3.33528, …]" and printed as 3.335279835 (fifth review); and the caps 64/19 and 384/115 quoted as "3.3684" and "3.3391" in plain-terms prose (sixth review). All fixed. Plain-terms paragraphs are where it slips through, so they need the same care as statements. A mechanical check is proposed as IMP-011.
 
 ## Correctness of code
 

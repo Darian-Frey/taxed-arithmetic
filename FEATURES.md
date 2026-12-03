@@ -121,7 +121,7 @@ The author and any AI partner working on the project; later, anyone who wants to
 - `review/` contains code that imports nothing from `taxed.py` and counts carries column by column
 - It reproduces the base cases, the minima for n ≤ 8 and the unreachables
 **Status:** Complete (2026-12-02)
-**Notes:** Written by the reviewing agents. AV-002. Do not refactor it to share code with `taxed.py`. `check_prop5.py` (2026-12-03) checks Corollary 6 and C-031: `python3 review/check_prop5.py`, about 14 s. `check_prop7.py` (2026-12-03) checks Proposition 7: `python3 review/check_prop7.py`, about 9 s. `check_prop8.py` (2026-12-03) re-checks the certificate of Proposition 8 independently: `python3 review/check_prop8.py`, about 90 s. `check_cor9.py` (2026-12-03) re-checks Corollary 9: `python3 review/check_cor9.py`, about 8 s.
+**Notes:** Written by the reviewing agents. AV-002. Do not refactor it to share code with `taxed.py`. `check_prop5.py` (2026-12-03) checks Corollary 6 and C-031: `python3 review/check_prop5.py`, about 14 s. `check_prop7.py` (2026-12-03) checks Proposition 7: `python3 review/check_prop7.py`, about 9 s. `check_prop8.py` (2026-12-03) re-checks the certificate of Proposition 8 independently: `python3 review/check_prop8.py`, about 90 s. `check_cor9.py` (2026-12-03) re-checks Corollary 9: `python3 review/check_cor9.py`, about 8 s. `check_prop10.py` (2026-12-03) re-checks Proposition 10 and tests real pairs: `python3 review/check_prop10.py [CHMAX] [EXHAUSTIVE] [RANDOM]`, about 3 s by default.
 
 ### F-010 Test suite
 **Priority:** Should

@@ -3,7 +3,7 @@
 > **Status:** Active
 > **Provenance:** Proofs written 2026-12-02; constructions machine-checked by `check_window.py`; revised the same day after an adversarial review
 > **Last reviewed:** 2026-12-03
-> **Why this status:** Two theorems, four propositions and four corollaries proved (Propositions 8 and 10 and Corollary 9 computer-assisted), with the base cases 9 ≤ n ≤ 64 and the sets S(1) to S(8) by computation; Theorems 1–2 and Corollaries 3–4 reviewed adversarially on 2026-12-02, Proposition 5 and Corollary 6, Proposition 7, and Proposition 8, and Corollary 9, on 2026-12-03; Proposition 10 (2026-12-03) not yet reviewed; no outside review
+> **Why this status:** Two theorems, four propositions and four corollaries proved (Propositions 8 and 10 and Corollary 9 computer-assisted), with the base cases 9 ≤ n ≤ 64 and the sets S(1) to S(8) by computation; Theorems 1–2 and Corollaries 3–4 reviewed adversarially on 2026-12-02, Proposition 5 and Corollary 6, Proposition 7, and Proposition 8, and Corollary 9, on 2026-12-03, and Proposition 10, on 2026-12-03; no outside review
 
 ## Definitions
 
@@ -186,23 +186,23 @@ with A ≥ 0 and two tables h0, h1 of 2^k numbers each. Lemma 8.1 applies to any
 
 So it suffices that every case of 1, and every case of 2 with every allowed ch ≥ 0 (ch = 0 only, under the condition in 3), has E ≤ K. Then λ ≤ 1 + Φ(1) + K = 1 + A + h0(1) + K.
 
-**The computation.** `data/certificate_lambda_upper_flag.json` gives k = 7, A = 128/115, K = 0, and the 256 values of h0 and h1 as exact fractions with denominator 115, with h0(1) = 141/115, so that 1 + A + h0(1) = 384/115. `tools/verify_potential_flag.py` checks, in exact integer arithmetic:
+**The computation.** `data/certificate_lambda_upper_flag.json` gives k = 7, A = 128/115, K = 0, and the 256 values of h0 and h1 as exact fractions with denominator 115 (h0(0) is listed as 0 but never used, since every total is at least 1), with h0(1) = 141/115, so that 1 + A + h0(1) = 384/115. `tools/verify_potential_flag.py` checks, in exact integer arithmetic:
 
-- all 16,129 pairs of small numbers below 128, exactly (case 1);
-- all 49,152 other pairs of states, each with every ch ≤ 4095 where ch may be positive (cases 2 and 3);
-- every larger ch by the same tail bound as Proposition 8, (1 − A)c + A(k + bitlen(c)) + max h − 2 min h, taken over both tables. This holds because A > 1, is decreasing in c from c = 2^12, and is negative there.
+- all 16,129 pairs of small numbers from 1 to 127, exactly (case 1);
+- all 48,896 other pairs of states (127 small and 128 large states, so 255² − 127² pairs), each with every ch ≤ 4095 where ch may be positive (cases 2 and 3);
+- every larger ch by the same tail bound as Proposition 8, (1 − A)c + A(k + bitlen(c)) + max h − 2 min h, taken over both tables (h0(0) included, which only makes it larger). It is an upper bound for E for the same reasons as in Proposition 8. On each range 2^j ≤ c < 2^(j+1) it is largest at c = 2^j, because 1 − A < 0. Its value at 2^(j+1) minus its value at 2^j is (1 − A)2^j + A = (128 − 13·2^j)/115, which is negative for every j ≥ 4 (not every j ≥ 1 as in Proposition 8, because A is now close to 1). At j = 12 the value is (−53248 + 2560 + 627)/115 < 0, so the bound is negative for every c ≥ 2^12.
 
 The largest E is 0, so K = 0 works, and λ ≤ 384/115. ∎
 
 **Remark (an explicit bound).** For this certificate the least value of Φ is Φ(1) = 269/115. A large x has s(x) ≥ s(x mod 2^k) + 1, and with that every large x has Φ(x) ≥ 151/23 > 269/115; the small x are checked one by one. So Lemma 8.1's inequality gives M(n) ≤ 384n/115 − 269/115 = (384n − 269)/115 for every n ≥ 1, with equality at n = 1. The data agree: no n ≤ 30,000 breaks it.
 
-**Computed parts (AV-003).** The check of all cases above, and the minimum of Φ in the Remark. Lemma 10.1 is proved by hand; Lemmas 8.1 and 8.2 are reused from Proposition 8. The potential was found by linear programming (`tools/potential_cut.py`, which needs scipy and the Rust program `cutgen`); how it was found does not matter to the proof, only that the certificate passes the check. As a check against slips, not part of the proof, the inequality was also tested directly on 132,640 real pairs.
+**Computed parts (AV-003).** The check of all cases above, and the minimum of Φ in the Remark. Lemma 10.1 is proved by hand; Lemmas 8.1 and 8.2 are reused from Proposition 8. The potential was found by linear programming (`tools/potential_cut.py`, which needs scipy and the Rust program `cutgen`); how it was found does not matter to the proof, only that the certificate passes the check. As a check against slips, not part of the proof, the inequality was also tested directly on 132,640 real pairs by the author's script, and on 2.7 million by the reviewer's (`review/check_prop10.py`), including adversarial families: numbers near powers of 2, a small number added to one with long runs of 1s from column 7, and two large numbers with colliding high parts.
 
-**Why the flag helps.** The linear program behind Proposition 8 has a dual, which can be read as a "pretend bracketing" that only knows each number's last k digits. At k = 7 it reaches 64/19 = 128/38 with a cycle that adds 38 ones and gains exactly 128. One of its steps is 1 + 3 → 7, which needs a carry in columns 7 and above. Real 1 and 3 have no bits there, but Proposition 8's potential cannot tell them from large numbers ending in …0000001 and …0000011. Item 3 of Lemma 10.1 rules such steps out. The new bound is still not the truth: its own dual cheats by assuming that the high parts of two large numbers never carry into each other when they are added.
+**Why the flag helps (an observation from uncertified floating-point LP solutions, not saved in the repository; the dual values come from scipy's `res.ineqlin.marginals` for `tools/potential_lp.py` and `tools/potential_lp_flag.py`).** The linear program behind Proposition 8 has a dual, which can be read as a "pretend bracketing" that only knows each number's last k digits. At k = 7 it reaches 64/19 = 128/38 with a cycle that adds 38 ones and gains exactly 128. One of its steps is 1 + 3 → 7, which needs a carry in columns 7 and above. Real 1 and 3 have no bits there, but Proposition 8's potential cannot tell them from large numbers ending in …0000001 and …0000011. Item 3 of Lemma 10.1 rules such steps out. The new bound is still not the truth: in its own dual, many of the additions of two large numbers have ch = 0, which the relaxation allows (Lemma 10.1 says nothing about ch when both numbers are large) but which real numbers whose high parts keep growing cannot always manage.
 
-**What did not help (floating-point searches, not proofs).** The same potential with k = 8 gives 384/115 again. Knowing the high part ⌊x/2^k⌋ exactly whenever it is below R, for k = 5 and 6 and R up to 8, gives nothing better than 64/19. So it is the window of k digits on large numbers, together with exact small numbers, that matters, and k = 7 seems to be where this form stops.
+**What did not help (floating-point searches, not proofs).** The same potential with k = 8 gives 384/115 again. Knowing the high part ⌊x/2^k⌋ exactly whenever it is below R, for k = 5 and 6 and R up to 8, gives nothing better than 64/19; this variant was not tried at k = 7. This suggests, but does not show, that the width of the window on large numbers matters more than how far exact arithmetic reaches, and that this form stops at k = 7. (Proposition 8's form also tied at k = 7 and 8.)
 
-In plain terms: Proposition 8 gave every number a score from its 1 bits and its last seven binary digits. This proof also lets the score depend on whether the number is below 128, and for those numbers the computer works out every addition exactly instead of allowing for unknown higher digits. That removes a loophole that let the old score be beaten on paper by impossible additions, and the cap on the dearest ratio drops from 3.3684 to 3.3391. The true value, from the lower bound, is at least 3.33527, so the remaining gap is about 0.0039, down from 0.033.
+In plain terms: Proposition 8 gave every number a score from its 1 bits and its last seven binary digits. This proof also lets the score depend on whether the number is below 128, and for those numbers the computer works out every addition exactly instead of allowing for unknown higher digits. That removes a loophole that let the old score be beaten on paper by impossible additions, and the cap on the dearest ratio drops from 64/19 = 3.3684… to 384/115 = 3.3391…. The true value, from the lower bound, is at least 3.33527, so the remaining gap is about 0.0039, down from 0.033.
 
 ## The sets S(1) to S(8)
 
@@ -276,11 +276,19 @@ A separate agent, given this document, SPEC.md, C-038 and the certificate, refer
 - Minor issues: the 3.33511 / 3.33520 / 3.33523 figures not labelled as dearest-halves lower bounds; the step V ∈ S(2^100 × 298,679) left implicit; C-038's falsification condition tied to one script; older statements quoting the superseded 3.33490 without a cross-reference. All repaired in this revision.
 - Independent confirmations: the certificate's 4,308 splits form a valid bracketing of exactly 298,679 ones with total 996,166; 100 doublings, each checked to equal 2v + s(v), give V = 1262805697608710559946003977320175232 and the ratio 3.33527983465…, which is at least 3.3352798 and below 3.33528; its own dearest-halves recursion to 100,000 agrees with all 1,231 certificate block sizes in that range.
 
+### Sixth review, 2026-12-03
+
+A separate agent, given this document, SPEC.md, C-039 and the certificate, refereed Proposition 10. It wrote its own exact checker before reading `tools/verify_potential_flag.py`. Its code is `review/check_prop10.py`; it shares nothing with `tools/` or `taxed-rs/`.
+
+- Verdicts: Proposition 10 correct; C-039 correct. No fatal errors; nothing touches the proof.
+- One major issue: the plain-terms paragraph said the cap "drops from 3.3684 to 3.3391", rounding both upper bounds down (AV-012, third occurrence). Fixed.
+- Minor issues: README still quoted λ < 3.36843; the count of non-small pairs was 49,152 instead of 48,896; the tail sentence called the bound decreasing in c, when what decreases is its maximum on each range, and only from j = 4; h0(0) not marked as unused; the slip check had no adversarial pairs; "Why the flag helps" rested on an unsaved floating-point dual and was imprecise; "What did not help" overstated what the searches show. All repaired in this revision.
+- Independent confirmations: every case of Lemma 10.1 in exact arithmetic, with ch up to 8,191 and its own tail from 2^13, maximum E = 0; Φ(1) = 269/115, so λ ≤ 384/115; least Φ over large x is 151/23, at x = 128; 2.7 million real pairs, including adversarial families, satisfy the inequality; no n ≤ 30,000 breaks M(n) ≤ (384n − 269)/115. Its case handling is equivalent to the author's.
+
 ## Not yet done
 
 - The value of λ. Proposition 10 shows λ ≤ 384/115 = 3.33913…, against the computed lower bound 3.3352798 (Corollary 9). Potentials of the same kind using the last 8 bits gave no improvement in an uncertified floating-point search, and the same held for Proposition 8's kind, which stopped at 64/19 = 3.36842…. Before that, Proposition 7 gave λ ≤ 4: M(n)/n is 3.33477 at n = 30,000 and rising only slowly (C-032). The best ratio of the dearest-halves recursion for n ≤ 30,000 is 98,443/29,519 = 3.33490…, at n = 29,519 (C-031).
 
-- Proposition 10 (added 2026-12-03) has not been reviewed; its certificate is checked by one script only.
-- No review by a person or by an outside mathematician. All five reviewers above are the same kind of model as the author.
+- No review by a person or by an outside mathematician. All six reviewers above are the same kind of model as the author.
 - An earlier version of this document said the base cases had been cross-checked "with separate code". That was wrong: the cross-check reused the same carry routine. The independent check is the one in `review/`.
 - `results.csv` for n > 300 and `witnesses.csv` have not been independently checked. Neither is used by the proofs.

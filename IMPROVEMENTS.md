@@ -13,6 +13,16 @@ Effort vocabulary: trivial | small | medium | large.
 
 ## Suggested
 
+### IMP-011: Mechanical check of quoted bounds
+**Status:** suggested
+**Found:** 2026-12-03 (sixth review, third AV-012 occurrence)
+**Location:** new script, e.g. tools/check_bounds.py
+**Effort:** small
+**Description.** Rounded decimals of proved bounds have been quoted in the unsafe direction three times, each caught only by a reviewer (AV-012).
+**Proposal.** A script that knows each proved bound as an exact fraction with its direction (λ ≥ 3.33527983…, λ ≤ 384/115, and so on), finds every decimal quoted next to it in the Markdown documents and in the output of the verifier scripts, and fails if any lower bound is rounded up or upper bound rounded down.
+**Trade-offs.** Matching numbers to the bound they describe in prose is heuristic; it will need a list of patterns and may give false alarms on historical text.
+**Notes.** AV-012.
+
 ### IMP-010: Warm-started LP rounds in `potential_cut.py`
 **Status:** suggested
 **Found:** 2026-12-03 (k = 8 search for Proposition 10)
