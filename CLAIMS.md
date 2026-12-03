@@ -187,7 +187,7 @@ Notation is defined in SPEC.md. Unless an entry says otherwise, Authors is: Shan
 
 **Falsification conditions.** An error in the proof of Proposition 7; any n with M(n) > 4n − 3.
 
-**Current evidence.** Proved 2026-12-03 (THEOREMS.md Proposition 7), with no computed step. Consistent with the data: M(n) ≤ 4n − 3 for every n ≤ 30,000, with equality only at n = 1, and M(n)/(4n − 3) never exceeds 0.834 for n ≥ 100. Not yet reviewed.
+**Current evidence.** The upper bound is proved, with no computed step (THEOREMS.md Proposition 7); the lower bound 3.33490 is computed (C-031). The Remark after Proposition 7 sharpens the bound to 4n − 4 for n ≥ 2, so equality holds only at n = 1. Consistent with the data: M(n)/(4n − 3) never exceeds 0.834 for n ≥ 100, n ≤ 30,000. Refereed 2026-12-03 (THEOREMS.md, Third review): correct, with independent checks in `review/check_prop7.py`.
 
 **Reversal conditions.** Refuted if a falsification condition fires.
 

@@ -27,6 +27,7 @@ Format follows [Keep a Changelog](https://keepachangelog.com). No versions relea
 - 2026-12-03: THEOREMS.md Proposition 7: every total of n ones is at most 4n − 3, so λ is finite and at most 4. Claim C-036.
 
 ### Changed
+- 2026-12-03: THEOREMS.md Proposition 7 revised after a third adversarial review (seven minor issues); fact F3 and a Remark (every total at most 4n − 4 for n ≥ 2) added; `review/check_prop7.py` added.
 - 2026-12-03: THEOREMS.md Proposition 5 and Corollary 6 revised after a second adversarial review (eight minor issues); `review/check_prop5.py` added.
 - 2026-12-03: IMP-008 repository layout: scripts to `tools/`, data to `data/`; `taxed-rs` writes to `data/` by default and gains `--witnesses-to M`.
 - 2026-12-03: C-014 refuted by proof (λ > 10/3); C-015 and C-030 refuted as a consequence. Phase 2 goal changed (D-014).

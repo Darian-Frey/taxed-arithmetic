@@ -6,7 +6,7 @@ Taxed arithmetic: the operation a ⊕ b = a + b + (binary carries), and the sets
 
 ## Current state
 
-- `THEOREMS.md`: Theorems 1 and 2, Corollaries 3 and 4 (refereed once by an AI reviewer); Proposition 5 and Corollary 6, added 2026-12-03, refereed once by an AI reviewer the same day (`review/check_prop5.py`); Proposition 7 (λ ≤ 4), added 2026-12-03, not yet reviewed. One open cosmetic bug (BUG-007).
+- `THEOREMS.md`: Theorems 1 and 2, Corollaries 3 and 4 (refereed once by an AI reviewer); Proposition 5 and Corollary 6, added 2026-12-03, refereed once by an AI reviewer the same day (`review/check_prop5.py`); Proposition 7 (λ ≤ 4), added and refereed 2026-12-03 (`review/check_prop7.py`). One open cosmetic bug (BUG-007).
 - `CLAIMS.md`: 36 claims: 19 Supported, 10 Proposed, 7 Refuted.
 - Layout: Python scripts in `tools/`, data in `data/`, Rust core in `taxed-rs/`, documents at the top level. Scripts find `data/` from their own location.
 - `tools/taxed.py`: works, base 2 only. `data/results.csv` covers n ≤ 30,000 (from `taxed-rs`, 39 s) and is committed. `witnesses.csv` is not committed (D-012): regenerate it with the `taxed-rs` line below.
@@ -28,9 +28,9 @@ Acceptance: each of those claims has its Current evidence updated with the new r
 
 Done 2026-12-03: all three steps. Computed to n = 1,000; C-013 refuted and replaced by C-027; second exception n = 583 (C-028); chain to 10^9 gives exact-looking constants (C-026). Then to n = 30,000 with `taxed-rs`: C-014 (10/3) refuted by proof (Proposition 5, Corollary 6), taking C-015 and C-030 with it; replacements C-031 to C-034; 110 exceptions (C-035).
 
-λ proved finite, 3.33490 ≤ λ ≤ 4 (Proposition 7, C-036), not yet reviewed.
+λ proved finite, 3.33490 ≤ λ ≤ 4 (Proposition 7, C-036; refereed).
 
-Open next: narrow the bounds on λ (C-032); get Proposition 7 reviewed. Prove C-026 from the low 8 bits of the chain. Explain the exceptions and the doubling pattern in hole depths (C-027, C-035). Independent check of the data beyond n = 300 (AV-002).
+Open next: narrow the bounds on λ (C-032); the upper bound needs a sharper count of the 1 bits a tax adds back (THEOREMS.md, Third review). Prove C-026 from the low 8 bits of the chain. Explain the exceptions and the doubling pattern in hole depths (C-027, C-035). Independent check of the data beyond n = 300 (AV-002).
 
 ## Invariants
 
