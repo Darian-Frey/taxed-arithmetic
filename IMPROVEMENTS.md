@@ -52,15 +52,6 @@ Effort vocabulary: trivial | small | medium | large.
 **Trade-offs.** No gain in rigour, and every bound would sit at its edge, making the proof easier to get wrong. Only worth it for a hand-checkable version.
 **Notes.** D-005.
 
-### IMP-008: Repository layout
-**Status:** suggested
-**Found:** 2026-12-03
-**Location:** cross-cutting
-**Effort:** trivial
-**Description.** Scripts, data and documents share the top level.
-**Proposal.** Move scripts to `tools/` and data to `data/`.
-**Trade-offs.** Every path in README.md, SPEC.md, CLAUDE.md and the scripts' output locations changes. Not worth doing until there are more files.
-
 ### IMP-009: Vectorise `taxed.py exceptions`
 **Status:** suggested
 **Found:** 2026-12-03
@@ -71,6 +62,16 @@ Effort vocabulary: trivial | small | medium | large.
 **Trade-offs.** None worth noting.
 
 ## Applied
+
+### IMP-008: Repository layout
+**Status:** applied (2026-12-03)
+**Found:** 2026-12-03
+**Location:** cross-cutting
+**Effort:** trivial
+**Description.** Scripts, data and documents share the top level.
+**Proposal.** Move scripts to `tools/` and data to `data/`.
+**Trade-offs.** Every path in README.md, SPEC.md, CLAUDE.md and the scripts' output locations changes. Not worth doing until there are more files.
+**Outcome.** Python scripts in `tools/`, data in `data/`, documents left at the top level; `taxed-rs/` and `review/` unchanged. Scripts locate `data/` from their own path and `taxed-rs` writes there by default, so commands work from any folder. Moved with `git mv`. `taxed-rs --witnesses-to M` added so that one command refreshes both data files without shortening `results.csv`.
 
 ### IMP-007: Compiled core
 **Status:** applied (2026-12-03)

@@ -159,7 +159,7 @@ Notation is defined in SPEC.md. Unless an entry says otherwise, Authors is: Shan
 
 **Statement.** M(n)/n tends to a limit λ (possibly infinite), λ = sup M(n)/n, and λ > 10/3. More precisely λ ≥ 3.33490.
 
-**Falsification conditions.** An error in Proposition 5 or Corollary 6; a bracketing in `certificate_C-014.txt` that does not total 22,667.
+**Falsification conditions.** An error in Proposition 5 or Corollary 6; a bracketing in `data/certificate_C-014.txt` that does not total 22,667.
 
 **Current evidence.** Proved, except that the value of the certificate bracketing is computed (`lower_bound.py`, column-by-column carries). The figure 3.33490 is L(29519)/29519 = 98,443/29,519, where L is the dearest-halves recursion of `lower_bound.py`; each L(n) is the value of a real bracketing, so it is a lower bound for λ. Computed with numpy, not written out as a certificate.
 

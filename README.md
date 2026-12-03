@@ -23,16 +23,21 @@ Headline results so far (see [CLAIMS.md](CLAIMS.md) and [THEOREMS.md](THEOREMS.m
 
 ## Quick start
 
+Build the fast core once (see below), then from the repository root:
+
 ```bash
-taxed-rs/target/release/taxed-rs 1000 --witnesses   # same as taxed.py 1000, in 0.2 s
-python3 taxed.py 1000         # compute S(n) for n <= 1000 (11 min); writes results.csv and witnesses.csv
-python3 taxed.py show 9 17    # print a bracketing of 9 ones that totals 17
-python3 check_window.py       # machine-check the induction in THEOREMS.md
-python3 primes_test.py        # first prime-distribution tests
-python3 taxed.py exceptions   # n where the dearest total is not built from dearest halves
-python3 chain.py 1e9          # chain density and odd fraction up to 10^9
-python3 complexity.py         # fewest 1s for each number; needs witnesses.csv
+taxed-rs/target/release/taxed-rs 30000 --witnesses-to 1000   # data/results.csv to n = 30,000 and
+                                                             # data/witnesses.csv to n = 1,000, in about 40 s
+python3 tools/taxed.py show 9 17    # print a bracketing of 9 ones that totals 17
+python3 tools/check_window.py       # machine-check the induction in THEOREMS.md
+python3 tools/lower_bound.py        # rebuild and check the certificate behind Corollary 6
+python3 tools/primes_test.py        # first prime-distribution tests
+python3 tools/chain.py 1e9          # chain density and odd fraction up to 10^9
+python3 tools/complexity.py         # fewest 1s for each number; needs data/witnesses.csv
+python3 review/brute.py             # the reviewer's independent brute force
 ```
+
+`python3 tools/taxed.py N` is the original, slower Python version of the core: same output, 11 minutes for N = 1,000. Any run of either core with a smaller N than before shortens `data/results.csv`.
 
 ## Build requirements
 
@@ -42,24 +47,26 @@ Python 3.10 or later and numpy for the scripts. For the fast core, Rust (`cargo`
 cd taxed-rs && cargo build --release
 ```
 
-Running time for `taxed.py N` grows roughly with N to the fourth power: about 6 seconds for N = 300 and 11 minutes for N = 1,000. `taxed-rs` gives the same output and grows roughly with N squared: 0.2 seconds for N = 1,000, about 30 seconds for N = 8,000.
+Running time for `tools/taxed.py N` grows roughly with N to the fourth power: about 6 seconds for N = 300 and 11 minutes for N = 1,000. `taxed-rs` gives the same output and grows roughly with N squared: 0.2 seconds for N = 1,000, about 30 seconds for N = 8,000.
 
 ## Project structure
 
 ```
-taxed.py           core tool: S(n), witnesses, bracketing printer
-taxed-rs/          fast core in Rust: same output as taxed.py, two algorithms
-check_window.py    machine check of Theorem 2
-primes_test.py     chain and pair tests against the primes
-chain.py           chain constants to a chosen limit, in constant memory
-complexity.py      taxed complexity: fewest 1s for each m; writes complexity.csv
-complexity.csv     m, complexity for m <= 1999
-lower_bound.py     builds and checks the bracketing that refutes C-014
-certificate_C-014.txt   that bracketing: 6,800 ones totalling 22,667 > 10n/3
-results.csv        n, size, min, max, chain, holes for n <= 30000 (made by taxed-rs)
-witnesses.csv      one decomposition value = a (+) b for every value; not committed, made by taxed.py (D-012)
-review/            independent code written by the reviewer; shares nothing with taxed.py
-THEOREMS.md        proofs
+*.md               documents: claims, proofs, decisions, roadmap and the rest (see below)
+tools/             Python scripts
+  taxed.py           original core: S(n), witnesses, bracketing printer, exceptions check
+  check_window.py    machine check of Theorem 2
+  lower_bound.py     builds and checks the bracketing that refutes C-014
+  chain.py           chain constants to a chosen limit, in constant memory
+  complexity.py      taxed complexity: fewest 1s for each m
+  primes_test.py     chain and pair tests against the primes
+taxed-rs/          fast core in Rust: same output as tools/taxed.py, two algorithms
+review/            independent code written by the reviewer; shares nothing with the other code
+data/
+  results.csv        n, size, min, max, chain, holes for n <= 30000
+  complexity.csv     m, complexity for m <= 1999
+  certificate_C-014.txt   6,800 ones bracketed to total 22,667 > 10n/3 (Corollary 6)
+  witnesses.csv      one decomposition value = a (+) b per value; not committed, regenerate it (D-012)
 ```
 
 ## Documentation
@@ -77,7 +84,7 @@ THEOREMS.md        proofs
 
 ## License
 
-- Code (`*.py`, including `review/`): MIT, see [LICENSE](LICENSE).
-- Documents (`*.md`) and data (`results.csv`, `witnesses.csv`): CC BY 4.0, see [LICENSE-DOCS.md](LICENSE-DOCS.md).
+- Code (`tools/`, `review/`, `taxed-rs/`): MIT, see [LICENSE](LICENSE).
+- Documents (`*.md`) and data (`data/`): CC BY 4.0, see [LICENSE-DOCS.md](LICENSE-DOCS.md).
 
 See D-011 in [DECISIONS.md](DECISIONS.md).

@@ -1,4 +1,5 @@
 __pycache__/
 *.pyc
-witnesses.csv
+data/witnesses.csv
+*.tmp
 target/

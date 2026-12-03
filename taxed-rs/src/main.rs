@@ -16,7 +16,9 @@
 //!           only the few absent values near the top need a full search. Exact,
 //!           with no unproved assumption about the shape of S(n).
 //!
-//! Usage: taxed-rs N [--brute] [--witnesses] [--out DIR] [--threads T]
+//! Usage: taxed-rs N [--brute] [--witnesses | --witnesses-to M] [--out DIR] [--threads T]
+//! --witnesses-to M writes witnesses only for n <= M (they grow as n^2).
+//! Output goes to the repository data/ folder unless --out is given.
 
 use std::env;
 use std::fs::{self, File};
@@ -200,16 +202,22 @@ fn step_brute(n: usize, s: &[Set], lo: u64, hi: u64, threads: usize) -> Vec<(u64
 
 fn main() {
     let args: Vec<String> = env::args().skip(1).collect();
-    let usage = "usage: taxed-rs N [--brute] [--witnesses] [--out DIR] [--threads T]";
+    let usage = "usage: taxed-rs N [--brute] [--witnesses | --witnesses-to M] [--out DIR] [--threads T]";
     let mut big_n: Option<usize> = None;
-    let (mut brute, mut witnesses) = (false, false);
-    let mut out = String::from(".");
+    let mut brute = false;
+    let mut wit_to: Option<Option<usize>> = None; // Some(None): up to N
+    // default: the repository data/ folder, wherever the program is run from
+    let mut out = String::from(concat!(env!("CARGO_MANIFEST_DIR"), "/../data"));
     let mut threads = std::thread::available_parallelism().map(|t| t.get()).unwrap_or(1);
     let mut k = 0;
     while k < args.len() {
         match args[k].as_str() {
             "--brute" => brute = true,
-            "--witnesses" => witnesses = true,
+            "--witnesses" => wit_to = Some(None),
+            "--witnesses-to" => {
+                k += 1;
+                wit_to = Some(Some(args.get(k).and_then(|m| m.parse().ok()).expect(usage)));
+            }
             "--out" => {
                 k += 1;
                 out = args.get(k).expect(usage).clone();
@@ -223,12 +231,13 @@ fn main() {
         k += 1;
     }
     let big_n = big_n.expect(usage);
+    let wit_to: Option<usize> = wit_to.map(|m| m.unwrap_or(big_n).min(big_n));
     let res_path = format!("{out}/results.csv");
     let wit_path = format!("{out}/witnesses.csv");
     // write to temporary files and rename at the end, so an interrupted run
     // never leaves a shortened results.csv behind
     let mut res = BufWriter::new(File::create(format!("{res_path}.tmp")).unwrap());
-    let mut wit = witnesses.then(|| BufWriter::new(File::create(format!("{wit_path}.tmp")).unwrap()));
+    let mut wit = wit_to.map(|_| BufWriter::new(File::create(format!("{wit_path}.tmp")).unwrap()));
     write!(res, "n,size,min,max,chain,holes\r\n").unwrap();
     if let Some(w) = wit.as_mut() {
         write!(w, "n,value,i,a,b\r\n").unwrap();
@@ -254,7 +263,7 @@ fn main() {
         chain = tadd(chain, 1);
         let holes: Vec<String> = set.holes().iter().map(|h| h.to_string()).collect();
         write!(res, "{},{},{},{},{},{}\r\n", n, set.size, set.min(), set.max(), chain, holes.join(" ")).unwrap();
-        if let Some(w) = wit.as_mut() {
+        if let (Some(w), true) = (wit.as_mut(), n <= wit_to.unwrap_or(0)) {
             for &(v, (i, a, b)) in &vals {
                 write!(w, "{n},{v},{i},{a},{b}\r\n").unwrap();
             }

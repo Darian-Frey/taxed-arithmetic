@@ -8,9 +8,10 @@ Taxed arithmetic: the operation a ⊕ b = a + b + (binary carries), and the sets
 
 - `THEOREMS.md`: Theorems 1 and 2, Corollaries 3 and 4 (refereed once by an AI reviewer); Proposition 5 and Corollary 6, added 2026-12-03, not yet refereed. One open cosmetic bug (BUG-007).
 - `CLAIMS.md`: 35 claims: 18 Supported, 10 Proposed, 7 Refuted.
-- `taxed.py`: works, base 2 only. `results.csv` covers n ≤ 30,000 (from `taxed-rs`, 39 s) and is committed. `witnesses.csv` is not committed (D-012): regenerate it with `python3 taxed.py 1000` (11 minutes) when needed.
+- Layout: Python scripts in `tools/`, data in `data/`, Rust core in `taxed-rs/`, documents at the top level. Scripts find `data/` from their own location.
+- `tools/taxed.py`: works, base 2 only. `data/results.csv` covers n ≤ 30,000 (from `taxed-rs`, 39 s) and is committed. `witnesses.csv` is not committed (D-012): regenerate it with the `taxed-rs` line below.
 - `taxed-rs/`: Rust core, byte-identical output to `taxed.py`, n = 1,000 in 0.2 s (F-016, D-013). Use it for anything beyond n = 300; `taxed.py` stays as the reference and for `show`.
-- `check_window.py`, `primes_test.py`, `chain.py`: work. `taxed.py exceptions` lists dearest-tree exceptions (F-008).
+- `tools/check_window.py`, `primes_test.py`, `chain.py`, `complexity.py`, `lower_bound.py`: work. `tools/taxed.py exceptions` lists dearest-tree exceptions (F-008) but is slow on 30,000 rows (IMP-009).
 - `review/`: independent code from the reviewer. Works. Do not couple it to `taxed.py`.
 - Not kept: the scripts behind C-016 (n = 88) and C-017 (associative spectrum). See IMP-002, IMP-005.
 - Licence: MIT for code, CC BY 4.0 for documents and data (D-011, accepted 2026-12-03).
@@ -42,14 +43,15 @@ Open next: is λ finite, and what is it (C-032)? Prove C-026 from the low 8 bits
 
 ```bash
 (cd taxed-rs && cargo build --release)
-taxed-rs/target/release/taxed-rs 1000 --witnesses   # results.csv and witnesses.csv in 0.2 s; --brute for all-pairs
-python3 taxed.py 1000       # regenerates results.csv and witnesses.csv (11 min); a smaller N overwrites results.csv with fewer rows
-python3 check_window.py     # must finish with no assertion error
-python3 review/brute.py     # independent brute force
-python3 primes_test.py
-python3 taxed.py exceptions # dearest-tree exceptions in results.csv
-python3 chain.py 1e9        # chain constants
-python3 complexity.py       # taxed complexity, needs witnesses.csv
+taxed-rs/target/release/taxed-rs 30000 --witnesses-to 1000   # data/results.csv (n ≤ 30,000) and data/witnesses.csv (n ≤ 1,000), ~40 s; --brute for all-pairs
+python3 tools/check_window.py     # must finish with no assertion error
+python3 tools/lower_bound.py      # rebuilds data/certificate_C-014.txt; must report n = 6,800
+python3 review/brute.py           # independent brute force
+python3 review/compare.py 300 data/results.csv
+python3 tools/primes_test.py
+python3 tools/chain.py 1e9        # chain constants
+python3 tools/complexity.py       # taxed complexity, needs data/witnesses.csv
+python3 tools/taxed.py show 9 17  # print a bracketing (Python core)
 ```
 
 Python 3.10 or later, numpy.

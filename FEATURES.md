@@ -19,7 +19,7 @@ The author and any AI partner working on the project; later, anyone who wants to
 ### F-001 Compute S(n) with witnesses
 **Priority:** Must
 **Acceptance:**
-- `python3 taxed.py N` computes S(n) for all n ≤ N in base 2
+- `python3 tools/taxed.py N` computes S(n) for all n ≤ N in base 2
 - For N = 8 the sets equal those listed in THEOREMS.md
 - Every stored witness (i, a, b) satisfies a ⊕ b = value with a in S(i) and b in S(n − i)
 **Status:** Complete (2026-12-02)
@@ -28,8 +28,8 @@ The author and any AI partner working on the project; later, anyone who wants to
 ### F-002 Print a bracketing
 **Priority:** Must
 **Acceptance:**
-- `python3 taxed.py show n value` prints a bracketing string that evaluates to value, or reports that value is not in S(n)
-- `python3 taxed.py show 9 17` prints a string evaluating to 17
+- `python3 tools/taxed.py show n value` prints a bracketing string that evaluates to value, or reports that value is not in S(n)
+- `python3 tools/taxed.py show 9 17` prints a string evaluating to 17
 **Status:** Complete (2026-12-02)
 
 ### F-003 Results and witness files
@@ -52,12 +52,12 @@ The author and any AI partner working on the project; later, anyone who wants to
 - Reports every n ≤ N where M(n) exceeds the maximum of M(i) ⊕ M(n − i)
 - Reports exactly n = 88 for N = 300
 **Status:** Complete (2026-12-03)
-**Notes:** IMP-002, C-016. Run `python3 taxed.py exceptions` after `taxed.py N`; it reads `results.csv`, so the file format is unchanged.
+**Notes:** IMP-002, C-016. Run `python3 tools/taxed.py exceptions` after a core run; it reads `data/results.csv`, so the file format is unchanged.
 
 ### F-016 Fast core in Rust
 **Priority:** Should
 **Acceptance:**
-- `taxed-rs N` writes `results.csv`, and with `--witnesses` also `witnesses.csv`, in the formats of SPEC.md §4
+- `taxed-rs N` writes `data/results.csv`, and with `--witnesses` (or `--witnesses-to M`, for n ≤ M only) also `data/witnesses.csv`, in the formats of SPEC.md §4
 - The output is byte-identical to `taxed.py` for N = 1,000, in both the default algorithm and `--brute`
 - The two algorithms give byte-identical output for N = 2,000
 - Progress and an estimate of the time left go to stderr; output files are written under temporary names and renamed at the end
@@ -67,7 +67,7 @@ The author and any AI partner working on the project; later, anyone who wants to
 ### F-015 Taxed complexity
 **Priority:** Could
 **Acceptance:**
-- `python3 complexity.py` reads `witnesses.csv` and writes `complexity.csv` (m, fewest 1s) for every m ≤ 2N − 1
+- `python3 tools/complexity.py` reads `data/witnesses.csv` and writes `data/complexity.csv` (m, fewest 1s) for every m ≤ 2N − 1
 - Leaves the entry empty for 2, 4, 5, 10 and 12, and compares each value with the least n whose maximum reaches m
 **Status:** Complete (2026-12-03)
 **Notes:** C-029, C-030. ROADMAP Phase 3.
@@ -75,7 +75,7 @@ The author and any AI partner working on the project; later, anyone who wants to
 ### F-017 Certificate for C-014
 **Priority:** Should
 **Acceptance:**
-- `python3 lower_bound.py` finds the least n whose dearest-halves bracketing exceeds 10n/3, writes it to `certificate_C-014.txt` and re-evaluates it with a column-by-column carry counter
+- `python3 tools/lower_bound.py` finds the least n whose dearest-halves bracketing exceeds 10n/3, writes it to `data/certificate_C-014.txt` and re-evaluates it with a column-by-column carry counter
 - Reports n = 6,800 and total 22,667
 **Status:** Complete (2026-12-03)
 **Notes:** THEOREMS.md Corollary 6, C-031.
@@ -85,7 +85,7 @@ The author and any AI partner working on the project; later, anyone who wants to
 ### F-004 Machine check of Theorem 2
 **Priority:** Must
 **Acceptance:**
-- `python3 check_window.py` confirms the base cases 9 ≤ n ≤ 64 and the four constructions for every n up to 200,000 and for random n up to 2^201
+- `python3 tools/check_window.py` confirms the base cases 9 ≤ n ≤ 64 and the four constructions for every n up to 200,000 and for random n up to 2^201
 - Exits with an assertion error on any failure
 **Status:** Complete (2026-12-02)
 **Notes:** C-012, AV-003.
@@ -110,7 +110,7 @@ The author and any AI partner working on the project; later, anyone who wants to
 ### F-005 Prime tests
 **Priority:** Could
 **Acceptance:**
-- `python3 primes_test.py` prints prime counts on the chain against naive, parity-adjusted and mod-6-adjusted expectations, and prime rates of a ⊕ b against a + b
+- `python3 tools/primes_test.py` prints prime counts on the chain against naive, parity-adjusted and mod-6-adjusted expectations, and prime rates of a ⊕ b against a + b
 **Status:** Complete (2026-12-02)
 **Notes:** C-022, C-023, AV-008.
 
@@ -119,7 +119,7 @@ The author and any AI partner working on the project; later, anyone who wants to
 **Acceptance:**
 - Computes the chain's density and odd fraction to a chosen limit without a prime sieve, in memory independent of the limit
 **Status:** Complete (2026-12-03)
-**Notes:** IMP-003, C-024. `python3 chain.py LIMIT`.
+**Notes:** IMP-003, C-024. `python3 tools/chain.py LIMIT`.
 
 ### F-011 Number-set test battery
 **Priority:** Could

@@ -15,9 +15,9 @@ and indicate if changes were made.
 ## What this covers
 
 - Every Markdown document (`*.md`), including THEOREMS.md and CLAIMS.md
-- The data files `results.csv` and `witnesses.csv`
+- Everything in the `data/` folder, such as `results.csv`, `witnesses.csv`, `complexity.csv` and `certificate_C-014.txt`
 
-The source code (`*.py`, including everything in `review/`) is licensed
+The source code (the Python in `tools/` and `review/`, and the Rust in `taxed-rs/`) is licensed
 separately under the MIT licence; see [LICENSE](LICENSE).
 
 ## Suggested credit

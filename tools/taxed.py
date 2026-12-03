@@ -2,7 +2,7 @@
 """Taxed arithmetic: a (+) b = a + b + (binary carries when adding a and b).
 
 Computes S(n), the set of values obtainable by bracketing n ones, for n <= N.
-Writes:
+Writes, in the data/ folder:
   results.csv    n, size, min, max, chain, holes
   witnesses.csv  n, value, i, a, b   meaning value = a (+) b with a in S(i), b in S(n-i)
 
@@ -12,7 +12,10 @@ Usage: taxed.py [N]            (default 400); progress and ETA go to stderr
                                the maximum over i of M(i) (+) M(n-i)  (F-008)
 """
 import csv, sys, time
+from pathlib import Path
 import numpy as np
+
+DATA = Path(__file__).resolve().parent.parent / "data"   # repository data folder
 
 
 def carries(a, b):
@@ -53,7 +56,7 @@ def compute(N, progress=False):
     return S, W
 
 
-def exceptions(path="results.csv"):
+def exceptions(path=DATA / "results.csv"):
     """n where max S(n) is not max over i of M(i) (+) M(n - i)."""
     M = {int(r["n"]): int(r["max"]) for r in csv.DictReader(open(path))}
     out = []
@@ -104,14 +107,14 @@ def main():
     chain = [None, 1]
     for n in range(2, N + 1):
         chain.append(tadd(chain[-1], 1))
-    with open("results.csv", "w", newline="") as f:
+    with open(DATA / "results.csv", "w", newline="") as f:
         w = csv.writer(f)
         w.writerow(["n", "size", "min", "max", "chain", "holes"])
         for n in range(1, N + 1):
             s = set(S[n].tolist()); lo, hi = min(s), max(s)
             holes = [x for x in range(lo, hi + 1) if x not in s]
             w.writerow([n, len(s), lo, hi, chain[n], " ".join(map(str, holes))])
-    with open("witnesses.csv", "w", newline="") as f:
+    with open(DATA / "witnesses.csv", "w", newline="") as f:
         w = csv.writer(f)
         w.writerow(["n", "value", "i", "a", "b"])
         for n in range(2, N + 1):

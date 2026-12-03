@@ -46,6 +46,8 @@ v is in S(n), for n ≥ 2, exactly when v = a ⊕ b for some a in S(i) and b in 
 
 ## 4. File formats
 
+All data files live in `data/`.
+
 `results.csv`, one row per n:
 
 | Column | Meaning |

@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
 """Taxed complexity (ROADMAP Phase 3): for each m, the fewest 1s whose bracketing totals m.
 
-Reads witnesses.csv (make it with `python3 taxed.py N`). By Theorem 1, m in S(n)
+Reads data/witnesses.csv (make it with `taxed-rs N --witnesses` or `python3 tools/taxed.py N`). By Theorem 1, m in S(n)
 needs 2n - 1 <= m, so the values are exact for every m <= 2N - 1.
-Writes complexity.csv: m, complexity (empty for the five unreachable numbers).
+Writes data/complexity.csv: m, complexity (empty for the five unreachable numbers).
 
 Also compares the complexity with inv_M(m) = the least n with max S(n) >= m,
 which is a lower bound for it: n ones cannot total more than M(n).
@@ -11,11 +11,14 @@ which is a lower bound for it: n ones cannot total more than M(n).
 Usage: complexity.py
 """
 import csv, sys
+from pathlib import Path
+
+DATA = Path(__file__).resolve().parent.parent / "data"   # repository data folder
 
 try:
-    rows = csv.DictReader(open("witnesses.csv"))
+    rows = csv.DictReader(open(DATA / "witnesses.csv"))
 except FileNotFoundError:
-    sys.exit("witnesses.csv not found: run `python3 taxed.py N` first (D-012)")
+    sys.exit("data/witnesses.csv not found: run `taxed-rs N --witnesses` first (D-012)")
 cx, M = {1: 1}, {1: 1}
 for r in rows:
     n, v = int(r["n"]), int(r["value"])
@@ -25,7 +28,7 @@ for r in rows:
 N = max(M)
 top = 2 * N - 1
 
-with open("complexity.csv", "w", newline="") as f:
+with open(DATA / "complexity.csv", "w", newline="") as f:
     w = csv.writer(f)
     w.writerow(["m", "complexity"])
     for m in range(1, top + 1):

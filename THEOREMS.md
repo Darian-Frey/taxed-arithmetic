@@ -79,9 +79,9 @@ In plain terms: joining the two dearest bracketings never loses value, so the be
 
 λ > 10/3.
 
-**Proof.** The file `certificate_C-014.txt` holds a bracketing of 6,800 ones whose value is 22,667, and 3 × 22,667 = 68,001 > 68,000 = 3 × (10 × 6,800 / 3). So M(6800)/6800 > 10/3, and λ ≥ M(6800)/6800 by Proposition 5. ∎
+**Proof.** The file `data/certificate_C-014.txt` holds a bracketing of 6,800 ones whose value is 22,667, and 3 × 22,667 = 68,001 > 68,000 = 3 × (10 × 6,800 / 3). So M(6800)/6800 > 10/3, and λ ≥ M(6800)/6800 by Proposition 5. ∎
 
-The evaluation of the 20,398-character bracketing is by machine (`lower_bound.py`, which re-adds every pair column by column); it can be repeated with any implementation of ⊕.
+The evaluation of the 20,398-character bracketing is by machine (`tools/lower_bound.py`, which re-adds every pair column by column); it can be repeated with any implementation of ⊕.
 
 ## The sets S(1) to S(8)
 

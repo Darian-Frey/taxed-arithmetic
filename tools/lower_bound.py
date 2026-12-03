@@ -3,7 +3,7 @@
 
 L(1) = 1 and L(n) = max over i of L(i) (+) L(n - i). Each L(n) is the total of an
 actual bracketing (the dearest halves joined), so L(n) <= M(n). This script finds the
-least n with 3 L(n) > 10 n, writes that bracketing out in full, and re-evaluates the
+least n with 3 L(n) > 10 n, writes that bracketing out in full to data/certificate_C-014.txt, and re-evaluates the
 string with a carry counter that adds column by column, sharing no code with
 taxed.py or taxed-rs.
 
@@ -14,7 +14,10 @@ least L(n)/n for every n.
 Usage: lower_bound.py [LIMIT]   (default 20000)
 """
 import sys
+from pathlib import Path
 import numpy as np
+
+DATA = Path(__file__).resolve().parent.parent / "data"   # repository data folder
 
 LIMIT = int(sys.argv[1]) if len(sys.argv) > 1 else 20000
 
@@ -72,7 +75,7 @@ assert total == L[n], (total, L[n])
 assert 3 * total > 10 * n
 print(f"bracketing string: {len(s)} characters, {s.count('1')} ones; "
       f"re-evaluated column by column: total {total} > 10n/3. Certificate holds.")
-with open("certificate_C-014.txt", "w") as f:
+with open(DATA / "certificate_C-014.txt", "w") as f:
     f.write(f"# n = {n} ones, total {total} > 10n/3 = {10 * n / 3:.2f}. Bracketing: 1 is a leaf, (XY) is X (+) Y.\n")
     f.write(s + "\n")
-print("written to certificate_C-014.txt")
+print("written to data/certificate_C-014.txt")
