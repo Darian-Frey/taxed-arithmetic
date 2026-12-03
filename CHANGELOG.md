@@ -30,6 +30,7 @@ Format follows [Keep a Changelog](https://keepachangelog.com). No versions relea
 
 - 2026-12-03: THEOREMS.md Corollary 9: λ ≥ 3.3352798, from an explicit bracketing of 298,679 ones doubled 100 times. F-019 `tools/lambda_lower.py`, `data/certificate_lambda_lower.json`. Claim C-038.
 - 2026-12-03: THEOREMS.md Proposition 10: λ ≤ 384/115 = 3.33913…, from a potential that also knows whether x < 2^k. F-020: `tools/potential_cut.py` (constraint-generation search, 16 s at k = 7 against about 3 minutes for a full LP), the Rust oracle `taxed-rs/src/bin/cutgen.rs`, `tools/potential_lp_flag.py` (full LP), `tools/verify_potential_flag.py` (exact check), `data/certificate_lambda_upper_flag.json`. Claim C-039. IMP-010.
+- 2026-12-03: `tools/experiments/` (`lp_len.py`, `hybrid.py`, `tcount.py`): three further kinds of potential, none below 384/115 at k = 7; recorded in THEOREMS.md Proposition 10, "What did not help".
 - 2026-12-03: F-021 `tools/run_checks.py`: runs the checks in parallel in two tiers, quick (about 16 s) and full (about 3.5 minutes, against 7 minutes one after another).
 
 ### Changed

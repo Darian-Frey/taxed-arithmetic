@@ -68,6 +68,7 @@ tools/             Python scripts
   potential_lp_flag.py  the same search as one full linear program, slower
   lambda_lower.py    checks (or with "search N", finds) the lower bound lambda >= 3.3352798
   run_checks.py      runs the checks in parallel, quick or full tier, and reports pass/fail
+  experiments/       uncertified searches that did not improve the bound on lambda (kept so they are not repeated)
   chain.py           chain constants to a chosen limit, in constant memory
   complexity.py      taxed complexity: fewest 1s for each m
   primes_test.py     chain and pair tests against the primes
