@@ -20,6 +20,8 @@ Format follows [Keep a Changelog](https://keepachangelog.com). No versions relea
 
 - 2026-12-03: F-015 `complexity.py` and `complexity.csv` to m = 1,999. Claims C-029, C-030.
 
+- 2026-12-03: F-016 `taxed-rs`, a Rust core with brute-force and value-by-value algorithms (IMP-007, D-013).
+
 ### Changed
 - 2026-12-03: D-012 `witnesses.csv` no longer committed; regenerate with `taxed.py`.
 - 2026-12-03: C-013 refuted at n = 313; replaced by C-027. Evidence for C-014, C-015, C-016 and C-024 updated to n = 1,000 and the chain to 10^9.

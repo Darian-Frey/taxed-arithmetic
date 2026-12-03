@@ -1,0 +1,3 @@
+# Use this machine's CPU instructions (fast popcount). Rebuild on another machine.
+[build]
+rustflags = ["-C", "target-cpu=native"]

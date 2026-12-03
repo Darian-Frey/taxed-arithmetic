@@ -9,6 +9,7 @@ Taxed arithmetic: the operation a ⊕ b = a + b + (binary carries), and the sets
 - `THEOREMS.md`: Theorem 1, Theorem 2, Corollaries 3 and 4. Proved, refereed once by an AI reviewer. One open cosmetic bug (BUG-007).
 - `CLAIMS.md`: 30 claims: 16 Supported, 10 Proposed, 4 Refuted.
 - `taxed.py`: works, base 2 only. `results.csv` covers n ≤ 1,000 and is committed. `witnesses.csv` is not committed (D-012): regenerate it with `python3 taxed.py 1000` (11 minutes) when needed.
+- `taxed-rs/`: Rust core, byte-identical output to `taxed.py`, n = 1,000 in 0.2 s (F-016, D-013). Use it for anything beyond n = 300; `taxed.py` stays as the reference and for `show`.
 - `check_window.py`, `primes_test.py`, `chain.py`: work. `taxed.py exceptions` lists dearest-tree exceptions (F-008).
 - `review/`: independent code from the reviewer. Works. Do not couple it to `taxed.py`.
 - Not kept: the scripts behind C-016 (n = 88) and C-017 (associative spectrum). See IMP-002, IMP-005.
@@ -38,6 +39,8 @@ Done 2026-12-03: all three steps. Computed to n = 1,000; C-013 refuted and repla
 ## Build & test
 
 ```bash
+(cd taxed-rs && cargo build --release)
+taxed-rs/target/release/taxed-rs 1000 --witnesses   # results.csv and witnesses.csv in 0.2 s; --brute for all-pairs
 python3 taxed.py 1000       # regenerates results.csv and witnesses.csv (11 min); a smaller N overwrites results.csv with fewer rows
 python3 check_window.py     # must finish with no assertion error
 python3 review/brute.py     # independent brute force
@@ -63,7 +66,7 @@ Python 3.10 or later, numpy.
 - See ATTACK_VECTORS.md for the canonical list.
 - Figures for M(n) beyond n = 1,000 are lower bounds, not values (AV-011).
 - The OEIS blocks automated searches; sequence lookups have to be done by hand by the author.
-- Running time is roughly n^4. n = 300 takes seconds, n = 1,000 about 11 minutes, n = 2,000 about 3 hours.
+- `taxed.py` time grows as n^4 (n = 1,000: 11 minutes). `taxed-rs` grows as about n^1.8 (n = 8,000: 30 s), but `witnesses.csv` grows as n^2: 0.9 GB at n = 8,000.
 
 ## Out of scope
 

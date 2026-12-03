@@ -54,6 +54,16 @@ The author and any AI partner working on the project; later, anyone who wants to
 **Status:** Complete (2026-12-03)
 **Notes:** IMP-002, C-016. Run `python3 taxed.py exceptions` after `taxed.py N`; it reads `results.csv`, so the file format is unchanged.
 
+### F-016 Fast core in Rust
+**Priority:** Should
+**Acceptance:**
+- `taxed-rs N` writes `results.csv`, and with `--witnesses` also `witnesses.csv`, in the formats of SPEC.md §4
+- The output is byte-identical to `taxed.py` for N = 1,000, in both the default algorithm and `--brute`
+- The two algorithms give byte-identical output for N = 2,000
+- Progress and an estimate of the time left go to stderr; output files are written under temporary names and renamed at the end
+**Status:** Complete (2026-12-03)
+**Notes:** IMP-007, D-013. Counts carries as the 1 bits of (a + b) XOR a XOR b, unlike `taxed.py`. Build with `cargo build --release` in `taxed-rs/`.
+
 ### F-015 Taxed complexity
 **Priority:** Could
 **Acceptance:**

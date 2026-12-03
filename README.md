@@ -23,6 +23,7 @@ Headline results so far (see [CLAIMS.md](CLAIMS.md) and [THEOREMS.md](THEOREMS.m
 ## Quick start
 
 ```bash
+taxed-rs/target/release/taxed-rs 1000 --witnesses   # same as taxed.py 1000, in 0.2 s
 python3 taxed.py 1000         # compute S(n) for n <= 1000 (11 min); writes results.csv and witnesses.csv
 python3 taxed.py show 9 17    # print a bracketing of 9 ones that totals 17
 python3 check_window.py       # machine-check the induction in THEOREMS.md
@@ -34,12 +35,19 @@ python3 complexity.py         # fewest 1s for each number; needs witnesses.csv
 
 ## Build requirements
 
-Python 3.10 or later and numpy. Nothing to build. Running time for `taxed.py N` grows roughly with N to the fourth power: about 6 seconds for N = 300 and 11 minutes for N = 1,000.
+Python 3.10 or later and numpy for the scripts. For the fast core, Rust (`cargo`), built once with:
+
+```bash
+cd taxed-rs && cargo build --release
+```
+
+Running time for `taxed.py N` grows roughly with N to the fourth power: about 6 seconds for N = 300 and 11 minutes for N = 1,000. `taxed-rs` gives the same output and grows roughly with N squared: 0.2 seconds for N = 1,000, about 30 seconds for N = 8,000.
 
 ## Project structure
 
 ```
 taxed.py           core tool: S(n), witnesses, bracketing printer
+taxed-rs/          fast core in Rust: same output as taxed.py, two algorithms
 check_window.py    machine check of Theorem 2
 primes_test.py     chain and pair tests against the primes
 chain.py           chain constants to a chosen limit, in constant memory

@@ -251,3 +251,25 @@ No Tier 1 document is exempted.
 - Anyone checking C-003 or printing bracketings must run `taxed.py` first.
 
 **Reversal conditions.** Revisit if witnesses are needed by someone who cannot run the code, for example alongside a publication; a compressed copy attached to a release would then do.
+
+### D-013 Fast core in Rust, with a value-by-value search
+**Decided:** 2026-12-03
+**Recorded:** 2026-12-03
+**Status:** Accepted
+**Authors:** Shane Hartley (choice of route); Claude (proposal and code)
+**Related:** IMP-007, F-016, AV-002
+
+**Context.** `taxed.py` took 11.4 minutes for n = 1,000 and grows as n^4, which blocks Phase 2 beyond about n = 2,000. The machine has an 8-core Intel i7-11850H, an NVIDIA T1200 with 4 GB, gcc and Rust.
+
+**Options.**
+- **A. numba.** Keeps Python; perhaps 20 times faster; the algorithm unchanged.
+- **B. GPU (CUDA).** Suits all-pairs brute force, but needs the CUDA toolkit installed, and the chain cannot use it because each step depends on the last.
+- **C. Rust, with a better algorithm.** Chosen.
+
+**Decision.** Option C. All pairs are not needed: a value in the bulk of S(n) needs only one witness, and because the tax on a ⊕ b is at most the bit length of the larger number, each candidate b lies in a window of that width. The search is exhaustive for every value it rejects, so the result is exact with no assumption about the shape of S(n). Brute force is kept as `--brute` to check it.
+
+**Consequences.**
+- n = 1,000 in 0.2 s and n = 8,000 in about 30 s; the GPU is not needed for now.
+- A second implementation to maintain, checked byte for byte against `taxed.py`.
+
+**Reversal conditions.** Revisit the GPU if a question needs brute force at a scale the CPU cannot reach.

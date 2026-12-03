@@ -52,15 +52,6 @@ Effort vocabulary: trivial | small | medium | large.
 **Trade-offs.** No gain in rigour, and every bound would sit at its edge, making the proof easier to get wrong. Only worth it for a hand-checkable version.
 **Notes.** D-005.
 
-### IMP-007: Compiled core
-**Status:** suggested
-**Found:** 2026-12-02
-**Location:** cross-cutting
-**Effort:** large
-**Description.** Running time grows as n^4, so Python with numpy tops out around n = 2,000.
-**Proposal.** A C++ or Rust implementation of `compute` and the chain loop.
-**Trade-offs.** A second implementation to maintain. Against that, if written independently it would also serve as the check AV-002 lacks for n > 150.
-
 ### IMP-008: Repository layout
 **Status:** suggested
 **Found:** 2026-12-03
@@ -71,6 +62,16 @@ Effort vocabulary: trivial | small | medium | large.
 **Trade-offs.** Every path in README.md, SPEC.md, CLAUDE.md and the scripts' output locations changes. Not worth doing until there are more files.
 
 ## Applied
+
+### IMP-007: Compiled core
+**Status:** applied (2026-12-03)
+**Found:** 2026-12-02
+**Location:** cross-cutting
+**Effort:** large
+**Description.** Running time grows as n^4, so Python with numpy tops out around n = 2,000.
+**Proposal.** A C++ or Rust implementation of `compute` and the chain loop.
+**Trade-offs.** A second implementation to maintain. Against that, if written independently it would also serve as the check AV-002 lacks for n > 150.
+**Outcome.** `taxed-rs/`, in Rust, with two algorithms: brute force (all pairs, multi-threaded) and a value-by-value search that tries only pairs which could give each value. Both reproduce `results.csv` and `witnesses.csv` byte for byte for n ≤ 1,000. n = 1,000 takes 8.7 s by brute force and 0.2 s by the search, against 11.4 minutes in Python. The chain loop was not ported: `chain.py` reaches 10^9 in a minute. F-016, D-013.
 
 ### IMP-002: Report dearest-tree exceptions
 **Status:** applied (2026-12-03)

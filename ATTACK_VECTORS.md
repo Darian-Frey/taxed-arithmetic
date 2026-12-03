@@ -57,7 +57,7 @@ Severity: Critical (must hold) | Major (regression on release blocks) | Minor (t
 ### AV-002 Everything depends on one carry routine
 **Severity:** Major
 **Description.** All of the author's code computes carries with the digit-sum identity in `taxed.tadd`. A bug there would pass every self-check.
-**Detection.** `review/brute.py` counts carries column by column and `review/compare.py` compares against `results.csv`: n ≤ 150 on 2026-12-02, n ≤ 300 on 2026-12-03, no mismatches. For 300 < n ≤ 1,000 and for `witnesses.csv`: not implemented (pure Python would take about six hours to n = 1,000; IMP-007).
+**Detection.** `review/brute.py` counts carries column by column and `review/compare.py` compares against `results.csv`: n ≤ 150 on 2026-12-02, n ≤ 300 on 2026-12-03, no mismatches. For 300 < n ≤ 1,000 and for `witnesses.csv`: not implemented (pure Python would take about six hours to n = 1,000; IMP-007). `taxed-rs` (F-016) counts carries by a third formula and agrees byte for byte with `taxed.py` for n ≤ 1,000; it is a separate program but by the same author, so it guards against coding slips, not shared misunderstandings.
 **Related claims.** C-003, C-012, C-016.
 **History.** Raised by the review (issue 7). The independence of `review/` must be preserved (F-006).
 
