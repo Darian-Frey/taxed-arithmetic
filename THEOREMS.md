@@ -3,7 +3,7 @@
 > **Status:** Active
 > **Provenance:** Proofs written 2026-12-02; constructions machine-checked by `check_window.py`; revised the same day after an adversarial review
 > **Last reviewed:** 2026-12-03
-> **Why this status:** Two theorems, three propositions and four corollaries proved (Proposition 8 and Corollary 9 computer-assisted), with the base cases 9 ≤ n ≤ 64 and the sets S(1) to S(8) by computation; Theorems 1–2 and Corollaries 3–4 reviewed adversarially on 2026-12-02, Proposition 5 and Corollary 6, Proposition 7, and Proposition 8, and Corollary 9, on 2026-12-03; no outside review
+> **Why this status:** Two theorems, four propositions and four corollaries proved (Propositions 8 and 10 and Corollary 9 computer-assisted), with the base cases 9 ≤ n ≤ 64 and the sets S(1) to S(8) by computation; Theorems 1–2 and Corollaries 3–4 reviewed adversarially on 2026-12-02, Proposition 5 and Corollary 6, Proposition 7, and Proposition 8, and Corollary 9, on 2026-12-03; Proposition 10 (2026-12-03) not yet reviewed; no outside review
 
 ## Definitions
 
@@ -163,6 +163,47 @@ In plain terms: Proposition 7 counted 1 bits. This proof gives each number a sco
 
 In plain terms: any expensive bracketing proves λ is at least its ratio. Joining a bracketing to a copy of itself always raises the ratio a little, by s(v)/2n, because the two equal halves pay tax on every 1 bit. So one good bracketing, doubled repeatedly, gives a slightly better bound than the bracketing alone. For comparison, the dearest-halves ratio L(n)/n, which is a lower bound for M(n)/n, is 3.33511 at n = 100,000, 3.33520 at 200,000 and 3.33523 at 300,000. That slowing growth suggests λ is close to 3.3353, though this is not proved.
 
+## Proposition 10 (C-039, λ ≤ 384/115, computer-assisted)
+
+λ ≤ 384/115 = 3.33913043…, and in fact M(n) ≤ (384n − 269)/115 for every n ≥ 1. With Corollary 9, 3.3352798 ≤ λ < 3.33914.
+
+The proof is Proposition 8's, with one change: the potential is told whether a number is small. Fix k and call x *small* if x < 2^k and *large* otherwise. The potential is
+
+    Φ(x) = A·s(x) + h0(x)              if x is small,
+    Φ(x) = A·s(x) + h1(x mod 2^k)      if x is large,
+
+with A ≥ 0 and two tables h0, h1 of 2^k numbers each. Lemma 8.1 applies to any Φ that is bounded below, as this one is. So it is enough to bound E = c − [Φ(a) + Φ(b) − Φ(a ⊕ b)] over all a, b ≥ 1.
+
+**Lemma 10.1 (the cases).** Write al, bl, cl, ch, abl, vl and ci as in Lemma 8.2, and v = a ⊕ b.
+
+1. If a and b are both small, they are known exactly, so E can be computed exactly.
+2. Otherwise v > a and v > b, so v is large, and by Lemma 8.2 and F3, as in Proposition 8,
+
+       E ≤ (1 − A)c + A[s(vl) − s(abl) + s(⌊c/2^k⌋ + ci)] + h1(vl) − h(al) − h(bl),
+
+   where h(al) means h0(al) if a is small and h1(al) if a is large, and the same for b.
+3. In case 2, if one of a, b is small and al + bl < 2^k, then ch = 0. *Proof.* Say a is small, so a has no 1 bits in columns k and above. No carry enters column k, because al + bl < 2^k. In each column from k upwards the column sum is then at most 1, so nothing carries. ∎
+
+So it suffices that every case of 1, and every case of 2 with every allowed ch ≥ 0 (ch = 0 only, under the condition in 3), has E ≤ K. Then λ ≤ 1 + Φ(1) + K = 1 + A + h0(1) + K.
+
+**The computation.** `data/certificate_lambda_upper_flag.json` gives k = 7, A = 128/115, K = 0, and the 256 values of h0 and h1 as exact fractions with denominator 115, with h0(1) = 141/115, so that 1 + A + h0(1) = 384/115. `tools/verify_potential_flag.py` checks, in exact integer arithmetic:
+
+- all 16,129 pairs of small numbers below 128, exactly (case 1);
+- all 49,152 other pairs of states, each with every ch ≤ 4095 where ch may be positive (cases 2 and 3);
+- every larger ch by the same tail bound as Proposition 8, (1 − A)c + A(k + bitlen(c)) + max h − 2 min h, taken over both tables. This holds because A > 1, is decreasing in c from c = 2^12, and is negative there.
+
+The largest E is 0, so K = 0 works, and λ ≤ 384/115. ∎
+
+**Remark (an explicit bound).** For this certificate the least value of Φ is Φ(1) = 269/115. A large x has s(x) ≥ s(x mod 2^k) + 1, and with that every large x has Φ(x) ≥ 151/23 > 269/115; the small x are checked one by one. So Lemma 8.1's inequality gives M(n) ≤ 384n/115 − 269/115 = (384n − 269)/115 for every n ≥ 1, with equality at n = 1. The data agree: no n ≤ 30,000 breaks it.
+
+**Computed parts (AV-003).** The check of all cases above, and the minimum of Φ in the Remark. Lemma 10.1 is proved by hand; Lemmas 8.1 and 8.2 are reused from Proposition 8. The potential was found by linear programming (`tools/potential_cut.py`, which needs scipy and the Rust program `cutgen`); how it was found does not matter to the proof, only that the certificate passes the check. As a check against slips, not part of the proof, the inequality was also tested directly on 132,640 real pairs.
+
+**Why the flag helps.** The linear program behind Proposition 8 has a dual, which can be read as a "pretend bracketing" that only knows each number's last k digits. At k = 7 it reaches 64/19 = 128/38 with a cycle that adds 38 ones and gains exactly 128. One of its steps is 1 + 3 → 7, which needs a carry in columns 7 and above. Real 1 and 3 have no bits there, but Proposition 8's potential cannot tell them from large numbers ending in …0000001 and …0000011. Item 3 of Lemma 10.1 rules such steps out. The new bound is still not the truth: its own dual cheats by assuming that the high parts of two large numbers never carry into each other when they are added.
+
+**What did not help (floating-point searches, not proofs).** The same potential with k = 8 gives 384/115 again. Knowing the high part ⌊x/2^k⌋ exactly whenever it is below R, for k = 5 and 6 and R up to 8, gives nothing better than 64/19. So it is the window of k digits on large numbers, together with exact small numbers, that matters, and k = 7 seems to be where this form stops.
+
+In plain terms: Proposition 8 gave every number a score from its 1 bits and its last seven binary digits. This proof also lets the score depend on whether the number is below 128, and for those numbers the computer works out every addition exactly instead of allowing for unknown higher digits. That removes a loophole that let the old score be beaten on paper by impossible additions, and the cap on the dearest ratio drops from 3.3684 to 3.3391. The true value, from the lower bound, is at least 3.33527, so the remaining gap is about 0.0039, down from 0.033.
+
 ## The sets S(1) to S(8)
 
 Corollaries 3 and 4 need these sets to be complete, not just each listed value to be attainable. They are small enough to enumerate by hand from the definition.
@@ -186,6 +227,8 @@ Corollaries 3 and 4 need these sets to be complete, not just each listed value t
 - 20,000 random n up to 2^201, weighted towards powers of two and their neighbours, where Case B and Case C apply.
 
 `tools/lower_bound.py` builds the bracketing behind Corollary 6 and evaluates it with a column-by-column carry counter shared with no other script. `review/check_prop5.py` checks the same bracketing, and the bound in C-031, with the reviewer's own code.
+
+The certificates of Propositions 8 and 10 are checked exactly by `tools/verify_potential.py` and `tools/verify_potential_flag.py`, and Corollary 9's by `tools/lambda_lower.py`. For Propositions 8 and 10 these checks are part of the proof (AV-003).
 
 These checks guard against slips in the algebra. The proof does not depend on them, except for the base cases 9 ≤ n ≤ 64, which are computed.
 
@@ -235,8 +278,9 @@ A separate agent, given this document, SPEC.md, C-038 and the certificate, refer
 
 ## Not yet done
 
-- The value of λ. Proposition 8 shows λ ≤ 64/19 = 3.36842…, against the computed lower bound 3.3352798 (Corollary 9); potentials of the same kind using the last 8 bits gave no improvement in an uncertified floating-point search. Before that, Proposition 7 gave λ ≤ 4: M(n)/n is 3.33477 at n = 30,000 and rising only slowly (C-032). The best ratio of the dearest-halves recursion for n ≤ 30,000 is 98,443/29,519 = 3.33490…, at n = 29,519 (C-031).
+- The value of λ. Proposition 10 shows λ ≤ 384/115 = 3.33913…, against the computed lower bound 3.3352798 (Corollary 9). Potentials of the same kind using the last 8 bits gave no improvement in an uncertified floating-point search, and the same held for Proposition 8's kind, which stopped at 64/19 = 3.36842…. Before that, Proposition 7 gave λ ≤ 4: M(n)/n is 3.33477 at n = 30,000 and rising only slowly (C-032). The best ratio of the dearest-halves recursion for n ≤ 30,000 is 98,443/29,519 = 3.33490…, at n = 29,519 (C-031).
 
+- Proposition 10 (added 2026-12-03) has not been reviewed; its certificate is checked by one script only.
 - No review by a person or by an outside mathematician. All five reviewers above are the same kind of model as the author.
 - An earlier version of this document said the base cases had been cross-checked "with separate code". That was wrong: the cross-check reused the same carry routine. The independent check is the one in `review/`.
 - `results.csv` for n > 300 and `witnesses.csv` have not been independently checked. Neither is used by the proofs.

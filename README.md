@@ -32,6 +32,7 @@ python3 tools/taxed.py show 9 17    # print a bracketing of 9 ones that totals 1
 python3 tools/check_window.py       # machine-check the induction in THEOREMS.md
 python3 tools/lower_bound.py        # rebuild and check the certificate behind Corollary 6
 python3 tools/verify_potential.py   # exact check of lambda <= 64/19 (Proposition 8)
+python3 tools/verify_potential_flag.py  # exact check of lambda <= 384/115 (Proposition 10)
 python3 tools/lambda_lower.py       # exact check of lambda >= 3.3352798 (Corollary 9)
 python3 tools/primes_test.py        # first prime-distribution tests
 python3 tools/chain.py 1e9          # chain density and odd fraction up to 10^9
@@ -61,17 +62,21 @@ tools/             Python scripts
   lower_bound.py     builds and checks the bracketing that refutes C-014
   verify_potential.py  exact check of the upper bound lambda <= 64/19 (Proposition 8)
   potential_lp.py    searches for such bounds by linear programming (needs scipy)
+  verify_potential_flag.py  exact check of the sharper bound lambda <= 384/115 (Proposition 10)
+  potential_cut.py   searches for it by constraint generation (needs scipy and taxed-rs's cutgen)
+  potential_lp_flag.py  the same search as one full linear program, slower
   lambda_lower.py    checks (or with "search N", finds) the lower bound lambda >= 3.3352798
   chain.py           chain constants to a chosen limit, in constant memory
   complexity.py      taxed complexity: fewest 1s for each m
   primes_test.py     chain and pair tests against the primes
-taxed-rs/          fast core in Rust: same output as tools/taxed.py, two algorithms
+taxed-rs/          fast core in Rust: same output as tools/taxed.py, two algorithms; also cutgen, the case checker for potential_cut.py
 review/            independent code written by the reviewer; shares nothing with the other code
 data/
   results.csv        n, size, min, max, chain, holes for n <= 30000
   complexity.csv     m, complexity for m <= 1999
   certificate_C-014.txt   6,800 ones bracketed to total 22,667 > 10n/3 (Corollary 6)
   certificate_lambda_upper.json   the potential behind lambda <= 64/19 (Proposition 8)
+  certificate_lambda_upper_flag.json   the potential behind lambda <= 384/115 (Proposition 10)
   certificate_lambda_lower.json   the bracketing behind lambda >= 3.3352798 (Corollary 9)
   witnesses.csv      one decomposition value = a (+) b per value; not committed, regenerate it (D-012)
 ```

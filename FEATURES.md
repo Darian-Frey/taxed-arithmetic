@@ -96,6 +96,15 @@ The author and any AI partner working on the project; later, anyone who wants to
 **Status:** Complete (2026-12-03)
 **Notes:** THEOREMS.md Corollary 9, C-038.
 
+### F-020 Sharper potential bound on λ
+**Priority:** Should
+**Acceptance:**
+- `python3 tools/verify_potential_flag.py` checks `data/certificate_lambda_upper_flag.json` in exact arithmetic, with numpy only, in about 4 s, and prints 384/115
+- `python3 tools/potential_cut.py 7 --cert` finds the potential by constraint generation in about 16 s and writes the certificate (needs scipy and `cargo build --release` in `taxed-rs/`, which builds `cutgen`)
+- `python3 tools/potential_lp_flag.py 7` solves the same linear program in one piece, about 3 minutes, as a cross-check of the search
+**Status:** Complete (2026-12-03)
+**Notes:** THEOREMS.md Proposition 10, C-039. `cutgen` uses every core. k = 8 takes 12 minutes with `potential_cut.py`, almost all in repeated LP solves (IMP-010).
+
 ### Verification
 
 ### F-004 Machine check of Theorem 2

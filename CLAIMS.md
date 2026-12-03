@@ -170,7 +170,7 @@ Notation is defined in SPEC.md. Unless an entry says otherwise, Authors is: Shan
 **Domain:** Mathematical
 **Related:** C-031, C-032, C-037, THEOREMS.md Corollary 9, AV-003
 
-**Statement.** λ ≥ 3.3352798. With C-037, 3.3352798 ≤ λ ≤ 64/19 < 3.36843.
+**Statement.** λ ≥ 3.3352798. With C-037, 3.3352798 ≤ λ ≤ 64/19 < 3.36843 (the upper bound since improved to 384/115 < 3.33914 by C-039).
 
 **Falsification conditions.** Any correct evaluation of the bracketing in `data/certificate_lambda_lower.json` giving a total other than 996,166, or a doubled ratio below 3.3352798; an error in Proposition 5.
 
@@ -187,7 +187,7 @@ Notation is defined in SPEC.md. Unless an entry says otherwise, Authors is: Shan
 
 **Falsification conditions.** A proof that λ is infinite, or M(n)/n continuing to rise well beyond 3.335 in longer runs.
 
-**Current evidence.** Exact M(n) to n = 30,000 with `taxed-rs`: M(n)/n is 3.3190 at n = 1,000, 3.3328 at 5,000, 3.3339 at 10,000, 3.3344 at 20,000 and 3.33477 at 30,000, still rising slowly. M(n) − 10n/3 is −14.3, 5.7, 21.3 and 43.0 at n = 1,000, 10,000, 20,000 and 30,000. The approach is slow, so 3.335 is a guess at the limit, not an estimate with error bars. The first half of the statement, finiteness, is now proved (C-036: λ ≤ 4, then C-037: λ ≤ 64/19 = 3.36842…); the claim stays Proposed for the value. The dearest-halves recursion to n = 300,000 gives ratios L(n)/n, lower bounds for M(n)/n, of 3.33511, 3.33520 and 3.33523 at n = 100,000, 200,000 and 300,000, and a proved lower bound of 3.3352798 (C-038). So 3.3352798 ≤ λ ≤ 64/19 < 3.36843, and the data suggest λ is near 3.3353.
+**Current evidence.** Exact M(n) to n = 30,000 with `taxed-rs`: M(n)/n is 3.3190 at n = 1,000, 3.3328 at 5,000, 3.3339 at 10,000, 3.3344 at 20,000 and 3.33477 at 30,000, still rising slowly. M(n) − 10n/3 is −14.3, 5.7, 21.3 and 43.0 at n = 1,000, 10,000, 20,000 and 30,000. The approach is slow, so 3.335 is a guess at the limit, not an estimate with error bars. The first half of the statement, finiteness, is now proved (C-036: λ ≤ 4, then C-037: λ ≤ 64/19 = 3.36842…, then C-039: λ ≤ 384/115 = 3.33913…); the claim stays Proposed for the value. The dearest-halves recursion to n = 300,000 gives ratios L(n)/n, lower bounds for M(n)/n, of 3.33511, 3.33520 and 3.33523 at n = 100,000, 200,000 and 300,000, and a proved lower bound of 3.3352798 (C-038). So 3.3352798 ≤ λ ≤ 64/19 < 3.36843; since improved to 3.3352798 ≤ λ ≤ 384/115 < 3.33914 (C-039). The data suggest λ is near 3.3353.
 
 **Reversal conditions.** Refuted if a falsification condition fires; restate the value as data improve.
 
@@ -213,9 +213,22 @@ Notation is defined in SPEC.md. Unless an entry says otherwise, Authors is: Shan
 
 **Falsification conditions.** An error in Lemma 8.1 or 8.2; `tools/verify_potential.py` or `review/check_prop8.py` failing on `data/certificate_lambda_upper.json`; any n with M(n) > (64n − 45)/19.
 
-**Note.** The lower bound in the statement has since been improved to 3.3352798 (C-038).
+**Note.** The lower bound in the statement has since been improved to 3.3352798 (C-038), and the upper bound to 384/115 = 3.33913… (C-039).
 
 **Current evidence.** Proved 2026-12-03 with a computer-assisted step (THEOREMS.md Proposition 8): a potential using s(x) and the last 7 bits, checked exactly over all cases in 1.8 s. The lower bound is computed (C-031). The Remark after Proposition 8 gives M(n) ≤ (64n − 45)/19 for every n. Potentials of the same form with the last 4, 6 and 8 bits gave 32/9, 256/75 and 64/19 in an uncertified floating-point search, which suggests but does not show that this form stops at 64/19. Refereed 2026-12-03 (THEOREMS.md, Fourth review): correct, with an independent exact checker, `review/check_prop8.py`.
+
+**Reversal conditions.** Refuted if a falsification condition fires.
+
+### C-039 λ is at most 384/115
+**Status:** Supported
+**Domain:** Mathematical
+**Related:** C-032, C-037, C-038, THEOREMS.md Proposition 10, AV-003
+
+**Statement.** λ ≤ 384/115 = 3.33913…, and M(n) ≤ (384n − 269)/115 for every n ≥ 1. With C-038, 3.3352798 ≤ λ < 3.33914.
+
+**Falsification conditions.** An error in Lemma 8.1, 8.2 or 10.1; `tools/verify_potential_flag.py` failing on `data/certificate_lambda_upper_flag.json`, or any correct independent check of that certificate finding a case with E > 0; any n with M(n) > (384n − 269)/115.
+
+**Current evidence.** Proved 2026-12-03 with a computer-assisted step (THEOREMS.md Proposition 10): a potential using s(x), the last 7 bits, and whether x < 128, checked exactly over all cases in 4 s. Improves C-037's 64/19. No n ≤ 30,000 breaks the explicit bound. The same kind of potential with the last 8 bits gave 384/115 again in an uncertified floating-point search. Not yet reviewed, and checked by one script only.
 
 **Reversal conditions.** Refuted if a falsification condition fires.
 

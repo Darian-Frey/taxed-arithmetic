@@ -13,6 +13,16 @@ Effort vocabulary: trivial | small | medium | large.
 
 ## Suggested
 
+### IMP-010: Warm-started LP rounds in `potential_cut.py`
+**Status:** suggested
+**Found:** 2026-12-03 (k = 8 search for Proposition 10)
+**Location:** tools/potential_cut.py `solve`
+**Effort:** small
+**Description.** Each round re-solves the whole linear program from scratch with scipy, about 65 s at k = 8 even when the round added a single case, so k = 8 took 12 minutes and k = 9 would take hours.
+**Proposal.** Use HiGHS's own Python interface (`highspy`): add the new rows to the existing model and re-solve with dual simplex from the previous basis, which typically takes seconds. Also start round 1 from the k − 1 solution rather than from zero.
+**Trade-offs.** One more optional dependency besides scipy. Only worth doing if a new kind of potential needs large k; this kind seems to stop at k = 7.
+**Notes.** F-020.
+
 ### IMP-001: Base as an option in `taxed.py`
 **Status:** suggested
 **Found:** 2026-12-02 (other-bases discussion)
