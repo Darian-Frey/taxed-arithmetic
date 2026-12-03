@@ -6,8 +6,8 @@ Taxed arithmetic: the operation a ⊕ b = a + b + (binary carries), and the sets
 
 ## Current state
 
-- `THEOREMS.md`: Theorems 1 and 2, Corollaries 3 and 4 (refereed once by an AI reviewer); Proposition 5 and Corollary 6, added 2026-12-03, refereed once by an AI reviewer the same day (`review/check_prop5.py`); Proposition 7 (λ ≤ 4), added and refereed 2026-12-03 (`review/check_prop7.py`). One open cosmetic bug (BUG-007).
-- `CLAIMS.md`: 36 claims: 19 Supported, 10 Proposed, 7 Refuted.
+- `THEOREMS.md`: Theorems 1 and 2, Corollaries 3 and 4 (refereed once by an AI reviewer); Proposition 5 and Corollary 6, added 2026-12-03, refereed once by an AI reviewer the same day (`review/check_prop5.py`); Proposition 7 (λ ≤ 4), added and refereed 2026-12-03 (`review/check_prop7.py`); Proposition 8 (λ ≤ 64/19, computer-assisted), added 2026-12-03, not yet reviewed. One open cosmetic bug (BUG-007).
+- `CLAIMS.md`: 37 claims: 20 Supported, 10 Proposed, 7 Refuted.
 - Layout: Python scripts in `tools/`, data in `data/`, Rust core in `taxed-rs/`, documents at the top level. Scripts find `data/` from their own location.
 - `tools/taxed.py`: works, base 2 only. `data/results.csv` covers n ≤ 30,000 (from `taxed-rs`, 39 s) and is committed. `witnesses.csv` is not committed (D-012): regenerate it with the `taxed-rs` line below.
 - `taxed-rs/`: Rust core, byte-identical output to `taxed.py`, n = 1,000 in 0.2 s (F-016, D-013). Use it for anything beyond n = 300; `taxed.py` stays as the reference and for `show`.
@@ -30,7 +30,9 @@ Done 2026-12-03: all three steps. Computed to n = 1,000; C-013 refuted and repla
 
 λ proved finite, 3.33490 ≤ λ ≤ 4 (Proposition 7, C-036; refereed).
 
-Open next: narrow the bounds on λ (C-032); the upper bound needs a sharper count of the 1 bits a tax adds back (THEOREMS.md, Third review). Prove C-026 from the low 8 bits of the chain. Explain the exceptions and the doubling pattern in hole depths (C-027, C-035). Independent check of the data beyond n = 300 (AV-002).
+Then λ ≤ 64/19 = 3.36842 (Proposition 8, C-037) by a potential found with linear programming and checked exactly by `tools/verify_potential.py`.
+
+Open next: get Proposition 8 reviewed; narrow 3.33490 ≤ λ ≤ 3.36842 (potentials on the last k bits stop at 64/19 for k = 7, 8, so a richer potential is needed). Prove C-026 from the low 8 bits of the chain. Explain the exceptions and the doubling pattern in hole depths (C-027, C-035). Independent check of the data beyond n = 300 (AV-002).
 
 ## Invariants
 
@@ -48,6 +50,7 @@ Open next: narrow the bounds on λ (C-032); the upper bound needs a sharper coun
 taxed-rs/target/release/taxed-rs 30000 --witnesses-to 1000   # data/results.csv (n ≤ 30,000) and data/witnesses.csv (n ≤ 1,000), ~40 s; --brute for all-pairs
 python3 tools/check_window.py     # must finish with no assertion error
 python3 tools/lower_bound.py      # rebuilds data/certificate_C-014.txt; must report n = 6,800
+python3 tools/verify_potential.py # exact check of lambda <= 64/19; must print 64/19
 python3 review/brute.py           # independent brute force
 python3 review/compare.py 300 data/results.csv
 python3 tools/primes_test.py

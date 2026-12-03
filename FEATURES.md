@@ -80,6 +80,14 @@ The author and any AI partner working on the project; later, anyone who wants to
 **Status:** Complete (2026-12-03)
 **Notes:** THEOREMS.md Corollary 6, C-031.
 
+### F-018 Potential bounds on λ
+**Priority:** Should
+**Acceptance:**
+- `python3 tools/potential_lp.py 7` finds a potential on the last 7 bits giving λ ≤ 64/19 (needs scipy)
+- `python3 tools/verify_potential.py` checks `data/certificate_lambda_upper.json` in exact arithmetic, in seconds, with numpy only, and prints 64/19
+**Status:** Complete (2026-12-03)
+**Notes:** THEOREMS.md Proposition 8, C-037.
+
 ### Verification
 
 ### F-004 Machine check of Theorem 2

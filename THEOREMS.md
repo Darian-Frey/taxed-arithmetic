@@ -3,7 +3,7 @@
 > **Status:** Active
 > **Provenance:** Proofs written 2026-12-02; constructions machine-checked by `check_window.py`; revised the same day after an adversarial review
 > **Last reviewed:** 2026-12-03
-> **Why this status:** Two theorems, two propositions and three corollaries proved, with the base cases 9 ≤ n ≤ 64 and the sets S(1) to S(8) by computation; Theorems 1–2 and Corollaries 3–4 reviewed adversarially on 2026-12-02, Proposition 5 and Corollary 6, and Proposition 7, on 2026-12-03; no outside review
+> **Why this status:** Two theorems, three propositions and three corollaries proved (Proposition 8 computer-assisted), with the base cases 9 ≤ n ≤ 64 and the sets S(1) to S(8) by computation; Theorems 1–2 and Corollaries 3–4 reviewed adversarially on 2026-12-02, Proposition 5 and Corollary 6, and Proposition 7, on 2026-12-03; no outside review
 
 ## Definitions
 
@@ -111,6 +111,46 @@ No step of the proof of the upper bound is computed; the lower bound 3.33490 quo
 
 In plain terms: the final total is n plus all the tax paid along the way, so the question is whether the average tax per addition stays bounded. Each carry destroys one 1 bit. The only sources of 1 bits are the n starting ones and the tax added back to the total, and a tax of c adds back at most log₂(c + 1) bits. A large average tax would therefore need more 1 bits than the bracketing can supply. The balance point is an average tax of 3 per addition, which caps every total at 4n − 3. In the data up to n = 30,000 the dearest bracketings pay about 2.335 per addition, and in the limit they pay λ − 1 ≥ 2.33490 (C-031, computed). The data suggest that the bound 4 is far from the truth, but that is not proved: nothing so far rules out λ = 4.
 
+## Proposition 8 (C-037, λ ≤ 64/19, computer-assisted)
+
+λ ≤ 64/19 = 3.36842… . With C-031, 3.33490 ≤ λ ≤ 3.36842.
+
+The proof has two lemmas, proved by hand, and one finite computation.
+
+**Lemma 8.1 (potentials).** Let Φ be a function on the positive integers that is bounded below, and K a constant, such that for all a, b ≥ 1
+
+    c(a, b) ≤ Φ(a) + Φ(b) − Φ(a ⊕ b) + K.
+
+Then λ ≤ 1 + Φ(1) + K.
+
+*Proof.* Take any bracketing of n ≥ 2 ones, with additions j = 1, …, n − 1 combining a_j and b_j into v_j, and total tax T. Summing the hypothesis over all additions, the Φ terms telescope exactly as in step 2 of Proposition 7: Σ [Φ(a_j) + Φ(b_j) − Φ(v_j)] = nΦ(1) − Φ(v). So T ≤ nΦ(1) − Φ(v) + (n − 1)K, and v = n + T ≤ n(1 + Φ(1) + K) − Φ(v) − K. Since Φ is bounded below, M(n)/n ≤ 1 + Φ(1) + K + O(1/n), and λ ≤ 1 + Φ(1) + K. ∎
+
+Proposition 7 is close to the case Φ = s, but that Φ fails the hypothesis for every K, which is why it needed Jensen's inequality.
+
+**Lemma 8.2 (only the low bits matter).** Fix k ≥ 1 and let a, b ≥ 1. Write al, bl for a mod 2^k and b mod 2^k; cl for the number of carries in columns 0 to k − 1 of al + bl; c = c(a, b) = cl + ch with ch ≥ 0 the carries in higher columns; abl = (a + b) mod 2^k; vl = (abl + c) mod 2^k; ci = ⌊(abl + (c mod 2^k)) / 2^k⌋; and v = a ⊕ b. Then
+
+    s(v) − s(a + b) ≤ s(vl) − s(abl) + s(⌊c/2^k⌋ + ci).
+
+*Proof.* Write a + b = H·2^k + abl and c = C·2^k + (c mod 2^k), with C = ⌊c/2^k⌋. Then abl + (c mod 2^k) = vl + ci·2^k, so v = (H + C + ci)·2^k + vl, and s(v) = s(H + C + ci) + s(vl) ≤ s(H) + s(C + ci) + s(vl) by F3. Also s(a + b) = s(H) + s(abl). Subtract. ∎
+
+Now take Φ(x) = A·s(x) + h(x mod 2^k) with A ≥ 0. By F3, s(a) + s(b) = c + s(a + b), so
+
+    c − [Φ(a) + Φ(b) − Φ(v)] = (1 − A)c + A[s(v) − s(a + b)] + h(vl) − h(al) − h(bl),
+
+and by Lemma 8.2 this is at most
+
+    E(al, bl, ch) = (1 − A)c + A[s(vl) − s(abl) + s(⌊c/2^k⌋ + ci)] + h(vl) − h(al) − h(bl),
+
+which depends only on al, bl and ch. So Lemma 8.1 applies with K = sup E.
+
+**The computation.** `data/certificate_lambda_upper.json` gives k = 7, A = 64/19 and 128 exact fractions h(0), …, h(127), with h(1) = −1. `tools/verify_potential.py` checks, in exact integer arithmetic, that E ≤ 0 for every al, bl < 128 and every ch ≤ 4095. For c ≥ 2^12 it uses the bound E ≤ (1 − A)c + A(k + bitlen(c)) + max h − 2 min h. On each range 2^j ≤ c < 2^(j+1) that bound is largest at c = 2^j, it is decreasing in j from j = 12 on, and it is negative at j = 12. So K = 0 works, and λ ≤ 1 + A + h(1) + 0 = 1 + 64/19 − 1 = 64/19. ∎
+
+**Computed parts (AV-003).** The check E ≤ 0 over 8,256 low-bit pairs and 4,096 carry counts, and the arithmetic of the tail bound at j = 12. Lemmas 8.1 and 8.2 are proved by hand. The potential was found by linear programming (`tools/potential_lp.py`, which needs scipy); how it was found does not matter to the proof, only that the certificate passes the check.
+
+As a check against slips, not part of the proof, the inequality c(a, b) ≤ Φ(a) + Φ(b) − Φ(a ⊕ b) was also tested directly on 132,640 real pairs, and the bound holds for every n ≤ 30,000 in `data/results.csv`.
+
+In plain terms: Proposition 7 counted 1 bits. This proof gives each number a score: 64/19 points for each 1 bit, plus a bonus or penalty that depends on its last seven binary digits. The score is chosen so that every single addition pays at most as much tax as the score it loses. The total tax is then at most the total score of the n starting ones, and that caps the dearest ratio at 64/19. A computer found the scores and then checked every case of the last seven digits exactly. Using the last eight digits gives the same bound, so a better one needs a score that looks at more than the last few digits.
+
 ## The sets S(1) to S(8)
 
 Corollaries 3 and 4 need these sets to be complete, not just each listed value to be attainable. They are small enough to enumerate by hand from the definition.
@@ -166,8 +206,9 @@ A separate agent, given only this document, SPEC.md and C-036, refereed Proposit
 
 ## Not yet done
 
-- The value of λ. Proposition 7 shows λ ≤ 4, but the bound is loose: M(n)/n is 3.33477 at n = 30,000 and rising only slowly (C-032). The best ratio of the dearest-halves recursion for n ≤ 30,000 is 98,443/29,519 = 3.33490…, at n = 29,519 (C-031).
+- The value of λ. Proposition 8 shows λ ≤ 64/19 = 3.36842, against the computed lower bound 3.33490; potentials of the same kind using the last 8 bits give no improvement. Before that, Proposition 7 gave λ ≤ 4: M(n)/n is 3.33477 at n = 30,000 and rising only slowly (C-032). The best ratio of the dearest-halves recursion for n ≤ 30,000 is 98,443/29,519 = 3.33490…, at n = 29,519 (C-031).
 
+- Proposition 8 (added 2026-12-03) has not been reviewed.
 - No review by a person or by an outside mathematician. All three reviewers above are the same kind of model as the author.
 - An earlier version of this document said the base cases had been cross-checked "with separate code". That was wrong: the cross-check reused the same carry routine. The independent check is the one in `review/`.
 - `results.csv` for n > 300 and `witnesses.csv` have not been independently checked. Neither is used by the proofs.
