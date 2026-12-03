@@ -1,0 +1,134 @@
+# Features
+
+What the tools in this repository do. What the mathematics asserts is in CLAIMS.md.
+
+## Target users
+
+The author and any AI partner working on the project; later, anyone who wants to reproduce the results or experiment with the operation.
+
+## Out of scope
+
+- A general computer-algebra system or arbitrary-precision library.
+- Performance work beyond what is needed to reach the n the claims require.
+- Any hosted service. The calculator (F-012), if built, is a static page.
+
+## Features
+
+### Core computation
+
+### F-001 Compute S(n) with witnesses
+**Priority:** Must
+**Acceptance:**
+- `python3 taxed.py N` computes S(n) for all n ≤ N in base 2
+- For N = 8 the sets equal those listed in THEOREMS.md
+- Every stored witness (i, a, b) satisfies a ⊕ b = value with a in S(i) and b in S(n − i)
+**Status:** Complete (2026-12-02)
+**Notes:** Running time grows roughly as N^4. See IMP-004 for memory.
+
+### F-002 Print a bracketing
+**Priority:** Must
+**Acceptance:**
+- `python3 taxed.py show n value` prints a bracketing string that evaluates to value, or reports that value is not in S(n)
+- `python3 taxed.py show 9 17` prints a string evaluating to 17
+**Status:** Complete (2026-12-02)
+
+### F-003 Results and witness files
+**Priority:** Must
+**Acceptance:**
+- `results.csv` and `witnesses.csv` are written in the formats given in SPEC.md §4
+**Status:** Complete (2026-12-02)
+
+### F-007 Choice of base
+**Priority:** Should
+**Acceptance:**
+- `taxed.py` accepts a base and reproduces the base-2 results exactly when the base is 2
+- Bases 3, 8, 10, 12 and 27 run to at least n = 200
+**Status:** Not started
+**Notes:** IMP-001. Needed for ROADMAP Phase 4 and C-010.
+
+### F-008 Dearest-tree exception check
+**Priority:** Should
+**Acceptance:**
+- Reports every n ≤ N where M(n) exceeds the maximum of M(i) ⊕ M(n − i)
+- Reports exactly n = 88 for N = 300
+**Status:** Not started
+**Notes:** IMP-002, C-016.
+
+### Verification
+
+### F-004 Machine check of Theorem 2
+**Priority:** Must
+**Acceptance:**
+- `python3 check_window.py` confirms the base cases 9 ≤ n ≤ 64 and the four constructions for every n up to 200,000 and for random n up to 2^201
+- Exits with an assertion error on any failure
+**Status:** Complete (2026-12-02)
+**Notes:** C-012, AV-003.
+
+### F-006 Independent review code
+**Priority:** Must
+**Acceptance:**
+- `review/` contains code that imports nothing from `taxed.py` and counts carries column by column
+- It reproduces the base cases, the minima for n ≤ 8 and the unreachables
+**Status:** Complete (2026-12-02)
+**Notes:** Written by the reviewing agent. AV-002. Do not refactor it to share code with `taxed.py`.
+
+### F-010 Test suite
+**Priority:** Should
+**Acceptance:**
+- One command runs every check that currently lives in ad hoc scripts, including the associative-spectrum check behind C-017
+**Status:** Not started
+**Notes:** IMP-005.
+
+### Experiments
+
+### F-005 Prime tests
+**Priority:** Could
+**Acceptance:**
+- `python3 primes_test.py` prints prime counts on the chain against naive, parity-adjusted and mod-6-adjusted expectations, and prime rates of a ⊕ b against a + b
+**Status:** Complete (2026-12-02)
+**Notes:** C-022, C-023, AV-008.
+
+### F-009 Chain constants script
+**Priority:** Should
+**Acceptance:**
+- Computes the chain's density and odd fraction to a chosen limit without a prime sieve, in memory independent of the limit
+**Status:** Not started
+**Notes:** IMP-003, C-024.
+
+### F-011 Number-set test battery
+**Priority:** Could
+**Acceptance:**
+- Runs the three prime tests on squares, cubes, triangular numbers, Fibonacci numbers, powers of 2, factorials and the binary-digit sets, reporting them side by side
+**Status:** Not started
+**Notes:** ROADMAP Phase 3, AV-006.
+
+### Later
+
+### F-012 Calculator
+**Priority:** Could
+**Acceptance:**
+- Evaluates a ⊕ b showing the binary column working with carries marked
+- Evaluates bracketed expressions step by step
+- Lists S(n) and a bracketing for a chosen total; reverse lookup for a target number
+**Status:** Not started
+**Notes:** ROADMAP Phase 5. Platform undecided.
+
+### F-013 Tax rate for real numbers
+**Priority:** Could
+**Acceptance:**
+- Computes carries per binary digit for pairs of constants to a chosen number of digits, with rational controls whose rate is known exactly
+**Status:** Not started
+**Notes:** D-007, ROADMAP Phase 3.
+
+### F-014 Proportional-tax mode
+**Priority:** Could
+**Acceptance:**
+- Implements the proportional tax defined in SPEC.md §5 and reruns F-001 for it
+**Status:** Not started
+**Notes:** D-007.
+
+## Candidate features (uncommitted)
+
+- A compiled core for n beyond about 2,000 (IMP-007).
+- Taxed multiplication and "taxed primes", once defined.
+- Negative numbers, once a definition is chosen.

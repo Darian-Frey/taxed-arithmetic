@@ -1,0 +1,29 @@
+# Changelog
+
+Format follows [Keep a Changelog](https://keepachangelog.com). No versions released yet.
+
+## [Unreleased]
+
+### Added
+- 2026-11-30: definition of taxed addition and first brute force to n = 40 (C-001 to C-010).
+- 2026-12-02: F-001, F-002, F-003 `taxed.py` with witnesses, `results.csv` and `witnesses.csv` to n = 300.
+- 2026-12-02: THEOREMS.md with Theorem 1, Theorem 2 and Corollaries 3 and 4 (C-004, C-005, C-012).
+- 2026-12-02: F-004 `check_window.py`.
+- 2026-12-02: F-006 independent review code in `review/`.
+- 2026-12-02: F-005 `primes_test.py` (C-022, C-023, C-024).
+- 2026-12-02: claims C-011 to C-024.
+- 2026-12-03: scaffold documents: README, CLAIMS, FEATURES, SPEC, DECISIONS, ATTACK_VECTORS, BUGS, IMPROVEMENTS, CLAUDE, CHANGELOG, LICENSE. C-025 added.
+
+### Changed
+- 2026-12-02: C-006, C-007 and C-008 refuted by the n = 300 run; replaced by C-013, C-014 and C-015.
+- 2026-12-02: THEOREMS.md revised after adversarial review (ten issues, none fatal).
+- 2026-12-03: D-010 claims register moved from ROADMAP.md to CLAIMS.md, IDs unchanged.
+- 2026-12-03: D-003 project named `taxed-arithmetic`.
+- 2026-12-03: reviewer scripts moved into `review/` as the documents describe; stale copy `docs/ROADMAP.md` removed. `taxed.py` restored; `results.csv` and `witnesses.csv` regenerated to n = 300.
+
+### Fixed
+- BUG-001, BUG-002: C-004 exceptions at n = 7 and n = 3.
+- BUG-003: wrong description of arXiv 1003.2081.
+- BUG-004: false "separate code" claim in THEOREMS.md.
+- BUG-005: witness count in ROADMAP.md.
+- BUG-006: range in `check_window.py` final check.

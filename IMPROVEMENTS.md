@@ -1,0 +1,103 @@
+# Improvements
+
+Catalogue of code-quality improvements, refactors, and architectural
+changes proposed during development. Per Maintenance Rule 8, improvements
+are logged here when noticed, not silently applied. The author decides
+whether to apply, defer, or decline.
+
+This is the dual of BUGS.md: bugs are broken; improvements work but
+could be better.
+
+Status vocabulary: suggested | applied | declined | deferred.
+Effort vocabulary: trivial | small | medium | large.
+
+## Suggested
+
+### IMP-001: Base as an option in `taxed.py`
+**Status:** suggested
+**Found:** 2026-12-02 (other-bases discussion)
+**Location:** taxed.py `carries`, `compute`
+**Effort:** small
+**Description.** The tool uses the digit-sum identity with a base-2 popcount table, so it cannot run in base 3, 8, 10, 12 or 27.
+**Proposal.** Replace the popcount table with a digit-sum table for the chosen base and divide by (base − 1): carries = (s(a) + s(b) − s(a + b)) / (base − 1). Default base 2.
+**Trade-offs.** One more parameter threaded through every function and into the output file names. Table sizes need rechecking, because other bases may have different growth of the maximum.
+**Notes.** Delivers F-007. Needed for C-010 and ROADMAP Phase 4.
+
+### IMP-002: Report dearest-tree exceptions
+**Status:** suggested
+**Found:** 2026-12-02 (n = 88 found by a throwaway script)
+**Location:** taxed.py
+**Effort:** trivial
+**Description.** The n = 88 exception (C-016) was found by a script that was not kept. The check is a few lines.
+**Proposal.** Add a flag that lists every n where M(n) exceeds the maximum of M(i) ⊕ M(n − i), and a column in `results.csv`.
+**Trade-offs.** A change to the `results.csv` format, which SPEC.md and `review/compare.py` would need to follow.
+**Notes.** Delivers F-008.
+
+### IMP-003: Separate script for the chain constants
+**Status:** suggested
+**Found:** 2026-12-02
+**Location:** primes_test.py
+**Effort:** trivial
+**Description.** The chain loop lives inside the prime test, whose sieve uses memory in proportion to the limit. Long chain runs do not need the sieve.
+**Proposal.** A standalone script that keeps only running counts.
+**Trade-offs.** One more script; the chain loop would exist in two places.
+**Notes.** Delivers F-009, for C-024. Pure Python manages roughly a few million steps per second, so runs to 10^9 are slow; see IMP-007.
+
+### IMP-004: Lighter witness storage
+**Status:** suggested
+**Found:** 2026-12-02
+**Location:** taxed.py `compute`
+**Effort:** small
+**Description.** Witnesses are held in Python dictionaries of tuples, which will dominate memory beyond about n = 1,000.
+**Proposal.** Keep witnesses in numpy arrays aligned with S(n), and add an option to skip them.
+**Trade-offs.** More index bookkeeping in `bracket`. Skipping witnesses removes the ability to print bracketings for that run.
+
+### IMP-005: A real test suite
+**Status:** suggested
+**Found:** 2026-12-02 (adversarial review; C-017 script not kept)
+**Location:** cross-cutting
+**Effort:** small
+**Description.** Several results rest on checks that were run once in throwaway scripts: the associative-spectrum check (C-017), the n = 88 exception (C-016), the medial-law counterexample.
+**Proposal.** Collect them as tests runnable with one command, with `results.csv` regenerated and compared.
+**Trade-offs.** A test dependency if pytest is used; plain assert scripts avoid that but report less.
+**Notes.** Delivers F-010. Addresses AV-007.
+
+### IMP-006: Smaller base range for Theorem 2
+**Status:** suggested
+**Found:** 2026-12-02 (adversarial review, issue 8)
+**Location:** THEOREMS.md, Theorem 2
+**Effort:** small
+**Description.** The reviewer found the constructions already work from n = 28, so base cases 9 to 27 would probably suffice instead of 9 to 64.
+**Proposal.** Re-derive each bound for L ≥ 5 and shrink the base range.
+**Trade-offs.** No gain in rigour, and every bound would sit at its edge, making the proof easier to get wrong. Only worth it for a hand-checkable version.
+**Notes.** D-005.
+
+### IMP-007: Compiled core
+**Status:** suggested
+**Found:** 2026-12-02
+**Location:** cross-cutting
+**Effort:** large
+**Description.** Running time grows as n^4, so Python with numpy tops out around n = 2,000.
+**Proposal.** A C++ or Rust implementation of `compute` and the chain loop.
+**Trade-offs.** A second implementation to maintain. Against that, if written independently it would also serve as the check AV-002 lacks for n > 150.
+
+### IMP-008: Repository layout
+**Status:** suggested
+**Found:** 2026-12-03
+**Location:** cross-cutting
+**Effort:** trivial
+**Description.** Scripts, data and documents share the top level.
+**Proposal.** Move scripts to `tools/` and data to `data/`.
+**Trade-offs.** Every path in README.md, SPEC.md, CLAUDE.md and the scripts' output locations changes. Not worth doing until there are more files.
+
+## Applied
+
+None.
+
+## Declined
+
+None.
+
+## Deferred
+
+None.

@@ -1,0 +1,61 @@
+> **Status:** Active
+> **Provenance:** Shane Hartley (direction, review, repository); Claude (definitions, proofs, code and documents, from 2026-11-30); Claude subagent (adversarial review of THEOREMS.md, 2026-12-02)
+> **Last reviewed:** 2026-12-03
+> **Why this status:** Definition fixed, first theorems proved and refereed once, computed to n = 300. Phase 2 (the dearest totals) is next.
+
+# Taxed Arithmetic
+
+A non-associative arithmetic in which every binary carry adds 1 to the sum:
+
+    a ⊕ b = a + b + (number of carries when adding a and b in binary)
+
+The operation is commutative but not associative, so adding up n ones gives a set of possible totals S(n), one for each way of bracketing the sum. This repository holds the definitions, the proved results, the open conjectures, the data and the tools. It is aimed at anyone curious about experimental mathematics; nothing beyond school arithmetic and binary is needed to follow the definitions.
+
+Headline results so far (see [CLAIMS.md](CLAIMS.md) and [THEOREMS.md](THEOREMS.md)):
+
+- Every total from n ones is at least 2n − 1, and this is attained for every n except 3 and 7.
+- Exactly five positive integers cannot be built from 1s: 2, 4, 5, 10 and 12.
+- All bracketings of up to 9 variables give different functions, so ⊕ is as non-associative as an operation can be, at least that far.
+- None of the associated integer sequences was in the OEIS on 2026-12-02.
+
+## Quick start
+
+```bash
+python3 taxed.py 300          # compute S(n) for n <= 300; writes results.csv and witnesses.csv
+python3 taxed.py show 9 17    # print a bracketing of 9 ones that totals 17
+python3 check_window.py       # machine-check the induction in THEOREMS.md
+python3 primes_test.py        # first prime-distribution tests
+```
+
+## Build requirements
+
+Python 3.10 or later and numpy. Nothing to build. Running time for `taxed.py N` grows roughly with N to the fourth power: about 4 seconds for N = 300.
+
+## Project structure
+
+```
+taxed.py           core tool: S(n), witnesses, bracketing printer
+check_window.py    machine check of Theorem 2
+primes_test.py     chain and pair tests against the primes
+results.csv        n, size, min, max, chain, holes for n <= 300
+witnesses.csv      one decomposition value = a (+) b for every value, n <= 300
+review/            independent code written by the reviewer; shares nothing with taxed.py
+THEOREMS.md        proofs
+```
+
+## Documentation
+
+- [Claims](CLAIMS.md): every assertion, with status and falsification conditions
+- [Theorems](THEOREMS.md): the proofs
+- [Roadmap](ROADMAP.md): phased plan
+- [Features](FEATURES.md): what the tools do and will do
+- [Spec](SPEC.md): definitions, notation and file formats
+- [Decisions](DECISIONS.md): why things are the way they are
+- [Attack vectors](ATTACK_VECTORS.md): how this project can be wrong
+- [Bugs](BUGS.md) and [Improvements](IMPROVEMENTS.md)
+- [Changelog](CHANGELOG.md)
+- [CLAUDE.md](CLAUDE.md): handoff for AI-assisted sessions
+
+## License
+
+Proposed, not yet confirmed (see D-011): code under MIT, see [LICENSE](LICENSE); documents and data under CC BY 4.0.

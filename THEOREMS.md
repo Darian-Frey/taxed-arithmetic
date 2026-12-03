@@ -1,0 +1,108 @@
+# Taxed Arithmetic — THEOREMS
+
+> **Status:** Active
+> **Provenance:** Proofs written 2026-12-02; constructions machine-checked by `check_window.py`; revised the same day after an adversarial review
+> **Last reviewed:** 2026-12-02
+> **Why this status:** Two theorems and two corollaries proved, with the base cases 9 ≤ n ≤ 64 and the sets S(1) to S(8) by computation; one adversarial review done, no outside review
+
+## Definitions
+
+- a ⊕ b = a + b + c(a, b), where c(a, b) is the number of carries when a and b are added in binary.
+- S(n) is the set of values obtained by bracketing n ones under ⊕. So S(1) = {1}, and v is in S(n) exactly when v = a ⊕ b with a in S(i), b in S(n − i) for some 1 ≤ i < n.
+- An integer is *reachable* if it lies in S(n) for some n, and *unreachable* otherwise.
+- W(n) is the window of seven integers 2n − 1, 2n, …, 2n + 5. A number x is in W(m) exactly when x = 2m + d with −1 ≤ d ≤ 5; d is called the offset.
+
+Two facts about carries are used throughout:
+
+- **F1.** If a and b have no 1 bit in the same position, c(a, b) = 0.
+- **F2.** If a and b are both odd, c(a, b) ≥ 1, because the units column carries.
+
+## Theorem 1 (C-004, lower bound)
+
+Every element of S(n) is at least 2n − 1, for every n ≥ 1.
+
+**Proof.** Strong induction on n. S(1) = {1} and 1 = 2·1 − 1. For n ≥ 2 take v = a ⊕ b with a in S(i), b in S(k), i + k = n. By induction a ≥ 2i − 1 and b ≥ 2k − 1, so a + b ≥ 2n − 2.
+
+- If a + b ≥ 2n − 1, then v ≥ a + b ≥ 2n − 1, since c(a, b) ≥ 0.
+- If a + b = 2n − 2, then a = 2i − 1 and b = 2k − 1 are both odd, so by F2 c(a, b) ≥ 1 and v ≥ 2n − 1. ∎
+
+## Theorem 2 (C-012, the bottom window)
+
+For every n ≥ 9, S(n) contains all of W(n).
+
+**Proof.** Strong induction on n. The 56 base cases 9 ≤ n ≤ 64 are verified by direct computation of S(n); this part of the proof is by machine. Let n > 64 and assume W(m) ⊆ S(m) for all 9 ≤ m < n. Fix an offset j with −1 ≤ j ≤ 5 and put t = 2n + j. We must write t = a ⊕ b with a in S(i), b in S(k), i + k = n.
+
+Write t = 2^L + e with 0 ≤ e < 2^L. Since t ≥ 129, L ≥ 7. Because 2^L and 2n are even, e and j have the same parity.
+
+In each case below the two block sizes i and k are positive and sum to n, so each is less than n. It remains to check in each case that each block size is 1 or at least 9, so that the piece is in S of its block size, either trivially or by the induction hypothesis.
+
+**Case A: j = −1.** Take a = 1 in S(1) and b = 2n − 2 = 2(n − 1) + 0, which is in W(n − 1), and n − 1 ≥ 64. b is even, so by F1 there is no carry, and 1 ⊕ b = 2n − 1 = t.
+
+**Case B: j ≥ 0 and e = 0, so t = 2^L and j is 0, 2 or 4.** Take a = 2^(L−1) + 3 and b = 2^(L−1) − 5.
+
+- Carries: since L ≥ 7, a has 1 bits exactly in positions L − 1, 1 and 0, and b = (2^(L−1) − 8) + 3 has 1 bits exactly in positions 3 to L − 2, 1 and 0. The units column carries, the twos column carries (1 + 1 + 1), the fours column receives 0 + 0 + 1 and does not carry, and no higher column has two 1s. So c(a, b) = 2 and a ⊕ b = (2^L − 2) + 2 = t.
+- Membership: choose offsets (d_a, d_b) = (−1, −1), (−1, 1) or (1, 1) for j = 0, 2 or 4. Then i = (a − d_a)/2 and k = (b − d_b)/2 are integers, because a, b and both offsets are odd, and i + k = (2^L − 2 − (j − 2))/2 = n. Explicitly (i, k) is (2^(L−2) + 2, 2^(L−2) − 2), (2^(L−2) + 2, 2^(L−2) − 3) or (2^(L−2) + 1, 2^(L−2) − 3). Since L ≥ 7, both are at least 29, so a is in W(i) and b is in W(k).
+
+**Case C: j ≥ 0 and 1 ≤ e ≤ 22.** Take a = 2^(L−1) and b = 2^(L−1) + e − 1.
+
+- Carries: e − 1 ≤ 21 < 64 ≤ 2^(L−1), so both numbers have a 1 in position L − 1 and nowhere else in common. That column carries once into an empty column. So c(a, b) = 1 and a ⊕ b = 2^L + e − 1 + 1 = t.
+- Membership: a = 2·2^(L−2) + 0 is in W(2^(L−2)), and 2^(L−2) ≥ 32. b = 2k + (j − 1) with k = (2^(L−1) + e − j)/2, an integer of size at least 30, and the offset j − 1 lies between −1 and 4. Also 2^(L−2) + k = (t − j)/2 = n.
+
+**Case D: j ≥ 0 and e ≥ 23.** Take a = 2^L and b = e.
+
+- Carries: e < 2^L, so by F1 there are none and a ⊕ b = 2^L + e = t.
+- Membership: a = 2·2^(L−1) + 0 is in W(2^(L−1)), and 2^(L−1) ≥ 64. b = 2k + j with k = (e − j)/2, an integer of size at least (23 − 5)/2 = 9, so b is in W(k). Also 2^(L−1) + k = (t − j)/2 = n.
+
+The cases are exhaustive: j = −1 is Case A, and for j ≥ 0 the values e = 0, 1 ≤ e ≤ 22 and e ≥ 23 are Cases B, C and D. ∎
+
+## Corollary 3 (C-004)
+
+min S(n) = 2n − 1 for every n ≥ 1 except n = 3 and n = 7, where the minimum is 2n.
+
+**Proof.** For n ≥ 9, Theorem 1 gives min S(n) ≥ 2n − 1 and Theorem 2 gives 2n − 1 in S(n). For n ≤ 8 the minima are read off the complete sets listed below. ∎
+
+## Corollary 4 (C-005)
+
+The unreachable positive integers are exactly 2, 4, 5, 10 and 12.
+
+**Proof.** W(n) ends at 2n + 5 and W(n + 1) starts at 2n + 1, so by Theorem 2 the union of S(n) over n ≥ 9 contains every integer from 17 upwards. By Theorem 1 an integer below 17 can only lie in S(n) for n ≤ 8. In the complete sets S(1) to S(8) listed below, the values below 17 that occur are 1, 3, 6, 7, 8, 9, 11, 13, 14, 15 and 16, which leaves 2, 4, 5, 10 and 12. ∎
+
+## The sets S(1) to S(8)
+
+Corollaries 3 and 4 need these sets to be complete, not just each listed value to be attainable. They are small enough to enumerate by hand from the definition.
+
+| n | S(n) |
+|---|---|
+| 1 | {1} |
+| 2 | {3} |
+| 3 | {6} |
+| 4 | {7, 8} |
+| 5 | {9, 11} |
+| 6 | {11, 13, 14} |
+| 7 | {14, 15, 16} |
+| 8 | {15, 16, 17, 20} |
+
+## Machine checks
+
+`check_window.py` implements the four cases as a function and follows the recursion down to the computed base cases, confirming a ⊕ b = t and the membership conditions at every step:
+
+- every n from 65 to 200,000, all seven offsets;
+- 20,000 random n up to 2^201, weighted towards powers of two and their neighbours, where Case B and Case C apply.
+
+These checks guard against slips in the algebra. The proof does not depend on them, except for the base cases 9 ≤ n ≤ 64, which are computed.
+
+## Review
+
+One adversarial review was run on 2026-12-02 by a separate agent given only this document. Its code is in `review/` and shares nothing with `taxed.py`; in particular it counts carries column by column, where `taxed.py` uses the digit-sum identity.
+
+- Verdicts: Theorem 1 correct; Theorem 2 correct with gaps; Corollaries 3 and 4 correct. No fatal errors.
+- The gaps were unstated bounds and justifications in Theorem 2, an incomplete basis for "direct computation" in the corollaries, and overclaiming in the header. All are repaired in this revision.
+- Independent confirmations: W(n) ⊆ S(n) for every 9 ≤ n ≤ 160 by brute force, and it fails for every n ≤ 8, so 9 is sharp; the four constructions hold for every n from 65 to 300,000, near powers of two up to 2^600 and for 15,000 random n up to 2^3000; no element below 2n − 1 for any n ≤ 230; no unreachable integer below 459 other than the five.
+- The reviewer's results agree with `results.csv` for all n ≤ 150.
+- Observation, not used: the constructions already work from n = 28, so base cases 9 to 27 would probably suffice.
+
+## Not yet done
+
+- No review by a person or by an outside mathematician. The reviewer above is the same kind of model as the author.
+- An earlier version of this document said the base cases had been cross-checked "with separate code". That was wrong: the cross-check reused the same carry routine. The independent check is the one in `review/`.
+- `results.csv` for 150 < n ≤ 300 and `witnesses.csv` have not been independently checked.

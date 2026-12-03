@@ -1,0 +1,93 @@
+# Attack Vectors
+
+Project-specific failure modes the project must be resilient against.
+Grouped by category. Each vector lists detection method and severity.
+Severity: Critical (must hold) | Major (regression on release blocks) | Minor (track only).
+
+## Inference from data
+
+### AV-001 Extrapolating from small n
+**Severity:** Critical
+**Description.** A pattern that holds for every n computed so far is stated as true for all n. This has already produced three false claims and two missed exceptions.
+**Detection.** Manual review: any claim not proved or exhaustively computed must have Status Proposed in CLAIMS.md and state its tested range. Before a write-up, rerun every Proposed claim at the largest n available.
+**Related decisions.** D-010.
+**Related claims.** C-006, C-007, C-008 (refuted); C-004; C-013, C-014, C-015, C-024, C-025.
+**History.** C-006 to C-008 were stated from n ≤ 40 and refuted at n ≤ 300 on 2026-12-02. See BUG-001, BUG-002.
+
+### AV-011 A lower bound read as an exact value
+**Severity:** Major
+**Description.** The evidence for C-014 beyond n = 300 comes from iterating M(i) ⊕ M(n − i), which is only a lower bound on M(n) because of the n = 88 exception (C-016). Quoting those figures as values of M(n) would be wrong.
+**Detection.** Manual review of any text citing M(n) for n > 300.
+**Related claims.** C-014, C-016.
+**History.** Identified 2026-12-02 when the exception was found.
+
+### AV-006 Multiple comparisons
+**Severity:** Major
+**Description.** The number-set and prime tests in Phase 3 apply several tests to many sets. Some will look significant by chance.
+**Detection.** Not implemented (would require fixing the tests and thresholds before running, and replicating any effect at a larger n).
+**Related claims.** C-022, C-023.
+**History.** Noted when the tests were added to the roadmap, 2026-12-02.
+
+### AV-008 Residue confounds in prime tests
+**Severity:** Major
+**Description.** Tax depends on low binary digits, so a sequence built with ⊕ can be biased in parity or mod 8 without any real relation to primes. The chain is 69.2% odd, which alone raises its prime count by 38%.
+**Detection.** `primes_test.py` adjusts for parity and for residues mod 6. Residues mod 4, 8 and 16: not implemented.
+**Related claims.** C-022, C-024.
+**History.** Found in the first prime test, 2026-12-02.
+
+## Correctness of proofs
+
+### AV-004 Proofs without independent human review
+**Severity:** Critical
+**Description.** The proofs in THEOREMS.md were written by an AI model and reviewed once by another instance of the same kind of model. Shared blind spots are possible.
+**Detection.** One adversarial review, 2026-12-02 (no fatal errors). Review by a different model or a mathematician: not implemented.
+**Related claims.** C-004, C-005, C-012.
+**History.** The first review found ten issues, all repaired.
+
+### AV-003 Proved and computed results conflated
+**Severity:** Major
+**Description.** A statement is described as proved when part of it rests on computation, or "direct computation" is cited without saying what was computed and whether it was exhaustive.
+**Detection.** Manual review: THEOREMS.md must name every computed step; CLAIMS.md evidence must say "proved", "exhaustive computation" or "computed to n = …".
+**Related decisions.** D-005.
+**Related claims.** C-004, C-005, C-012.
+**History.** Raised by the 2026-12-02 review (issues 5 and 6). See BUG-004.
+
+## Correctness of code
+
+### AV-002 Everything depends on one carry routine
+**Severity:** Major
+**Description.** All of the author's code computes carries with the digit-sum identity in `taxed.tadd`. A bug there would pass every self-check.
+**Detection.** `review/brute.py` counts carries column by column and `review/compare.py` compares against `results.csv` for n ≤ 150. For 150 < n ≤ 300 and for `witnesses.csv`: not implemented.
+**Related claims.** C-003, C-012, C-016.
+**History.** Raised by the review (issue 7). The independence of `review/` must be preserved (F-006).
+
+### AV-007 Data files out of step with the tool
+**Severity:** Minor
+**Description.** `results.csv` and `witnesses.csv` are committed outputs. A change to `taxed.py` could leave them stale.
+**Detection.** Manual: regenerate and diff after any change to `taxed.py`. Automated check: not implemented (see IMP-005).
+**History.** None yet.
+
+### AV-010 Interpreter and library versions
+**Severity:** Minor
+**Description.** `int.bit_count` needs Python 3.10. Older interpreters fail.
+**Detection.** Fails loudly with an AttributeError at start-up.
+**History.** None yet.
+
+## Novelty
+
+### AV-005 Prior art
+**Severity:** Major
+**Description.** The operation or its sequences may already exist under another name.
+**Detection.** OEIS search of three sequences and web search of the literature, 2026-12-02. MathSciNet, zbMATH and Etherington's papers: not implemented.
+**Related decisions.** D-003, D-004.
+**Related claims.** C-011, C-018.
+**History.** One paper was misdescribed during the check; see BUG-003.
+
+## Definitions
+
+### AV-009 Two binary expansions
+**Severity:** Minor
+**Description.** In the real-number variants, numbers such as 1/2 have two binary expansions (0.1 and 0.0111…) that can give different carries.
+**Detection.** Not implemented (the variants are not yet defined; a convention must be fixed in SPEC.md §5 before F-013 or F-014).
+**Related decisions.** D-007.
+**History.** Noted 2026-12-02.

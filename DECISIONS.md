@@ -1,0 +1,229 @@
+# Decisions
+
+Append-only log of significant design decisions.
+Each entry: D-NNN, with Decided and Recorded dates (ISO 8601), status, context, alternatives, decision, consequences, and reversal conditions.
+Status vocabulary: Proposed | Accepted | Superseded by D-NNN | Deprecated.
+
+Entries D-001 to D-008 are retroactive: decided in conversation between 2026-11-30 and 2026-12-02, recorded when the scaffold documents were written. Unless stated, Authors is Shane Hartley with Claude.
+
+### D-001 Flat tax of 1 per binary carry, added to the value
+**Decided:** 2026-11-30
+**Recorded:** 2026-12-03
+**Status:** Accepted
+**Related:** C-001, SPEC.md §1, D-007
+
+**Context.** The project began as "ordinary addition with a tax on carries". The form of the tax had to be fixed.
+
+**Options.**
+- **A. Tax kept in a separate ledger.** Rejected: by the generalised Kummer rule the total is the same for every bracketing, so nothing interesting happens.
+- **B. Tax of 1 per carry added to the value.** Chosen. The tax changes later carries, which makes the operation non-associative.
+- **C. Tax proportional to the column's value.** Not considered at the time; now a sibling system (D-007).
+
+**Decision.** Option B, counting carries in base 2.
+
+**Consequences.**
+- "The sum of n ones" is a set, S(n).
+- The operation does not extend to numbers with non-terminating binary expansions.
+
+**Reversal conditions.** None for the core system: changing the rule defines a different system with its own claims. Revisit only if prior art (C-018) shows a standard variant that should be adopted.
+
+### D-002 Sums of ones as the central object
+**Decided:** 2026-11-30
+**Recorded:** 2026-12-03
+**Status:** Accepted
+**Related:** C-004, C-005, ROADMAP Phase 3
+
+**Context.** A non-associative operation needs a canonical family of expressions to study.
+
+**Options.**
+- **A. Bracketings of n ones.** Chosen: one generator, one parameter, and it is the direct analogue of the integers.
+- **B. Bracketings of arbitrary inputs.** Deferred to Phase 3 (associative spectrum, other generators).
+
+**Decision.** Option A.
+
+**Consequences.**
+- Results are about S(n); general inputs are covered only by C-017, C-019 to C-021.
+
+**Reversal conditions.** Revisit if S(n) turns out to be fully determined by a short formula, leaving nothing to study.
+
+### D-003 Descriptive project name
+**Decided:** 2026-12-03
+**Recorded:** 2026-12-03
+**Status:** Accepted
+**Authors:** Shane Hartley
+
+**Context.** The repository needed a name. The author's other projects use names from classical mythology.
+
+**Options.**
+- **A. A mythological name (Obol, Vectigal, Telos, Phoros).** Rejected by the author in favour of something descriptive.
+- **B. `taxed-arithmetic`.** Chosen: already used in every document, and wide enough to cover multiplication, other bases and variants.
+- **C. `carry-tax-arithmetic` or `carry-tax`.** More precise, but fits less well if proportional tax becomes a main strand.
+
+**Decision.** Option B.
+
+**Consequences.**
+- An exception to the author's usual naming convention.
+
+**Reversal conditions.** Rename if prior art (C-018) supplies an established name.
+
+### D-004 Novelty check before proof work
+**Decided:** 2026-11-30
+**Recorded:** 2026-12-03
+**Status:** Accepted
+**Related:** C-011, C-018, AV-005
+
+**Context.** The operation is simple enough that it might already exist.
+
+**Options.**
+- **A. Prove first, check later.** Rejected: risks redoing known work under a private name.
+- **B. OEIS and literature check first.** Chosen.
+
+**Decision.** Option B. In practice the OEIS check preceded the proofs and the literature check followed them by a few hours.
+
+**Consequences.**
+- Novelty is recorded as claims with their own falsification conditions, not assumed.
+
+**Reversal conditions.** None; superseded only if prior art is found, in which case see C-018.
+
+### D-005 Base cases 9 ≤ n ≤ 64 for Theorem 2
+**Decided:** 2026-12-02
+**Recorded:** 2026-12-03
+**Status:** Accepted
+**Related:** C-012, IMP-006, AV-003
+
+**Context.** The induction in Theorem 2 needs base cases verified by computation.
+
+**Options.**
+- **A. 9 ≤ n ≤ 64.** Chosen: makes every bound in the four cases comfortable (L ≥ 7).
+- **B. 9 ≤ n ≤ 27.** The reviewer observed the constructions already work from n = 28. Smaller, but every bound would need re-deriving at its edge.
+
+**Decision.** Option A.
+
+**Consequences.**
+- 56 base cases rest on computation; they are confirmed by two independent implementations.
+
+**Reversal conditions.** Revisit if a fully hand-checkable proof is wanted, for example for publication.
+
+### D-006 Variations locked until one theorem is proved
+**Decided:** 2026-11-30
+**Recorded:** 2026-12-03
+**Status:** Accepted
+**Related:** ROADMAP Phases 1 and 4
+
+**Context.** Other bases, tax rates and taxed multiplication are tempting and multiply faster than results.
+
+**Options.**
+- **A. Explore variations freely.** Rejected: nothing to compare them against.
+- **B. Phase 4 waits for the Phase 1 exit.** Chosen.
+
+**Decision.** Option B. The Phase 1 exit was met on 2026-12-02, so Phase 4 is now permitted; Phase 2 still has priority.
+
+**Consequences.**
+- Variations are compared against C-004, C-005 and C-012.
+
+**Reversal conditions.** Already satisfied; kept for the record.
+
+### D-007 Real numbers handled by sibling systems
+**Decided:** 2026-12-02
+**Recorded:** 2026-12-03
+**Status:** Accepted
+**Related:** D-001, F-013, F-014, AV-009, SPEC.md §5
+
+**Context.** The author asked whether the system could handle all fractions and irrational numbers.
+
+**Options.**
+- **A. Extend the flat tax.** Impossible in a natural way: 1/3 ⊕ 1/3 carries in infinitely many columns.
+- **B. Leave them out.** Rejected: there are two honest ways in.
+- **C. Treat tax rate and proportional tax as separate systems alongside the integer one.** Chosen.
+
+**Decision.** Option C. Neither is an upgrade of the core; proportional tax differs from the flat tax even on integers.
+
+**Consequences.**
+- No theorem carries over to either sibling.
+- A convention is needed for numbers with two binary expansions.
+
+**Reversal conditions.** Revisit if a natural finite value for the flat tax on non-terminating expansions is found.
+
+### D-008 THEOREMS.md as a project-specific document
+**Decided:** 2026-12-02
+**Recorded:** 2026-12-03
+**Status:** Accepted
+**Related:** SPEC.md, CLAIMS.md
+
+**Context.** The documentation standard has no document type for proofs.
+
+**Options.**
+- **A. Put proofs inside CLAIMS.md entries.** Rejected: entries would become unreadably long.
+- **B. Put proofs in SPEC.md.** Rejected: SPEC is for definitions and formats.
+- **C. A separate THEOREMS.md, cited from CLAIMS.md.** Chosen. The name does not collide with a reserved name.
+
+**Decision.** Option C. THEOREMS.md restates the definitions it needs so it can be read alone; SPEC.md is authoritative if they differ.
+
+**Consequences.**
+- A small, deliberate duplication of definitions.
+
+**Reversal conditions.** Revisit if the duplication drifts, or if proofs move to a typeset paper.
+
+### D-009 Documents not created
+**Decided:** 2026-12-03
+**Recorded:** 2026-12-03
+**Status:** Accepted
+
+**Context.** The standard asks that omissions be deliberate.
+
+**Options.**
+- **A. Create every Tier 2 and Tier 3 document.** Rejected: maintenance cost without present friction.
+- **B. Create those with current content; record the rest here.** Chosen.
+
+**Decision.** Not created, with reasons:
+- `BUILD.md`: nothing to build; the two requirements are in README.md.
+- `ARCHITECTURE.md`: three independent scripts and a review directory; README.md's structure section covers it.
+- `TESTING.md`, `BENCHMARKS.md`, `VOCABULARY.md`, `SECURITY.md`, `CONTRIBUTING.md`: no trigger yet.
+- `CITATION.cff`: add when there is something citable, such as a preprint or an OEIS entry.
+
+No Tier 1 document is exempted.
+
+**Consequences.**
+- README.md carries the build and structure information.
+
+**Reversal conditions.** Add `ARCHITECTURE.md` when F-007 or a compiled core adds real structure; `TESTING.md` when F-010 lands; `CITATION.cff` on first publication.
+
+### D-010 Claims register moved from ROADMAP.md to CLAIMS.md
+**Decided:** 2026-12-03
+**Recorded:** 2026-12-03
+**Status:** Accepted
+**Related:** CLAIMS.md, ROADMAP.md
+
+**Context.** Claims C-001 to C-024 were first kept as tables inside ROADMAP.md. The standard gives claims their own document, with falsification conditions.
+
+**Options.**
+- **A. Keep both.** Rejected: two sources of truth.
+- **B. Move to CLAIMS.md, keep the IDs, leave a pointer in ROADMAP.md.** Chosen.
+
+**Decision.** Option B. The earlier labels "Active" and "Superseded" map to Proposed and Refuted. Claims that were proved or exhaustively computed are Supported.
+
+**Consequences.**
+- C-017 was split: the n ≤ 9 result stays as C-017 and the general conjecture is new claim C-025.
+
+**Reversal conditions.** None expected.
+
+### D-011 Licence
+**Decided:** not yet decided
+**Recorded:** 2026-12-03
+**Status:** Proposed
+**Authors:** Claude (proposal); decision is Shane Hartley's
+
+**Context.** The standard asks for a licence before the first public commit. The repository holds code, mathematical text and data.
+
+**Options.**
+- **A. MIT for code, CC BY 4.0 for documents and data.** Proposed: permissive, and attribution is what matters for mathematics.
+- **B. One licence for everything (MIT, or CC BY 4.0).** Simpler, but each fits one kind of content badly.
+- **C. GPL for code.** Keeps derivatives open; more restrictive than the project seems to need.
+- **D. No licence yet.** Others then have no right to reuse anything.
+
+**Decision.** None yet. A LICENSE file with the MIT text has been added as a placeholder for option A.
+
+**Consequences.**
+- README.md states the licence as proposed.
+
+**Reversal conditions.** The author accepts, or replaces LICENSE and the README line.
