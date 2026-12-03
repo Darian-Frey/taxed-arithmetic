@@ -28,6 +28,7 @@ Build the fast core once (see below), then from the repository root:
 ```bash
 taxed-rs/target/release/taxed-rs 30000 --witnesses-to 1000   # data/results.csv to n = 30,000 and
                                                              # data/witnesses.csv to n = 1,000, in about 40 s
+python3 tools/run_checks.py         # run every proof checker in parallel, about 16 s (add "full" for all, ~3.5 min)
 python3 tools/taxed.py show 9 17    # print a bracketing of 9 ones that totals 17
 python3 tools/check_window.py       # machine-check the induction in THEOREMS.md
 python3 tools/lower_bound.py        # rebuild and check the certificate behind Corollary 6
@@ -66,6 +67,7 @@ tools/             Python scripts
   potential_cut.py   searches for it by constraint generation (needs scipy and taxed-rs's cutgen)
   potential_lp_flag.py  the same search as one full linear program, slower
   lambda_lower.py    checks (or with "search N", finds) the lower bound lambda >= 3.3352798
+  run_checks.py      runs the checks in parallel, quick or full tier, and reports pass/fail
   chain.py           chain constants to a chosen limit, in constant memory
   complexity.py      taxed complexity: fewest 1s for each m
   primes_test.py     chain and pair tests against the primes

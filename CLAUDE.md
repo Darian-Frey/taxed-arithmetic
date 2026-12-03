@@ -52,20 +52,14 @@ Open next: narrow 3.3352798 ≤ λ ≤ 384/115; k = 8 gave 384/115 again, and th
 ```bash
 (cd taxed-rs && cargo build --release)
 taxed-rs/target/release/taxed-rs 30000 --witnesses-to 1000   # data/results.csv (n ≤ 30,000) and data/witnesses.csv (n ≤ 1,000), ~40 s; --brute for all-pairs
-python3 tools/check_window.py     # must finish with no assertion error
-python3 tools/lower_bound.py      # rebuilds data/certificate_C-014.txt; must report n = 6,800
-python3 tools/verify_potential.py # exact check of lambda <= 64/19; must print 64/19
-python3 tools/verify_potential_flag.py # exact check of lambda <= 384/115 (Proposition 10)
-python3 tools/lambda_lower.py     # exact check of lambda >= 3.3352798 (Corollary 9)
-python3 review/brute.py           # independent brute force
-python3 review/compare.py 300 data/results.csv
-python3 tools/primes_test.py
-python3 tools/chain.py 1e9        # chain constants
+python3 tools/run_checks.py       # all proof checkers and smoke tests in parallel, ~16 s; must print ALL PASS
+python3 tools/run_checks.py full  # adds review/compare.py 300, review/check_prop8.py, chain.py 1e9; ~3.5 min
+python3 tools/chain.py 1e9        # chain constants (a calculation; also in the full tier)
 python3 tools/complexity.py       # taxed complexity, needs data/witnesses.csv
 python3 tools/taxed.py show 9 17  # print a bracketing (Python core)
 ```
 
-Python 3.10 or later, numpy.
+Python 3.10 or later, numpy. `run_checks.py` lists every check, the text each must print, and its tier; add new checkers there. Run the quick tier after any edit to a proof, tool or certificate, and the full tier before a review or after changing `taxed-rs` or `results.csv`.
 
 ## Conventions
 

@@ -107,6 +107,16 @@ The author and any AI partner working on the project; later, anyone who wants to
 
 ### Verification
 
+### F-021 Parallel check runner
+**Priority:** Should
+**Acceptance:**
+- `python3 tools/run_checks.py` runs every proof checker (the author's and the reviewers') and the smoke tests in parallel, in about 16 s, and prints one line per check and ALL PASS
+- `python3 tools/run_checks.py full` adds `review/compare.py 300`, `review/check_prop8.py` and `tools/chain.py 1e9`, in about 3.5 minutes (set by `compare.py`)
+- A check passes only if it exits with 0 and prints the value it must (64/19, 384/115, n = 6,800, …); a failure shows its last lines, and the exit status is 1
+- Checks that write files run first, one at a time
+**Status:** Complete (2026-12-03)
+**Notes:** Run one after another the full set took about 7 minutes. The two slow review scripts are not sped up, because `review/` is the reviewers' code (AV-002); they are only moved to the full tier.
+
 ### F-004 Machine check of Theorem 2
 **Priority:** Must
 **Acceptance:**
