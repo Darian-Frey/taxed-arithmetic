@@ -165,16 +165,29 @@ Notation is defined in SPEC.md. Unless an entry says otherwise, Authors is: Shan
 
 **Reversal conditions.** Refuted if a falsification condition fires.
 
+### C-038 λ is at least 3.3352798
+**Status:** Supported
+**Domain:** Mathematical
+**Related:** C-031, C-032, C-037, THEOREMS.md Corollary 9, AV-003
+
+**Statement.** λ ≥ 3.3352798. With C-037, 3.3352798 ≤ λ ≤ 64/19 < 3.36843.
+
+**Falsification conditions.** `tools/lambda_lower.py` giving a different value for the bracketing in `data/certificate_lambda_lower.json`; an error in Proposition 5.
+
+**Current evidence.** Computed certificate, 2026-12-03 (THEOREMS.md Corollary 9). An explicit bracketing of 298,679 ones totalling 996,166, doubled 100 times, gives 3.33527983…. This improves C-031's 3.33490. Not yet reviewed, and checked by one script only.
+
+**Reversal conditions.** Refuted if a falsification condition fires.
+
 ### C-032 The dearest ratio is finite and about 3.335
 **Status:** Proposed
 **Domain:** Mathematical
-**Related:** C-031, C-036, C-037
+**Related:** C-031, C-036, C-037, C-038
 
 **Statement.** λ is finite, and close to 3.335.
 
 **Falsification conditions.** A proof that λ is infinite, or M(n)/n continuing to rise well beyond 3.335 in longer runs.
 
-**Current evidence.** Exact M(n) to n = 30,000 with `taxed-rs`: M(n)/n is 3.3190 at n = 1,000, 3.3328 at 5,000, 3.3339 at 10,000, 3.3344 at 20,000 and 3.33477 at 30,000, still rising slowly. M(n) − 10n/3 is −14.3, 5.7, 21.3 and 43.0 at n = 1,000, 10,000, 20,000 and 30,000. The approach is slow, so 3.335 is a guess at the limit, not an estimate with error bars. The first half of the statement, finiteness, is now proved (C-036: λ ≤ 4, then C-037: λ ≤ 64/19 = 3.36842…); the claim stays Proposed for the value.
+**Current evidence.** Exact M(n) to n = 30,000 with `taxed-rs`: M(n)/n is 3.3190 at n = 1,000, 3.3328 at 5,000, 3.3339 at 10,000, 3.3344 at 20,000 and 3.33477 at 30,000, still rising slowly. M(n) − 10n/3 is −14.3, 5.7, 21.3 and 43.0 at n = 1,000, 10,000, 20,000 and 30,000. The approach is slow, so 3.335 is a guess at the limit, not an estimate with error bars. The first half of the statement, finiteness, is now proved (C-036: λ ≤ 4, then C-037: λ ≤ 64/19 = 3.36842…); the claim stays Proposed for the value. The dearest-halves recursion to n = 300,000 gives ratios 3.33511, 3.33520 and 3.33523 at n = 100,000, 200,000 and 300,000, and a proved lower bound of 3.3352798 (C-038). So λ is in [3.33528, 3.36843], and the data suggest it is near 3.3353.
 
 **Reversal conditions.** Refuted if a falsification condition fires; restate the value as data improve.
 

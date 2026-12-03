@@ -88,6 +88,14 @@ The author and any AI partner working on the project; later, anyone who wants to
 **Status:** Complete (2026-12-03)
 **Notes:** THEOREMS.md Proposition 8, C-037.
 
+### F-019 Lower bound on λ
+**Priority:** Should
+**Acceptance:**
+- `python3 tools/lambda_lower.py` rebuilds the bracketing in `data/certificate_lambda_lower.json`, evaluates it with column-by-column carries, doubles it 100 times and prints λ ≥ 3.335279835
+- `python3 tools/lambda_lower.py search N` reruns the search (about 100 s for N = 300,000) and rewrites the certificate
+**Status:** Complete (2026-12-03)
+**Notes:** THEOREMS.md Corollary 9, C-038.
+
 ### Verification
 
 ### F-004 Machine check of Theorem 2

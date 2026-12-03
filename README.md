@@ -18,7 +18,7 @@ Headline results so far (see [CLAIMS.md](CLAIMS.md) and [THEOREMS.md](THEOREMS.m
 - Every total from n ones is at least 2n − 1, and this is attained for every n except 3 and 7.
 - Exactly five positive integers cannot be built from 1s: 2, 4, 5, 10 and 12.
 - All bracketings of up to 9 variables give different functions, so ⊕ is as non-associative as an operation can be, at least that far.
-- The dearest total of n ones, divided by n, tends to a limit λ with 3.3349 ≤ λ ≤ 3.3685. It was conjectured to be exactly 10/3, which is now ruled out. Every total of n ones is at most 4n − 3.
+- The dearest total of n ones, divided by n, tends to a limit λ with 3.33527 < λ < 3.36843. It was conjectured to be exactly 10/3, which is now ruled out. Every total of n ones is at most 4n − 3.
 - None of the associated integer sequences was in the OEIS on 2026-12-02.
 
 ## Quick start
@@ -32,6 +32,7 @@ python3 tools/taxed.py show 9 17    # print a bracketing of 9 ones that totals 1
 python3 tools/check_window.py       # machine-check the induction in THEOREMS.md
 python3 tools/lower_bound.py        # rebuild and check the certificate behind Corollary 6
 python3 tools/verify_potential.py   # exact check of lambda <= 64/19 (Proposition 8)
+python3 tools/lambda_lower.py       # exact check of lambda >= 3.3352798 (Corollary 9)
 python3 tools/primes_test.py        # first prime-distribution tests
 python3 tools/chain.py 1e9          # chain density and odd fraction up to 10^9
 python3 tools/complexity.py         # fewest 1s for each number; needs data/witnesses.csv
@@ -60,6 +61,7 @@ tools/             Python scripts
   lower_bound.py     builds and checks the bracketing that refutes C-014
   verify_potential.py  exact check of the upper bound lambda <= 64/19 (Proposition 8)
   potential_lp.py    searches for such bounds by linear programming (needs scipy)
+  lambda_lower.py    checks (or with "search N", finds) the lower bound lambda >= 3.3352798
   chain.py           chain constants to a chosen limit, in constant memory
   complexity.py      taxed complexity: fewest 1s for each m
   primes_test.py     chain and pair tests against the primes
@@ -70,6 +72,7 @@ data/
   complexity.csv     m, complexity for m <= 1999
   certificate_C-014.txt   6,800 ones bracketed to total 22,667 > 10n/3 (Corollary 6)
   certificate_lambda_upper.json   the potential behind lambda <= 64/19 (Proposition 8)
+  certificate_lambda_lower.json   the bracketing behind lambda >= 3.3352798 (Corollary 9)
   witnesses.csv      one decomposition value = a (+) b per value; not committed, regenerate it (D-012)
 ```
 

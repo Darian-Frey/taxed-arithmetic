@@ -68,7 +68,7 @@ Exit: at least C-004 proved and written up. Met 2026-12-02.
 Goal: understand the dearest bracketing.
 
 - Extract the shapes of the dearest trees and look for a pattern (balanced, Fibonacci-like, or something else).
-- ~~Prove or refute the constant 10/3 in C-014~~: refuted 2026-12-03 (THEOREMS.md Corollary 6). New goal: is the limit λ finite, and what is it (C-032)? Finite: λ ≤ 4, proved 2026-12-03 (Proposition 7, C-036). So 3.33490 ≤ λ ≤ 4; then λ ≤ 64/19 = 3.36842… by a computer-assisted potential argument (Proposition 8, C-037). Narrowing the remaining gap is the open problem. Explain the irregular jumps (for example 64 to 70 at n = 22 to 23).
+- ~~Prove or refute the constant 10/3 in C-014~~: refuted 2026-12-03 (THEOREMS.md Corollary 6). New goal: is the limit λ finite, and what is it (C-032)? Finite: λ ≤ 4, proved 2026-12-03 (Proposition 7, C-036). So 3.33490 ≤ λ ≤ 4; then λ ≤ 64/19 = 3.36842… by a computer-assisted potential argument (Proposition 8, C-037). Then λ ≥ 3.3352798 by an explicit bracketing of 298,679 ones, doubled 100 times (Corollary 9, C-038). Narrowing the remaining gap, now [3.33528, 3.36843], is the open problem; the lower bound looks close to the truth, so the upper bound is the loose side. Explain the irregular jumps (for example 64 to 70 at n = 22 to 23).
 - Work out what is special about n = 88 in C-016, and whether such exceptions recur beyond n = 300. They do: n = 583 is the only other one up to 1,000, again with excess 1 (C-028), and there are 110 up to 30,000, one with excess 3 (C-035).
 - Count how many bracketings give each value, not only which values occur. The distribution across the Catalan-many trees may be cleaner than the extremes.
 
