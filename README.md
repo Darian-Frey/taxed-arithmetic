@@ -11,6 +11,8 @@ A non-associative arithmetic in which every binary carry adds 1 to the sum:
 
 The operation is commutative but not associative, so adding up n ones gives a set of possible totals S(n), one for each way of bracketing the sum. This repository holds the definitions, the proved results, the open conjectures, the data and the tools. It is aimed at anyone curious about experimental mathematics; nothing beyond school arithmetic and binary is needed to follow the definitions.
 
+This is a hobby project: a mathematical toy explored for fun by a self-taught author working with an AI assistant (Claude). The proofs have been checked by computer and by one AI review, but not by a mathematician, so treat the results as interesting rather than authoritative. Corrections and comments are welcome.
+
 Headline results so far (see [CLAIMS.md](CLAIMS.md) and [THEOREMS.md](THEOREMS.md)):
 
 - Every total from n ones is at least 2n − 1, and this is attained for every n except 3 and 7.
