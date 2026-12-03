@@ -15,6 +15,7 @@ Format follows [Keep a Changelog](https://keepachangelog.com). No versions relea
 - 2026-12-03: scaffold documents: README, CLAIMS, FEATURES, SPEC, DECISIONS, ATTACK_VECTORS, BUGS, IMPROVEMENTS, CLAUDE, CHANGELOG, LICENSE. C-025 added.
 
 ### Changed
+- 2026-12-03: D-011 accepted: MIT for code, CC BY 4.0 for documents and data. `LICENSE-DOCS.md` added; README licence section updated.
 - 2026-12-02: C-006, C-007 and C-008 refuted by the n = 300 run; replaced by C-013, C-014 and C-015.
 - 2026-12-02: THEOREMS.md revised after adversarial review (ten issues, none fatal).
 - 2026-12-03: D-010 claims register moved from ROADMAP.md to CLAIMS.md, IDs unchanged.

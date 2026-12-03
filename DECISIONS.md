@@ -208,10 +208,10 @@ No Tier 1 document is exempted.
 **Reversal conditions.** None expected.
 
 ### D-011 Licence
-**Decided:** not yet decided
+**Decided:** 2026-12-03
 **Recorded:** 2026-12-03
-**Status:** Proposed
-**Authors:** Claude (proposal); decision is Shane Hartley's
+**Status:** Accepted
+**Authors:** Claude (proposal); Shane Hartley (decision)
 
 **Context.** The standard asks for a licence before the first public commit. The repository holds code, mathematical text and data.
 
@@ -221,9 +221,12 @@ No Tier 1 document is exempted.
 - **C. GPL for code.** Keeps derivatives open; more restrictive than the project seems to need.
 - **D. No licence yet.** Others then have no right to reuse anything.
 
-**Decision.** None yet. A LICENSE file with the MIT text has been added as a placeholder for option A.
+**Decision.** Option A, accepted by the author on 2026-12-03. The MIT licence was already in the first public commit (d15ff37) as a placeholder; this confirms it.
 
 **Consequences.**
-- README.md states the licence as proposed.
+- `LICENSE` holds the MIT text, unchanged so that GitHub recognises it. It covers the code, including `review/`.
+- `LICENSE-DOCS.md` states CC BY 4.0 for the Markdown documents and the data files, with a link to the full legal text.
+- README.md gives the split.
+- New code files fall under MIT and new documents or data under CC BY 4.0 unless a later decision says otherwise.
 
-**Reversal conditions.** The author accepts, or replaces LICENSE and the README line.
+**Reversal conditions.** A publisher or the OEIS requires different terms. Material already released stays available under the licences it was released with.

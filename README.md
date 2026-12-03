@@ -58,4 +58,7 @@ THEOREMS.md        proofs
 
 ## License
 
-Proposed, not yet confirmed (see D-011): code under MIT, see [LICENSE](LICENSE); documents and data under CC BY 4.0.
+- Code (`*.py`, including `review/`): MIT, see [LICENSE](LICENSE).
+- Documents (`*.md`) and data (`results.csv`, `witnesses.csv`): CC BY 4.0, see [LICENSE-DOCS.md](LICENSE-DOCS.md).
+
+See D-011 in [DECISIONS.md](DECISIONS.md).

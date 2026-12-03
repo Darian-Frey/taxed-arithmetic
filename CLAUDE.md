@@ -12,7 +12,7 @@ Taxed arithmetic: the operation a ⊕ b = a + b + (binary carries), and the sets
 - `check_window.py`, `primes_test.py`: work.
 - `review/`: independent code from the reviewer. Works. Do not couple it to `taxed.py`.
 - Not kept: the scripts behind C-016 (n = 88) and C-017 (associative spectrum). See IMP-002, IMP-005.
-- Licence: proposed only (D-011).
+- Licence: MIT for code, CC BY 4.0 for documents and data (D-011, accepted 2026-12-03).
 
 ## Active task
 
@@ -65,4 +65,4 @@ Python 3.10 or later, numpy.
 - Do not change the definition of ⊕ or the meaning of any existing ID.
 - Do not edit `review/` except to add new independent checks.
 - Do not start ROADMAP Phase 4 variations ahead of Phase 2 without asking.
-- Do not choose the licence (D-011).
+- Do not change the licence (D-011).
