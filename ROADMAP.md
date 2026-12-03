@@ -21,9 +21,9 @@ The register of claims, with status, evidence and falsification conditions, is i
 
 In brief, as of 2026-12-03:
 
-- **Proved:** the minimum (C-004), the bottom window (C-012), the five unreachables (C-005), the dearest ratio has a limit above 10/3 (C-031).
+- **Proved:** the minimum (C-004), the bottom window (C-012), the five unreachables (C-005), the dearest ratio has a limit above 10/3 (C-031), and that limit is at most 4 (C-036).
 - **Established by computation:** non-associativity up to 9 variables (C-017), the n = 88 exception (C-016), absence from the OEIS (C-011).
-- **Open conjectures:** holes within a bounded distance of the top (C-027), the limit λ finite and about 3.335 (C-032), size of S(n) about (λ − 2)n (C-033), complexity the inverse of the dearest total (C-034), total non-associativity (C-025), the chain constants exactly 86/255 and 119/172 (C-024, C-026).
+- **Open conjectures:** holes within a bounded distance of the top (C-027), the limit λ about 3.335 (C-032), size of S(n) about (λ − 2)n (C-033), complexity the inverse of the dearest total (C-034), total non-associativity (C-025), the chain constants exactly 86/255 and 119/172 (C-024, C-026).
 - **Refuted:** C-006, C-007, C-008, C-013, C-014, C-015, C-030.
 - **Phase 2, 2026-12-03:** computed to n = 1,000 in Python, then to n = 30,000 with `taxed-rs`. The dearest ratio tends to a limit above 10/3 (C-031, proved), refuting C-014 and with it C-015 and C-030. 110 dearest-tree exceptions up to 30,000 (C-035).
 
@@ -68,7 +68,7 @@ Exit: at least C-004 proved and written up. Met 2026-12-02.
 Goal: understand the dearest bracketing.
 
 - Extract the shapes of the dearest trees and look for a pattern (balanced, Fibonacci-like, or something else).
-- ~~Prove or refute the constant 10/3 in C-014~~: refuted 2026-12-03 (THEOREMS.md Corollary 6). New goal: is the limit λ finite, and what is it (C-032)? Explain the irregular jumps (for example 64 to 70 at n = 22 to 23).
+- ~~Prove or refute the constant 10/3 in C-014~~: refuted 2026-12-03 (THEOREMS.md Corollary 6). New goal: is the limit λ finite, and what is it (C-032)? Finite: λ ≤ 4, proved 2026-12-03 (Proposition 7, C-036). So 3.33490 ≤ λ ≤ 4; narrowing the gap is the open problem. Explain the irregular jumps (for example 64 to 70 at n = 22 to 23).
 - Work out what is special about n = 88 in C-016, and whether such exceptions recur beyond n = 300. They do: n = 583 is the only other one up to 1,000, again with excess 1 (C-028), and there are 110 up to 30,000, one with excess 3 (C-035).
 - Count how many bracketings give each value, not only which values occur. The distribution across the Catalan-many trees may be cleaner than the extremes.
 

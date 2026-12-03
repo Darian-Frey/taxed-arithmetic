@@ -24,6 +24,8 @@ Format follows [Keep a Changelog](https://keepachangelog.com). No versions relea
 
 - 2026-12-03: `results.csv` to n = 30,000 with `taxed-rs`. THEOREMS.md Proposition 5 and Corollary 6. F-017 `lower_bound.py` and `certificate_C-014.txt`. Claims C-031 to C-035. D-014.
 
+- 2026-12-03: THEOREMS.md Proposition 7: every total of n ones is at most 4n − 3, so λ is finite and at most 4. Claim C-036.
+
 ### Changed
 - 2026-12-03: THEOREMS.md Proposition 5 and Corollary 6 revised after a second adversarial review (eight minor issues); `review/check_prop5.py` added.
 - 2026-12-03: IMP-008 repository layout: scripts to `tools/`, data to `data/`; `taxed-rs` writes to `data/` by default and gains `--witnesses-to M`.

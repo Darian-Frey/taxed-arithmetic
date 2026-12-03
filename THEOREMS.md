@@ -3,7 +3,7 @@
 > **Status:** Active
 > **Provenance:** Proofs written 2026-12-02; constructions machine-checked by `check_window.py`; revised the same day after an adversarial review
 > **Last reviewed:** 2026-12-03
-> **Why this status:** Two theorems, a proposition and three corollaries proved, with the base cases 9 ≤ n ≤ 64 and the sets S(1) to S(8) by computation; Theorems 1–2 and Corollaries 3–4 reviewed adversarially on 2026-12-02, Proposition 5 and Corollary 6 on 2026-12-03; no outside review
+> **Why this status:** Two theorems, two propositions and three corollaries proved, with the base cases 9 ≤ n ≤ 64 and the sets S(1) to S(8) by computation; Theorems 1–2 and Corollaries 3–4 reviewed adversarially on 2026-12-02, Proposition 5 and Corollary 6 on 2026-12-03; no outside review
 
 ## Definitions
 
@@ -87,6 +87,27 @@ In plain terms: joining the two dearest bracketings never loses value, so the be
 
 The evaluation of the 20,398-character bracketing is by machine. It was done twice, by independent code: `tools/lower_bound.py`, by the author, and `review/check_prop5.py`, by the reviewer. Both add every pair column by column, and both get 22,667. It can be repeated with any implementation of ⊕.
 
+## Proposition 7 (C-036, λ is finite)
+
+Every element of S(n) is at most 4n − 3. Hence M(n)/n < 4 for every n, and λ ≤ 4. With C-031, 3.33490 ≤ λ ≤ 4.
+
+**Proof.** S(1) = {1} = {4 · 1 − 3}. Fix n ≥ 2 and any bracketing of n ones. It performs n − 1 additions; number them j = 1, …, n − 1, and let addition j combine a_j and b_j with tax c_j = c(a_j, b_j), giving v_j = a_j + b_j + c_j. Each addition contributes its two inputs plus its tax, so by induction over the bracketing its final value is v = n + T, where T = c_1 + … + c_(n−1) is the total tax. Write s(x) for the number of 1 bits of x.
+
+1. By SPEC.md §1, c_j = s(a_j) + s(b_j) − s(a_j + b_j). Split this as c_j = [s(a_j) + s(b_j) − s(v_j)] + [s(v_j) − s(a_j + b_j)].
+2. Summed over all additions, the first brackets telescope. Every v_j except the final value v is an input of exactly one later addition, and the n leaves each have s(1) = 1. So the sum is n − s(v) ≤ n − 1.
+3. For all x, y ≥ 0, s(x + y) ≤ s(x) + s(y), because the difference is the number of carries in x + y. With x = a_j + b_j and y = c_j, each second bracket is at most s(c_j).
+4. A number with k one-bits is at least 2^k − 1, so s(c) ≤ log₂(c + 1) for every c ≥ 0.
+
+Hence T ≤ (n − 1) + Σ log₂(c_j + 1). Since log₂(x + 1) is concave, Jensen's inequality gives Σ log₂(c_j + 1) ≤ (n − 1) log₂(T/(n − 1) + 1). Putting t = T/(n − 1), the average tax per addition:
+
+    t ≤ 1 + log₂(t + 1).
+
+The function g(t) = 1 + log₂(t + 1) − t has g(3) = 0 and derivative 1/((t + 1) ln 2) − 1, which is negative for t > 1/ln 2 − 1 ≈ 0.44; so g(t) < 0 for every t > 3, and therefore t ≤ 3. So T ≤ 3(n − 1) and v = n + T ≤ 4n − 3. Since this holds for every bracketing, M(n) ≤ 4n − 3 < 4n, and λ = sup M(n)/n ≤ 4. ∎
+
+No step of this proof is computed. As a check against slips, the bound and every numbered step were confirmed on 3,000 random bracketings of up to 400 ones, and M(n) ≤ 4n − 3 holds for all n ≤ 30,000 in `data/results.csv` (equality only at n = 1).
+
+In plain terms: the final total is n plus all the tax paid along the way, so the question is whether the average tax per addition stays bounded. Tax is paid in 1 bits that later disappear when numbers merge (that is the telescoping), and the extra 1 bits that a tax of c can add back are at most about log₂ c. A large average tax would therefore require an even larger supply of 1 bits than the bracketing can provide. The balance point is an average tax of 3 per addition, which caps every total at 4n − 3. The true average for the dearest bracketings is about 2.335, so the bound is not tight.
+
 ## The sets S(1) to S(8)
 
 Corollaries 3 and 4 need these sets to be complete, not just each listed value to be attainable. They are small enough to enumerate by hand from the definition.
@@ -133,8 +154,9 @@ A separate agent, given only this document, SPEC.md, C-031 and the certificate, 
 
 ## Not yet done
 
-- Whether λ in Proposition 5 is finite. Not proved. The bound "tax at most the bit length of the larger number" gives only M(n) = O(n log n), which is not enough. The data suggest a finite limit: M(n)/n is 3.33477 at n = 30,000 and rising only slowly (C-032). The best ratio of the dearest-halves recursion for n ≤ 30,000 is 98,443/29,519 = 3.33490…, at n = 29,519 (C-031).
+- The value of λ. Proposition 7 shows λ ≤ 4, but the bound is loose: M(n)/n is 3.33477 at n = 30,000 and rising only slowly (C-032). The best ratio of the dearest-halves recursion for n ≤ 30,000 is 98,443/29,519 = 3.33490…, at n = 29,519 (C-031).
 
+- Proposition 7 (added 2026-12-03) has not been reviewed.
 - No review by a person or by an outside mathematician. Both reviewers above are the same kind of model as the author.
 - An earlier version of this document said the base cases had been cross-checked "with separate code". That was wrong: the cross-check reused the same carry routine. The independent check is the one in `review/`.
 - `results.csv` for n > 300 and `witnesses.csv` have not been independently checked. Neither is used by the proofs.

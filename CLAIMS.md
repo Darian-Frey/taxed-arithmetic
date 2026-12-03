@@ -168,15 +168,28 @@ Notation is defined in SPEC.md. Unless an entry says otherwise, Authors is: Shan
 ### C-032 The dearest ratio is finite and about 3.335
 **Status:** Proposed
 **Domain:** Mathematical
-**Related:** C-031
+**Related:** C-031, C-036
 
 **Statement.** λ is finite, and close to 3.335.
 
 **Falsification conditions.** A proof that λ is infinite, or M(n)/n continuing to rise well beyond 3.335 in longer runs.
 
-**Current evidence.** Exact M(n) to n = 30,000 with `taxed-rs`: M(n)/n is 3.3190 at n = 1,000, 3.3328 at 5,000, 3.3339 at 10,000, 3.3344 at 20,000 and 3.33477 at 30,000, still rising slowly. M(n) − 10n/3 is −14.3, 5.7, 21.3 and 43.0 at n = 1,000, 10,000, 20,000 and 30,000. The approach is slow, so 3.335 is a guess at the limit, not an estimate with error bars.
+**Current evidence.** Exact M(n) to n = 30,000 with `taxed-rs`: M(n)/n is 3.3190 at n = 1,000, 3.3328 at 5,000, 3.3339 at 10,000, 3.3344 at 20,000 and 3.33477 at 30,000, still rising slowly. M(n) − 10n/3 is −14.3, 5.7, 21.3 and 43.0 at n = 1,000, 10,000, 20,000 and 30,000. The approach is slow, so 3.335 is a guess at the limit, not an estimate with error bars. The first half of the statement, finiteness, is now proved (C-036: λ ≤ 4); the claim stays Proposed for the value.
 
 **Reversal conditions.** Refuted if a falsification condition fires; restate the value as data improve.
+
+### C-036 Every total is at most 4n − 3, so λ is finite
+**Status:** Supported
+**Domain:** Mathematical
+**Related:** C-031, C-032, C-034, THEOREMS.md Proposition 7
+
+**Statement.** Every element of S(n) is at most 4n − 3, for every n ≥ 1. Hence the limit λ of M(n)/n is finite, and 3.33490 ≤ λ ≤ 4.
+
+**Falsification conditions.** An error in the proof of Proposition 7; any n with M(n) > 4n − 3.
+
+**Current evidence.** Proved 2026-12-03 (THEOREMS.md Proposition 7), with no computed step. Consistent with the data: M(n) ≤ 4n − 3 for every n ≤ 30,000, with equality only at n = 1, and M(n)/(4n − 3) never exceeds 0.834 for n ≥ 100. Not yet reviewed.
+
+**Reversal conditions.** Refuted if a falsification condition fires.
 
 ### C-033 Size of S(n) follows the dearest ratio
 **Status:** Proposed
@@ -267,7 +280,7 @@ Notation is defined in SPEC.md. Unless an entry says otherwise, Authors is: Shan
 
 **Falsification conditions.** An m needing inv_M(m) + 2 or more ones.
 
-**Current evidence.** C-029 for m ≤ 1,999. The limit follows from the first part and Proposition 5 if λ is finite (C-032); 1/λ ≤ 1/3.33490 = 0.29986.
+**Current evidence.** C-029 for m ≤ 1,999. The limit follows from the first part and Propositions 5 and 7 (λ is finite, C-036); 1/4 ≤ 1/λ ≤ 1/3.33490 = 0.29986.
 
 **Reversal conditions.** Refuted if the falsification condition fires.
 
