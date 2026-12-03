@@ -27,6 +27,7 @@ python3 check_window.py       # machine-check the induction in THEOREMS.md
 python3 primes_test.py        # first prime-distribution tests
 python3 taxed.py exceptions   # n where the dearest total is not built from dearest halves
 python3 chain.py 1e9          # chain density and odd fraction up to 10^9
+python3 complexity.py         # fewest 1s for each number; needs witnesses.csv
 ```
 
 ## Build requirements
@@ -40,6 +41,8 @@ taxed.py           core tool: S(n), witnesses, bracketing printer
 check_window.py    machine check of Theorem 2
 primes_test.py     chain and pair tests against the primes
 chain.py           chain constants to a chosen limit, in constant memory
+complexity.py      taxed complexity: fewest 1s for each m; writes complexity.csv
+complexity.csv     m, complexity for m <= 1999
 results.csv        n, size, min, max, chain, holes for n <= 1000
 witnesses.csv      one decomposition value = a (+) b for every value; not committed, made by taxed.py (D-012)
 review/            independent code written by the reviewer; shares nothing with taxed.py

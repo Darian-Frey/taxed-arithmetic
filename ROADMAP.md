@@ -80,7 +80,7 @@ Exit: a formula, a recurrence or a clear statement of why there is none.
 
 Goal: understand ⊕ as an algebraic object, beyond sums of ones.
 
-- **Taxed complexity.** For each integer m, the fewest 1s needed to build it. This is the analogue of integer complexity and gives a new integer sequence.
+- **Taxed complexity.** For each integer m, the fewest 1s needed to build it. This is the analogue of integer complexity and gives a new integer sequence. First look done 2026-12-03 (`complexity.py`, C-029, C-030): it is the inverse of the dearest total M(n), plus 1 when m falls in a hole, so it brings little new beyond Phase 2. Not yet searched in the OEIS.
 - **Compounding.** How much more than the ledger tax does compounding force, and for which n is the gap largest?
 - **Measuring non-associativity.** How large can (a⊕b)⊕c − a⊕(b⊕c) be, and when is it zero?
 - **Total non-associativity.** Prove that the associative spectrum of ⊕ is the Catalan sequence for every n (C-017 covers n ≤ 9).

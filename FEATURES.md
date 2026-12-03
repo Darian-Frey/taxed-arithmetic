@@ -54,6 +54,14 @@ The author and any AI partner working on the project; later, anyone who wants to
 **Status:** Complete (2026-12-03)
 **Notes:** IMP-002, C-016. Run `python3 taxed.py exceptions` after `taxed.py N`; it reads `results.csv`, so the file format is unchanged.
 
+### F-015 Taxed complexity
+**Priority:** Could
+**Acceptance:**
+- `python3 complexity.py` reads `witnesses.csv` and writes `complexity.csv` (m, fewest 1s) for every m ≤ 2N − 1
+- Leaves the entry empty for 2, 4, 5, 10 and 12, and compares each value with the least n whose maximum reaches m
+**Status:** Complete (2026-12-03)
+**Notes:** C-029, C-030. ROADMAP Phase 3.
+
 ### Verification
 
 ### F-004 Machine check of Theorem 2

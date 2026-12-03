@@ -7,7 +7,7 @@ Taxed arithmetic: the operation a ⊕ b = a + b + (binary carries), and the sets
 ## Current state
 
 - `THEOREMS.md`: Theorem 1, Theorem 2, Corollaries 3 and 4. Proved, refereed once by an AI reviewer. One open cosmetic bug (BUG-007).
-- `CLAIMS.md`: 28 claims: 15 Supported, 9 Proposed, 4 Refuted.
+- `CLAIMS.md`: 30 claims: 16 Supported, 10 Proposed, 4 Refuted.
 - `taxed.py`: works, base 2 only. `results.csv` covers n ≤ 1,000 and is committed. `witnesses.csv` is not committed (D-012): regenerate it with `python3 taxed.py 1000` (11 minutes) when needed.
 - `check_window.py`, `primes_test.py`, `chain.py`: work. `taxed.py exceptions` lists dearest-tree exceptions (F-008).
 - `review/`: independent code from the reviewer. Works. Do not couple it to `taxed.py`.
@@ -44,6 +44,7 @@ python3 review/brute.py     # independent brute force
 python3 primes_test.py
 python3 taxed.py exceptions # dearest-tree exceptions in results.csv
 python3 chain.py 1e9        # chain constants
+python3 complexity.py       # taxed complexity, needs witnesses.csv
 ```
 
 Python 3.10 or later, numpy.

@@ -217,6 +217,34 @@ Notation is defined in SPEC.md. Unless an entry says otherwise, Authors is: Shan
 
 **Reversal conditions.** Refuted if the falsification condition fires.
 
+### Taxed complexity
+
+### C-029 Complexity is the inverse of the dearest total, give or take 1
+**Status:** Supported
+**Domain:** Mathematical
+**Related:** C-030, C-014, C-027, F-015
+
+**Statement.** Let cx(m) be the fewest 1s whose bracketing totals m (the taxed complexity), and inv_M(m) the least n with M(n) ≥ m. For every reachable m ≤ 1,999, cx(m) is inv_M(m) or inv_M(m) + 1. It is inv_M(m) + 1 for exactly 96 of those m, and these are the m that are holes of S(inv_M(m)).
+
+**Falsification conditions.** A recomputation that gives a different count, or any m ≤ 1,999 needing inv_M(m) + 2 or more.
+
+**Current evidence.** Exhaustive computation from `witnesses.csv` for n ≤ 1,000 with `complexity.py`, 2026-12-03. By Theorem 1 that data decides every m ≤ 1,999. inv_M(m) is always a lower bound, since n ones cannot total more than M(n).
+
+**Reversal conditions.** Refuted if the falsification condition fires.
+
+### C-030 Complexity grows like 3m/10
+**Status:** Proposed
+**Domain:** Mathematical
+**Related:** C-029, C-014
+
+**Statement.** cx(m) is inv_M(m) or inv_M(m) + 1 for every reachable m, and cx(m)/m tends to 3/10.
+
+**Falsification conditions.** An m needing inv_M(m) + 2 or more ones; or failure of C-014, of which the limit 3/10 is the reciprocal.
+
+**Current evidence.** C-029 for m ≤ 1,999. cx(m)/m is 0.330 at m = 100, 0.304 at 1,000 and 0.3026 at 1,900. The first part would follow if every hole of S(n) lies in S(n + 1). Not the same sequence as integer complexity, and the sequence was not checked against the OEIS (searches by hand only).
+
+**Reversal conditions.** Refuted if a falsification condition fires.
+
 ### Non-associativity
 
 ### C-017 Associative spectrum for n ≤ 9
