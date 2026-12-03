@@ -40,9 +40,9 @@ Severity: Critical (must hold) | Major (regression on release blocks) | Minor (t
 ### AV-004 Proofs without independent human review
 **Severity:** Critical
 **Description.** The proofs in THEOREMS.md were written by an AI model and reviewed once by another instance of the same kind of model. Shared blind spots are possible.
-**Detection.** One adversarial review, 2026-12-02 (no fatal errors). Review by a different model or a mathematician: not implemented.
-**Related claims.** C-004, C-005, C-012.
-**History.** The first review found ten issues, all repaired.
+**Detection.** One adversarial review, 2026-12-02 (no fatal errors). Review by a different model or a mathematician: not implemented. Second adversarial review, 2026-12-03, of Proposition 5 and Corollary 6: no fatal or major errors, eight minor issues repaired.
+**Related claims.** C-004, C-005, C-012, C-031.
+**History.** The first review found ten issues, all repaired. The second found eight, all repaired.
 
 ### AV-003 Proved and computed results conflated
 **Severity:** Major

@@ -155,13 +155,13 @@ Notation is defined in SPEC.md. Unless an entry says otherwise, Authors is: Shan
 ### C-031 The dearest ratio has a limit above 10/3
 **Status:** Supported
 **Domain:** Mathematical
-**Related:** C-014, C-032, C-033, THEOREMS.md Proposition 5 and Corollary 6, AV-003
+**Related:** C-014, C-032, C-033, THEOREMS.md Proposition 5 and Corollary 6, AV-003, AV-004
 
 **Statement.** M(n)/n tends to a limit λ (possibly infinite), λ = sup M(n)/n, and λ > 10/3. More precisely λ ≥ 3.33490.
 
 **Falsification conditions.** An error in Proposition 5 or Corollary 6; a bracketing in `data/certificate_C-014.txt` that does not total 22,667.
 
-**Current evidence.** Proved, except that the value of the certificate bracketing is computed (`lower_bound.py`, column-by-column carries). The figure 3.33490 is L(29519)/29519 = 98,443/29,519, where L is the dearest-halves recursion of `lower_bound.py`; each L(n) is the value of a real bracketing, so it is a lower bound for λ. Computed with numpy, not written out as a certificate.
+**Current evidence.** Proved, except that the value of the certificate bracketing is computed (`lower_bound.py`, column-by-column carries). The figure 3.33490 is L(29519)/29519 = 98,443/29,519, where L is the dearest-halves recursion of `tools/lower_bound.py`, searched for n ≤ 30,000; each L(n) is the value of a real bracketing, so it is a lower bound for λ. 98,443/29,519 = 3.3349029…, so 3.33490 is rounded down. Computed, not written out as a certificate, but reproduced exactly by independent code (`review/check_prop5.py`, 2026-12-03). Proposition 5 and Corollary 6 were refereed on 2026-12-03 (THEOREMS.md, Second review): no fatal or major errors.
 
 **Reversal conditions.** Refuted if a falsification condition fires.
 

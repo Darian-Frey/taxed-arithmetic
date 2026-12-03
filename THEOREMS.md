@@ -3,7 +3,7 @@
 > **Status:** Active
 > **Provenance:** Proofs written 2026-12-02; constructions machine-checked by `check_window.py`; revised the same day after an adversarial review
 > **Last reviewed:** 2026-12-03
-> **Why this status:** Two theorems, a proposition and three corollaries proved, with the base cases 9 ≤ n ≤ 64 and the sets S(1) to S(8) by computation; one adversarial review done, no outside review
+> **Why this status:** Two theorems, a proposition and three corollaries proved, with the base cases 9 ≤ n ≤ 64 and the sets S(1) to S(8) by computation; Theorems 1–2 and Corollaries 3–4 reviewed adversarially on 2026-12-02, Proposition 5 and Corollary 6 on 2026-12-03; no outside review
 
 ## Definitions
 
@@ -71,17 +71,21 @@ The unreachable positive integers are exactly 2, 4, 5, 10 and 12.
 
 Write M(n) for max S(n). For all i, k ≥ 1, M(i + k) ≥ M(i) + M(k). Consequently M(n)/n tends to a limit λ, possibly infinite, and λ = sup over n of M(n)/n. In particular λ ≥ M(n)/n for every single n.
 
-**Proof.** Take a bracketing of i ones with value M(i) and one of k ones with value M(k), and join them: the result is a bracketing of i + k ones with value M(i) ⊕ M(k) = M(i) + M(k) + c(M(i), M(k)) ≥ M(i) + M(k). So M(i + k) ≥ M(i) + M(k): the sequence is superadditive. By Fekete's lemma (applied to −M(n), which is subadditive), M(n)/n tends to sup M(n)/n. ∎
+**Proof.** First, M(n) is a well-defined positive integer: by induction on n, S(n) is finite and non-empty, since S(1) = {1} and S(n) is built from finitely many pairs drawn from the finite, non-empty sets S(i) and S(n − i).
 
-In plain terms: joining the two dearest bracketings never loses value, so the best ratio seen at any n can be copied and combined forever. The ratio can therefore never settle below the best value it has ever reached.
+Take a bracketing of i ones with value M(i) and one of k ones with value M(k), and join them: the result is a bracketing of i + k ones with value M(i) ⊕ M(k) = M(i) + M(k) + c(M(i), M(k)) ≥ M(i) + M(k), so this value lies in S(i + k). Hence M(i + k) ≥ M(i) + M(k): the sequence is superadditive.
+
+Fekete's lemma, in the form used here: if a real sequence a(n), n ≥ 1, satisfies a(i + k) ≥ a(i) + a(k) for all i, k ≥ 1, then a(n)/n tends to sup over n of a(n)/n, a value in (−∞, +∞]. Applied to a(n) = M(n), this gives the result. ∎
+
+In plain terms: joining the two dearest bracketings never loses value, so the best ratio seen at any n can be copied and combined forever. The ratio can therefore never settle below the best value it has ever reached. It might also grow without limit (λ infinite); nothing proved so far rules that out.
 
 ## Corollary 6 (C-014 refuted)
 
 λ > 10/3.
 
-**Proof.** The file `data/certificate_C-014.txt` holds a bracketing of 6,800 ones whose value is 22,667, and 3 × 22,667 = 68,001 > 68,000 = 3 × (10 × 6,800 / 3). So M(6800)/6800 > 10/3, and λ ≥ M(6800)/6800 by Proposition 5. ∎
+**Proof.** The file `data/certificate_C-014.txt` holds a bracketing of 6,800 ones whose value is 22,667, and 3 × 22,667 = 68,001 > 68,000 = 3 × (10 × 6,800 / 3). The value 22,667 lies in S(6800), so M(6800) ≥ 22,667 and M(6800)/6800 > 10/3, and λ ≥ M(6800)/6800 by Proposition 5. ∎
 
-The evaluation of the 20,398-character bracketing is by machine (`tools/lower_bound.py`, which re-adds every pair column by column); it can be repeated with any implementation of ⊕.
+The evaluation of the 20,398-character bracketing is by machine. It was done twice, by independent code: `tools/lower_bound.py`, by the author, and `review/check_prop5.py`, by the reviewer. Both add every pair column by column, and both get 22,667. It can be repeated with any implementation of ⊕.
 
 ## The sets S(1) to S(8)
 
@@ -100,12 +104,12 @@ Corollaries 3 and 4 need these sets to be complete, not just each listed value t
 
 ## Machine checks
 
-`check_window.py` implements the four cases as a function and follows the recursion down to the computed base cases, confirming a ⊕ b = t and the membership conditions at every step:
+`tools/check_window.py` implements the four cases as a function and follows the recursion down to the computed base cases, confirming a ⊕ b = t and the membership conditions at every step:
 
 - every n from 65 to 200,000, all seven offsets;
 - 20,000 random n up to 2^201, weighted towards powers of two and their neighbours, where Case B and Case C apply.
 
-`lower_bound.py` builds the bracketing behind Corollary 6 and evaluates it with a column-by-column carry counter shared with no other script.
+`tools/lower_bound.py` builds the bracketing behind Corollary 6 and evaluates it with a column-by-column carry counter shared with no other script. `review/check_prop5.py` checks the same bracketing, and the bound in C-031, with the reviewer's own code.
 
 These checks guard against slips in the algebra. The proof does not depend on them, except for the base cases 9 ≤ n ≤ 64, which are computed.
 
@@ -119,10 +123,18 @@ One adversarial review was run on 2026-12-02 by a separate agent given only this
 - The reviewer's results agree with `results.csv` for all n ≤ 150; extended to n ≤ 300 with the same code on 2026-12-03.
 - Observation, not used: the constructions already work from n = 28, so base cases 9 to 27 would probably suffice.
 
+### Second review, 2026-12-03
+
+A separate agent, given only this document, SPEC.md, C-031 and the certificate, refereed Proposition 5, Corollary 6 and C-031. Its code is `review/check_prop5.py`; it shares nothing with `tools/` or `taxed-rs/` and counts carries column by column.
+
+- Verdicts: Proposition 5 correct with gaps; Corollary 6 correct; C-031 correct with gaps. No fatal or major errors.
+- The gaps were: M(n) not shown to be finite and Fekete's lemma not stated; the step M(6800) ≥ 22,667 not written; inconsistent paths; an unsupported reason for expecting λ finite; the range of the 3.33490 search not stated; a header implying the new results had been reviewed; and the plain summary omitting λ = ∞. Eight issues in all, all minor or cosmetic. All are repaired in this revision.
+- Independent confirmations: the certificate is a well-formed bracketing of exactly 6,800 ones with value 22,667; the dearest-halves recursion to n = 30,000 gives its best ratio at n = 29,519, value 98,443, ratio 3.33490294, matching C-031.
+
 ## Not yet done
 
-- Whether λ in Proposition 5 is finite. Expected, since the tax on a ⊕ b is at most the bit length of the larger number, but not proved here. The best value found is 3.33490 at n = 29,519 (C-031).
+- Whether λ in Proposition 5 is finite. Not proved. The bound "tax at most the bit length of the larger number" gives only M(n) = O(n log n), which is not enough. The data suggest a finite limit: M(n)/n is 3.33477 at n = 30,000 and rising only slowly (C-032). The best ratio of the dearest-halves recursion for n ≤ 30,000 is 98,443/29,519 = 3.33490…, at n = 29,519 (C-031).
 
-- No review by a person or by an outside mathematician. The reviewer above is the same kind of model as the author.
+- No review by a person or by an outside mathematician. Both reviewers above are the same kind of model as the author.
 - An earlier version of this document said the base cases had been cross-checked "with separate code". That was wrong: the cross-check reused the same carry routine. The independent check is the one in `review/`.
 - `results.csv` for n > 300 and `witnesses.csv` have not been independently checked. Neither is used by the proofs.
