@@ -6,10 +6,12 @@ Writes:
   results.csv    n, size, min, max, chain, holes
   witnesses.csv  n, value, i, a, b   meaning value = a (+) b with a in S(i), b in S(n-i)
 
-Usage: taxed.py [N]            (default 400)
+Usage: taxed.py [N]            (default 400); progress and ETA go to stderr
        taxed.py show n value   print a bracketing of n ones that gives value
+       taxed.py exceptions     list every n in results.csv where M(n) exceeds
+                               the maximum over i of M(i) (+) M(n-i)  (F-008)
 """
-import csv, sys
+import csv, sys, time
 import numpy as np
 
 
@@ -22,7 +24,8 @@ def tadd(a, b):
     return a + b + carries(a, b)
 
 
-def compute(N):
+def compute(N, progress=False):
+    t0 = time.time()
     lim = 4 * N + 64
     pc = np.array([x.bit_count() for x in range(2 * lim)], dtype=np.int64)
     S = [None, np.array([1], dtype=np.int64)]
@@ -42,7 +45,23 @@ def compute(N):
         u, idx = np.unique(vals, return_index=True)
         S.append(u)
         W.append({int(x): (int(wi[k]), int(wa[k]), int(wb[k])) for x, k in zip(u, idx)})
+        if progress and (n % 25 == 0 or n == N):
+            el = time.time() - t0                  # total work grows as n^4
+            eta = el * ((N / n) ** 4 - 1)
+            print(f"n = {n}/{N}  elapsed {el/60:.1f} min  "
+                  f"about {eta/60:.1f} min left", file=sys.stderr, flush=True)
     return S, W
+
+
+def exceptions(path="results.csv"):
+    """n where max S(n) is not max over i of M(i) (+) M(n - i)."""
+    M = {int(r["n"]): int(r["max"]) for r in csv.DictReader(open(path))}
+    out = []
+    for n in range(2, max(M) + 1):
+        best = max(tadd(M[i], M[n - i]) for i in range(1, n // 2 + 1))
+        if M[n] > best:
+            out.append((n, M[n], best))
+    return out, max(M)
 
 
 def bracket(W, n, v):
@@ -74,8 +93,14 @@ def main():
         e = bracket(W, n, v)
         print(e, "=", evaluate(e))
         return
+    if len(sys.argv) > 1 and sys.argv[1] == "exceptions":
+        out, N = exceptions()
+        print(f"dearest-tree exceptions for n <= {N}: {len(out)}")
+        for n, m, best in out:
+            print(f"  n = {n}: M(n) = {m}, best M(i) (+) M(n-i) = {best}")
+        return
     N = int(sys.argv[1]) if len(sys.argv) > 1 else 400
-    S, W = compute(N)
+    S, W = compute(N, progress=True)
     chain = [None, 1]
     for n in range(2, N + 1):
         chain.append(tadd(chain[-1], 1))

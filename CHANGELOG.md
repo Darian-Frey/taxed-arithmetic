@@ -14,7 +14,13 @@ Format follows [Keep a Changelog](https://keepachangelog.com). No versions relea
 - 2026-12-02: claims C-011 to C-024.
 - 2026-12-03: scaffold documents: README, CLAIMS, FEATURES, SPEC, DECISIONS, ATTACK_VECTORS, BUGS, IMPROVEMENTS, CLAUDE, CHANGELOG, LICENSE. C-025 added.
 
+- 2026-12-03: F-008 `taxed.py exceptions` (IMP-002) and F-009 `chain.py` (IMP-003). `taxed.py` reports progress and an estimated time left on stderr.
+
+- 2026-12-03: `results.csv` and `witnesses.csv` extended to n = 1,000. Claims C-026, C-027, C-028.
+
 ### Changed
+- 2026-12-03: D-012 `witnesses.csv` no longer committed; regenerate with `taxed.py`.
+- 2026-12-03: C-013 refuted at n = 313; replaced by C-027. Evidence for C-014, C-015, C-016 and C-024 updated to n = 1,000 and the chain to 10^9.
 - 2026-12-03: D-011 accepted: MIT for code, CC BY 4.0 for documents and data. `LICENSE-DOCS.md` added; README licence section updated.
 - 2026-12-02: C-006, C-007 and C-008 refuted by the n = 300 run; replaced by C-013, C-014 and C-015.
 - 2026-12-02: THEOREMS.md revised after adversarial review (ten issues, none fatal).

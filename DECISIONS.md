@@ -230,3 +230,24 @@ No Tier 1 document is exempted.
 - New code files fall under MIT and new documents or data under CC BY 4.0 unless a later decision says otherwise.
 
 **Reversal conditions.** A publisher or the OEIS requires different terms. Material already released stays available under the licences it was released with.
+
+### D-012 Witness file regenerated, not committed
+**Decided:** 2026-12-03
+**Recorded:** 2026-12-03
+**Status:** Accepted
+**Authors:** Shane Hartley
+**Related:** F-003, AV-007, IMP-004, C-003
+
+**Context.** Extending the data to n = 1,000 grew `witnesses.csv` from about 1 MB to 12 MB (657,033 rows). Every regeneration would add another full copy to the git history.
+
+**Options.**
+- **A. Commit it.** Rejected: the history grows by megabytes with each run, and the file is a deterministic output of `taxed.py`.
+- **B. Ignore it in git and regenerate it when needed.** Chosen. `python3 taxed.py 1000` recreates it in about 11 minutes.
+
+**Decision.** Option B. `witnesses.csv` is listed in `.gitignore` and was removed from tracking; `results.csv` stays committed.
+
+**Consequences.**
+- The first commit (d15ff37) still holds the n ≤ 300 version of `witnesses.csv` in history.
+- Anyone checking C-003 or printing bracketings must run `taxed.py` first.
+
+**Reversal conditions.** Revisit if witnesses are needed by someone who cannot run the code, for example alongside a publication; a compressed copy attached to a release would then do.

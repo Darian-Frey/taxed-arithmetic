@@ -3,7 +3,7 @@
 > **Status:** Active
 > **Provenance:** Shane Hartley with Claude; invented in conversation 2026-11-30; extended 2026-12-02; restructured 2026-12-03 when the claims register moved to CLAIMS.md (D-010)
 > **Last reviewed:** 2026-12-03
-> **Why this status:** Definition fixed, first computations done, OEIS check clean, computed to n = 300 with witnesses, first results proved and refereed once
+> **Why this status:** Definition fixed, first computations done, OEIS check clean, computed to n = 1,000 with witnesses, first results proved and refereed once
 
 ## 1. What it is
 
@@ -23,8 +23,9 @@ In brief, as of 2026-12-03:
 
 - **Proved:** the minimum (C-004), the bottom window (C-012), the five unreachables (C-005).
 - **Established by computation:** non-associativity up to 9 variables (C-017), the n = 88 exception (C-016), absence from the OEIS (C-011).
-- **Open conjectures:** holes only near the top (C-013), dearest total about 10n/3 (C-014), size about 4n/3 (C-015), total non-associativity (C-025), the chain constants (C-024).
-- **Refuted:** C-006, C-007, C-008.
+- **Open conjectures:** holes within a bounded distance of the top (C-027), dearest total about 10n/3 (C-014), size about 4n/3 (C-015), total non-associativity (C-025), the chain constants exactly 86/255 and 119/172 (C-024, C-026).
+- **Refuted:** C-006, C-007, C-008, C-013.
+- **Phase 2, 2026-12-03:** computed to n = 1,000. Second dearest-tree exception at n = 583 (C-028).
 
 ## 3. Phases
 
@@ -61,14 +62,14 @@ Goal: turn the easiest conjectures into proofs.
 Exit: at least C-004 proved and written up. Met 2026-12-02.
 
 ### Phase 2 — The hard sequence
-**Status:** Not started
+**Status:** In progress (started 2026-12-03)
 **Features delivered:** F-008, F-009
 
 Goal: understand the dearest bracketing.
 
 - Extract the shapes of the dearest trees and look for a pattern (balanced, Fibonacci-like, or something else).
 - Prove or refute the constant 10/3 in C-014, and explain the irregular jumps (for example 64 to 70 at n = 22 to 23).
-- Work out what is special about n = 88 in C-016, and whether such exceptions recur beyond n = 300.
+- Work out what is special about n = 88 in C-016, and whether such exceptions recur beyond n = 300. They do: n = 583 is the only other one up to 1,000, again with excess 1 (C-028).
 - Count how many bracketings give each value, not only which values occur. The distribution across the Catalan-many trees may be cleaner than the extremes.
 
 Exit: a formula, a recurrence or a clear statement of why there is none.

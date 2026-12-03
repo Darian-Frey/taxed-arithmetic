@@ -23,26 +23,6 @@ Effort vocabulary: trivial | small | medium | large.
 **Trade-offs.** One more parameter threaded through every function and into the output file names. Table sizes need rechecking, because other bases may have different growth of the maximum.
 **Notes.** Delivers F-007. Needed for C-010 and ROADMAP Phase 4.
 
-### IMP-002: Report dearest-tree exceptions
-**Status:** suggested
-**Found:** 2026-12-02 (n = 88 found by a throwaway script)
-**Location:** taxed.py
-**Effort:** trivial
-**Description.** The n = 88 exception (C-016) was found by a script that was not kept. The check is a few lines.
-**Proposal.** Add a flag that lists every n where M(n) exceeds the maximum of M(i) ⊕ M(n − i), and a column in `results.csv`.
-**Trade-offs.** A change to the `results.csv` format, which SPEC.md and `review/compare.py` would need to follow.
-**Notes.** Delivers F-008.
-
-### IMP-003: Separate script for the chain constants
-**Status:** suggested
-**Found:** 2026-12-02
-**Location:** primes_test.py
-**Effort:** trivial
-**Description.** The chain loop lives inside the prime test, whose sieve uses memory in proportion to the limit. Long chain runs do not need the sieve.
-**Proposal.** A standalone script that keeps only running counts.
-**Trade-offs.** One more script; the chain loop would exist in two places.
-**Notes.** Delivers F-009, for C-024. Pure Python manages roughly a few million steps per second, so runs to 10^9 are slow; see IMP-007.
-
 ### IMP-004: Lighter witness storage
 **Status:** suggested
 **Found:** 2026-12-02
@@ -92,7 +72,28 @@ Effort vocabulary: trivial | small | medium | large.
 
 ## Applied
 
-None.
+### IMP-002: Report dearest-tree exceptions
+**Status:** applied (2026-12-03)
+**Found:** 2026-12-02 (n = 88 found by a throwaway script)
+**Location:** taxed.py
+**Effort:** trivial
+**Description.** The n = 88 exception (C-016) was found by a script that was not kept. The check is a few lines.
+**Proposal.** Add a flag that lists every n where M(n) exceeds the maximum of M(i) ⊕ M(n − i), and a column in `results.csv`.
+**Trade-offs.** A change to the `results.csv` format, which SPEC.md and `review/compare.py` would need to follow.
+**Notes.** Delivers F-008.
+**Outcome.** Applied as a subcommand, `taxed.py exceptions`, that reads `results.csv` instead of a new column, so SPEC.md §4 and `review/compare.py` need no change.
+
+### IMP-003: Separate script for the chain constants
+**Status:** applied (2026-12-03)
+**Found:** 2026-12-02
+**Location:** primes_test.py
+**Effort:** trivial
+**Description.** The chain loop lives inside the prime test, whose sieve uses memory in proportion to the limit. Long chain runs do not need the sieve.
+**Proposal.** A standalone script that keeps only running counts.
+**Trade-offs.** One more script; the chain loop would exist in two places.
+**Notes.** Delivers F-009, for C-024. Pure Python manages roughly a few million steps per second, so runs to 10^9 are slow; see IMP-007.
+**Outcome.** `chain.py`. About 4 million steps per second, so 10^9 takes a few minutes.
+
 
 ## Declined
 

@@ -139,18 +139,18 @@ Notation is defined in SPEC.md. Unless an entry says otherwise, Authors is: Shan
 
 ### Sums of ones: the top and the shape of S(n)
 
-### C-013 Holes only near the top
+### C-027 Holes stay within a bounded distance of the top
 **Status:** Proposed
 **Domain:** Mathematical
-**Related:** C-006, C-015
+**Related:** C-013, C-015
 
-**Statement.** Every hole of S(n) lies within 5 of max S(n).
+**Statement.** There is a constant K such that every hole of S(n) lies within K of max S(n), for every n.
 
-**Falsification conditions.** An n with a hole more than 5 below max S(n).
+**Falsification conditions.** The greatest depth of a hole below the maximum keeps growing in longer runs: a proof that it is unbounded, or data in which it grows steadily (for example like log n).
 
-**Current evidence.** True for n ≤ 300. Holes occur at 28 values of n between 43 and 300, and earlier at n = 5, 6, 8, 10, 13, 23. The constant 5 is the largest seen and may grow.
+**Current evidence.** Computed to n = 1,000 (2026-12-03). The deepest hole is 5 below the maximum for n ≤ 300, 6 at n = 313, 467 and 928, and 7 at n = 621 (S(621) has max 2059 and holes 2052 to 2055). It has grown twice in this range, so a bound that grows slowly with n is a live alternative. 93 values of n up to 1,000 have holes, spread evenly (7 to 13 per hundred); no S(n) has more than 5 holes.
 
-**Reversal conditions.** Refuted by a counterexample. If only the constant fails, restate with a new claim.
+**Reversal conditions.** Refuted if a falsification condition fires; if the depth grows but slowly, restate as a new claim with the growth rate.
 
 ### C-014 Growth of the dearest total
 **Status:** Proposed
@@ -161,33 +161,46 @@ Notation is defined in SPEC.md. Unless an entry says otherwise, Authors is: Shan
 
 **Falsification conditions.** Exact values of max S(n) whose ratio to n settles away from 10/3, or a proof of a different limit, or of no limit.
 
-**Current evidence.** Exact ratio 3.29 at n = 300. Iterating M(i) ⊕ M(n − i) beyond 300 gives a lower bound with ratio 3.3339 at n = 10,000 and 3.3344 at n = 20,000. This is lower-bound evidence only, and the last figure is already above 10/3 = 3.3333, so the limit, if it exists, may be slightly larger.
+**Current evidence.** Exact values to n = 1,000 (2026-12-03): the ratio rises slowly, 3.29 at n = 300, 3.306 at 500, 3.316 at 700, 3.319 at 1,000, and lies between 3.315 and 3.322 for 901 ≤ n ≤ 1,000. Consistent with 10/3 = 3.3333 but not yet close. Iterating M(i) ⊕ M(n − i) beyond the computed range gives a lower bound with ratio 3.3339 at n = 10,000 and 3.3344 at n = 20,000. This is lower-bound evidence only, and the last figure is already above 10/3 = 3.3333, so the limit, if it exists, may be slightly larger.
 
 **Reversal conditions.** Refuted if a falsification condition fires.
 
 ### C-015 Size of S(n)
 **Status:** Proposed
 **Domain:** Mathematical
-**Related:** C-008, C-013, C-014
+**Related:** C-008, C-013, C-014, C-027
 
 **Statement.** The size of S(n) is asymptotic to 4n/3.
 
 **Falsification conditions.** Failure of C-013 or C-014, or sizes that diverge from 4n/3.
 
-**Current evidence.** Size 389 at n = 300. Follows from C-004 if C-013 and C-014 hold.
+**Current evidence.** Size divided by n: 1.297 at n = 300, 1.310 at 500, 1.319 at 700, 1.321 at 1,000, against 4/3 = 1.3333; rising slowly, like C-014. C-013 has failed, but only in its constant. The argument needs only that the number of holes stays small compared with n, and no S(n) with n ≤ 1,000 has more than 5. So C-027 can replace C-013 in the derivation, and this claim stands.
 
 **Reversal conditions.** Refuted if a falsification condition fires.
 
 ### C-016 Dearest trees and the n = 88 exception
 **Status:** Supported
 **Domain:** Mathematical
-**Related:** C-014, IMP-002, AV-002
+**Related:** C-014, C-028, IMP-002, AV-002
 
 **Statement.** For every n with 2 ≤ n ≤ 300 except n = 88, M(n) equals the maximum over i of M(i) ⊕ M(n − i). At n = 88 it is strictly larger.
 
 **Falsification conditions.** A recomputation that finds a different set of exceptions in this range.
 
-**Current evidence.** Computed once with the author's code. Not independently checked.
+**Current evidence.** Computed with the author's code, first by a throwaway script and again on 2026-12-03 with `taxed.py exceptions` (F-008). Not independently checked. Extended to n = 1,000 in C-028.
+
+**Reversal conditions.** Refuted if the falsification condition fires.
+
+### C-028 Dearest-tree exceptions recur
+**Status:** Supported
+**Domain:** Mathematical
+**Related:** C-016, C-014, AV-011, F-008
+
+**Statement.** For 2 ≤ n ≤ 1,000 the n where M(n) exceeds the maximum over i of M(i) ⊕ M(n − i) are exactly n = 88 and n = 583. In both cases the excess is exactly 1: M(88) = 283 against 282, and M(583) = 1931 against 1930.
+
+**Falsification conditions.** A recomputation that finds a different set of exceptions, or different excesses, in this range.
+
+**Current evidence.** Exhaustive computation to n = 1,000 with `taxed.py` and `taxed.py exceptions`, 2026-12-03. Author's code only (AV-002). The exceptions are rare and small so far, but they do recur, so the iterated lower bound behind C-014 is not exact (AV-011).
 
 **Reversal conditions.** Refuted if the falsification condition fires.
 
@@ -252,15 +265,28 @@ Notation is defined in SPEC.md. Unless an entry says otherwise, Authors is: Shan
 ### C-024 Chain constants
 **Status:** Proposed
 **Domain:** Mathematical
-**Related:** C-009, C-022, IMP-003
+**Related:** C-009, C-022, C-026, IMP-003, F-009
 
 **Statement.** The chain has a density, about 0.3373 (so chain(n) grows like 2.965n), and the proportion of odd terms tends to a limit, about 0.692. The second may be 9/13.
 
 **Falsification conditions.** Longer runs in which either quantity fails to settle, or settles away from the stated value. For 9/13: more digits that disagree with 0.692307….
 
-**Current evidence.** Chain run to 6,000,000 (about 2,020,000 terms).
+**Current evidence.** `chain.py` to 10^9 (337,254,909 terms), 2026-12-03: density 0.3372549, odd fraction 0.6918605, both unchanged in the 7th digit from 10^7 to 10^9. The two approximate values stand. The 9/13 guess is ruled out: 9/13 = 0.6923077 disagrees in the 4th digit. The exact values are now conjectured in C-026.
 
 **Reversal conditions.** Refuted if a falsification condition fires.
+
+### C-026 Exact chain constants
+**Status:** Proposed
+**Domain:** Mathematical
+**Related:** C-024, F-009
+
+**Statement.** The number of chain terms up to x is 86x/255 + O(log x), and the number of odd chain terms up to x is 7x/30 + O(log x). So the chain has density exactly 86/255 = 0.337254…, chain(n) grows like (255/86)n = 2.9651…n, and the proportion of odd terms tends to exactly 119/172 = 0.691860….
+
+**Falsification conditions.** The differences (terms − 86x/255) or (odd terms − 7x/30) growing faster than a constant times log x in a longer run, or a proof of different limits.
+
+**Current evidence.** `chain.py` to 10^9, 2026-12-03, and a check of the differences at checkpoints up to 10^8: both stay below 10 throughout, while x grows by a factor of 10^5. The denominator 255 = 2^8 − 1 suggests a cycle in the low 8 binary digits, which would give a proof (ROADMAP Phase 3, "Explain the two chain constants"). Pattern only, so Proposed (AV-001).
+
+**Reversal conditions.** Refuted if a falsification condition fires; Supported if proved.
 
 ### C-022 The chain is blind to primes apart from parity
 **Status:** Proposed
@@ -351,3 +377,14 @@ Notation is defined in SPEC.md. Unless an entry says otherwise, Authors is: Shan
 **Falsification conditions.** Sizes diverging from n + 5.
 
 **Current evidence.** Refuted: the size is 389 at n = 300. Replaced by C-015.
+
+### C-013 Holes only near the top
+**Status:** Refuted (2026-12-03)
+**Domain:** Mathematical
+**Related:** C-006, C-015, C-027
+
+**Statement.** Every hole of S(n) lies within 5 of max S(n).
+
+**Falsification conditions.** An n with a hole more than 5 below max S(n).
+
+**Current evidence.** Refuted by the n = 1,000 run, 2026-12-03: S(313) has max 1034 and a hole at 1028, 6 below the maximum; S(621) has a hole 7 below. True for n ≤ 300. Only the constant failed, so as the reversal conditions say, the claim is restated without it as C-027.

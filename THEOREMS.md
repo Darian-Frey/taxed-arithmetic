@@ -2,7 +2,7 @@
 
 > **Status:** Active
 > **Provenance:** Proofs written 2026-12-02; constructions machine-checked by `check_window.py`; revised the same day after an adversarial review
-> **Last reviewed:** 2026-12-02
+> **Last reviewed:** 2026-12-03
 > **Why this status:** Two theorems and two corollaries proved, with the base cases 9 ≤ n ≤ 64 and the sets S(1) to S(8) by computation; one adversarial review done, no outside review
 
 ## Definitions
@@ -98,11 +98,11 @@ One adversarial review was run on 2026-12-02 by a separate agent given only this
 - Verdicts: Theorem 1 correct; Theorem 2 correct with gaps; Corollaries 3 and 4 correct. No fatal errors.
 - The gaps were unstated bounds and justifications in Theorem 2, an incomplete basis for "direct computation" in the corollaries, and overclaiming in the header. All are repaired in this revision.
 - Independent confirmations: W(n) ⊆ S(n) for every 9 ≤ n ≤ 160 by brute force, and it fails for every n ≤ 8, so 9 is sharp; the four constructions hold for every n from 65 to 300,000, near powers of two up to 2^600 and for 15,000 random n up to 2^3000; no element below 2n − 1 for any n ≤ 230; no unreachable integer below 459 other than the five.
-- The reviewer's results agree with `results.csv` for all n ≤ 150.
+- The reviewer's results agree with `results.csv` for all n ≤ 150; extended to n ≤ 300 with the same code on 2026-12-03.
 - Observation, not used: the constructions already work from n = 28, so base cases 9 to 27 would probably suffice.
 
 ## Not yet done
 
 - No review by a person or by an outside mathematician. The reviewer above is the same kind of model as the author.
 - An earlier version of this document said the base cases had been cross-checked "with separate code". That was wrong: the cross-check reused the same carry routine. The independent check is the one in `review/`.
-- `results.csv` for 150 < n ≤ 300 and `witnesses.csv` have not been independently checked.
+- `results.csv` for n > 300 and `witnesses.csv` have not been independently checked. Neither is used by the proofs.

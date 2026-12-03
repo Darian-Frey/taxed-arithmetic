@@ -51,8 +51,8 @@ The author and any AI partner working on the project; later, anyone who wants to
 **Acceptance:**
 - Reports every n ≤ N where M(n) exceeds the maximum of M(i) ⊕ M(n − i)
 - Reports exactly n = 88 for N = 300
-**Status:** Not started
-**Notes:** IMP-002, C-016.
+**Status:** Complete (2026-12-03)
+**Notes:** IMP-002, C-016. Run `python3 taxed.py exceptions` after `taxed.py N`; it reads `results.csv`, so the file format is unchanged.
 
 ### Verification
 
@@ -92,8 +92,8 @@ The author and any AI partner working on the project; later, anyone who wants to
 **Priority:** Should
 **Acceptance:**
 - Computes the chain's density and odd fraction to a chosen limit without a prime sieve, in memory independent of the limit
-**Status:** Not started
-**Notes:** IMP-003, C-024.
+**Status:** Complete (2026-12-03)
+**Notes:** IMP-003, C-024. `python3 chain.py LIMIT`.
 
 ### F-011 Number-set test battery
 **Priority:** Could

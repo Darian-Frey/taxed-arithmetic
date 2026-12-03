@@ -7,9 +7,9 @@ Taxed arithmetic: the operation a ⊕ b = a + b + (binary carries), and the sets
 ## Current state
 
 - `THEOREMS.md`: Theorem 1, Theorem 2, Corollaries 3 and 4. Proved, refereed once by an AI reviewer. One open cosmetic bug (BUG-007).
-- `CLAIMS.md`: 25 claims: 14 Supported, 8 Proposed, 3 Refuted.
-- `taxed.py`: works, base 2 only. `results.csv` and `witnesses.csv` cover n ≤ 300.
-- `check_window.py`, `primes_test.py`: work.
+- `CLAIMS.md`: 28 claims: 15 Supported, 9 Proposed, 4 Refuted.
+- `taxed.py`: works, base 2 only. `results.csv` covers n ≤ 1,000 and is committed. `witnesses.csv` is not committed (D-012): regenerate it with `python3 taxed.py 1000` (11 minutes) when needed.
+- `check_window.py`, `primes_test.py`, `chain.py`: work. `taxed.py exceptions` lists dearest-tree exceptions (F-008).
 - `review/`: independent code from the reviewer. Works. Do not couple it to `taxed.py`.
 - Not kept: the scripts behind C-016 (n = 88) and C-017 (associative spectrum). See IMP-002, IMP-005.
 - Licence: MIT for code, CC BY 4.0 for documents and data (D-011, accepted 2026-12-03).
@@ -24,6 +24,8 @@ ROADMAP Phase 2, the dearest totals. The author intends to run the heavy computa
 
 Acceptance: each of those claims has its Current evidence updated with the new range, and any that fail are moved to Refuted with a replacement claim.
 
+Done 2026-12-03: all three steps. Computed to n = 1,000; C-013 refuted and replaced by C-027; second exception n = 583 (C-028); chain to 10^9 gives exact-looking constants (C-026). Open next: prove C-026 from the low 8 bits of the chain; find what n = 88 and 583 have in common; independent check of the data beyond n = 150 (AV-002).
+
 ## Invariants
 
 - IDs are append-only: C-, D-, F-, AV-, BUG-, IMP-. Never renumber or delete. Refuted claims stay, with status.
@@ -36,10 +38,12 @@ Acceptance: each of those claims has its Current evidence updated with the new r
 ## Build & test
 
 ```bash
-python3 taxed.py 300        # regenerates results.csv and witnesses.csv
+python3 taxed.py 1000       # regenerates results.csv and witnesses.csv (11 min); a smaller N overwrites results.csv with fewer rows
 python3 check_window.py     # must finish with no assertion error
 python3 review/brute.py     # independent brute force
 python3 primes_test.py
+python3 taxed.py exceptions # dearest-tree exceptions in results.csv
+python3 chain.py 1e9        # chain constants
 ```
 
 Python 3.10 or later, numpy.
@@ -56,9 +60,9 @@ Python 3.10 or later, numpy.
 ## Pitfalls
 
 - See ATTACK_VECTORS.md for the canonical list.
-- Figures for M(n) beyond n = 300 are lower bounds, not values (AV-011).
+- Figures for M(n) beyond n = 1,000 are lower bounds, not values (AV-011).
 - The OEIS blocks automated searches; sequence lookups have to be done by hand by the author.
-- Running time is roughly n^4. n = 300 takes seconds, n = 2,000 takes hours.
+- Running time is roughly n^4. n = 300 takes seconds, n = 1,000 about 11 minutes, n = 2,000 about 3 hours.
 
 ## Out of scope
 

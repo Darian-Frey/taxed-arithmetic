@@ -1,7 +1,7 @@
 > **Status:** Active
 > **Provenance:** Shane Hartley (direction, review, repository); Claude (definitions, proofs, code and documents, from 2026-11-30); Claude subagent (adversarial review of THEOREMS.md, 2026-12-02)
 > **Last reviewed:** 2026-12-03
-> **Why this status:** Definition fixed, first theorems proved and refereed once, computed to n = 300. Phase 2 (the dearest totals) is next.
+> **Why this status:** Definition fixed, first theorems proved and refereed once, computed to n = 1,000. Phase 2 (the dearest totals) in progress.
 
 # Taxed Arithmetic
 
@@ -21,15 +21,17 @@ Headline results so far (see [CLAIMS.md](CLAIMS.md) and [THEOREMS.md](THEOREMS.m
 ## Quick start
 
 ```bash
-python3 taxed.py 300          # compute S(n) for n <= 300; writes results.csv and witnesses.csv
+python3 taxed.py 1000         # compute S(n) for n <= 1000 (11 min); writes results.csv and witnesses.csv
 python3 taxed.py show 9 17    # print a bracketing of 9 ones that totals 17
 python3 check_window.py       # machine-check the induction in THEOREMS.md
 python3 primes_test.py        # first prime-distribution tests
+python3 taxed.py exceptions   # n where the dearest total is not built from dearest halves
+python3 chain.py 1e9          # chain density and odd fraction up to 10^9
 ```
 
 ## Build requirements
 
-Python 3.10 or later and numpy. Nothing to build. Running time for `taxed.py N` grows roughly with N to the fourth power: about 4 seconds for N = 300.
+Python 3.10 or later and numpy. Nothing to build. Running time for `taxed.py N` grows roughly with N to the fourth power: about 6 seconds for N = 300 and 11 minutes for N = 1,000.
 
 ## Project structure
 
@@ -37,8 +39,9 @@ Python 3.10 or later and numpy. Nothing to build. Running time for `taxed.py N` 
 taxed.py           core tool: S(n), witnesses, bracketing printer
 check_window.py    machine check of Theorem 2
 primes_test.py     chain and pair tests against the primes
-results.csv        n, size, min, max, chain, holes for n <= 300
-witnesses.csv      one decomposition value = a (+) b for every value, n <= 300
+chain.py           chain constants to a chosen limit, in constant memory
+results.csv        n, size, min, max, chain, holes for n <= 1000
+witnesses.csv      one decomposition value = a (+) b for every value; not committed, made by taxed.py (D-012)
 review/            independent code written by the reviewer; shares nothing with taxed.py
 THEOREMS.md        proofs
 ```

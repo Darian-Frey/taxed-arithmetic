@@ -11,15 +11,15 @@ Severity: Critical (must hold) | Major (regression on release blocks) | Minor (t
 **Description.** A pattern that holds for every n computed so far is stated as true for all n. This has already produced three false claims and two missed exceptions.
 **Detection.** Manual review: any claim not proved or exhaustively computed must have Status Proposed in CLAIMS.md and state its tested range. Before a write-up, rerun every Proposed claim at the largest n available.
 **Related decisions.** D-010.
-**Related claims.** C-006, C-007, C-008 (refuted); C-004; C-013, C-014, C-015, C-024, C-025.
-**History.** C-006 to C-008 were stated from n ≤ 40 and refuted at n ≤ 300 on 2026-12-02. See BUG-001, BUG-002.
+**Related claims.** C-006, C-007, C-008, C-013 (refuted); C-004; C-014, C-015, C-024, C-025, C-026, C-027.
+**History.** C-006 to C-008 were stated from n ≤ 40 and refuted at n ≤ 300 on 2026-12-02. See BUG-001, BUG-002. C-013 (constant 5) stated from n ≤ 300 and refuted at n = 313 on 2026-12-03.
 
 ### AV-011 A lower bound read as an exact value
 **Severity:** Major
-**Description.** The evidence for C-014 beyond n = 300 comes from iterating M(i) ⊕ M(n − i), which is only a lower bound on M(n) because of the n = 88 exception (C-016). Quoting those figures as values of M(n) would be wrong.
-**Detection.** Manual review of any text citing M(n) for n > 300.
+**Description.** The evidence for C-014 beyond n = 1,000 comes from iterating M(i) ⊕ M(n − i), which is only a lower bound on M(n) because of the n = 88 exception (C-016). Quoting those figures as values of M(n) would be wrong.
+**Detection.** Manual review of any text citing M(n) for n > 1,000.
 **Related claims.** C-014, C-016.
-**History.** Identified 2026-12-02 when the exception was found.
+**History.** Identified 2026-12-02 when the exception was found. A second exception, n = 583, found 2026-12-03 (C-028).
 
 ### AV-006 Multiple comparisons
 **Severity:** Major
@@ -57,13 +57,13 @@ Severity: Critical (must hold) | Major (regression on release blocks) | Minor (t
 ### AV-002 Everything depends on one carry routine
 **Severity:** Major
 **Description.** All of the author's code computes carries with the digit-sum identity in `taxed.tadd`. A bug there would pass every self-check.
-**Detection.** `review/brute.py` counts carries column by column and `review/compare.py` compares against `results.csv` for n ≤ 150. For 150 < n ≤ 300 and for `witnesses.csv`: not implemented.
+**Detection.** `review/brute.py` counts carries column by column and `review/compare.py` compares against `results.csv`: n ≤ 150 on 2026-12-02, n ≤ 300 on 2026-12-03, no mismatches. For 300 < n ≤ 1,000 and for `witnesses.csv`: not implemented (pure Python would take about six hours to n = 1,000; IMP-007).
 **Related claims.** C-003, C-012, C-016.
 **History.** Raised by the review (issue 7). The independence of `review/` must be preserved (F-006).
 
 ### AV-007 Data files out of step with the tool
 **Severity:** Minor
-**Description.** `results.csv` and `witnesses.csv` are committed outputs. A change to `taxed.py` could leave them stale.
+**Description.** `results.csv` is a committed output, and `witnesses.csv` a regenerated one (D-012). A change to `taxed.py` could leave them stale, and running `taxed.py` with a smaller N silently shortens `results.csv`.
 **Detection.** Manual: regenerate and diff after any change to `taxed.py`. Automated check: not implemented (see IMP-005).
 **History.** None yet.
 
