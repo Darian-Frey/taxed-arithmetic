@@ -72,6 +72,14 @@ The author and any AI partner working on the project; later, anyone who wants to
 **Status:** Complete (2026-12-03)
 **Notes:** C-029, C-030. ROADMAP Phase 3.
 
+### F-017 Certificate for C-014
+**Priority:** Should
+**Acceptance:**
+- `python3 lower_bound.py` finds the least n whose dearest-halves bracketing exceeds 10n/3, writes it to `certificate_C-014.txt` and re-evaluates it with a column-by-column carry counter
+- Reports n = 6,800 and total 22,667
+**Status:** Complete (2026-12-03)
+**Notes:** THEOREMS.md Corollary 6, C-031.
+
 ### Verification
 
 ### F-004 Machine check of Theorem 2

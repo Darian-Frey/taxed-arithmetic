@@ -6,9 +6,9 @@ Taxed arithmetic: the operation a ⊕ b = a + b + (binary carries), and the sets
 
 ## Current state
 
-- `THEOREMS.md`: Theorem 1, Theorem 2, Corollaries 3 and 4. Proved, refereed once by an AI reviewer. One open cosmetic bug (BUG-007).
-- `CLAIMS.md`: 30 claims: 16 Supported, 10 Proposed, 4 Refuted.
-- `taxed.py`: works, base 2 only. `results.csv` covers n ≤ 1,000 and is committed. `witnesses.csv` is not committed (D-012): regenerate it with `python3 taxed.py 1000` (11 minutes) when needed.
+- `THEOREMS.md`: Theorems 1 and 2, Corollaries 3 and 4 (refereed once by an AI reviewer); Proposition 5 and Corollary 6, added 2026-12-03, not yet refereed. One open cosmetic bug (BUG-007).
+- `CLAIMS.md`: 35 claims: 18 Supported, 10 Proposed, 7 Refuted.
+- `taxed.py`: works, base 2 only. `results.csv` covers n ≤ 30,000 (from `taxed-rs`, 39 s) and is committed. `witnesses.csv` is not committed (D-012): regenerate it with `python3 taxed.py 1000` (11 minutes) when needed.
 - `taxed-rs/`: Rust core, byte-identical output to `taxed.py`, n = 1,000 in 0.2 s (F-016, D-013). Use it for anything beyond n = 300; `taxed.py` stays as the reference and for `show`.
 - `check_window.py`, `primes_test.py`, `chain.py`: work. `taxed.py exceptions` lists dearest-tree exceptions (F-008).
 - `review/`: independent code from the reviewer. Works. Do not couple it to `taxed.py`.
@@ -25,7 +25,9 @@ ROADMAP Phase 2, the dearest totals. The author intends to run the heavy computa
 
 Acceptance: each of those claims has its Current evidence updated with the new range, and any that fail are moved to Refuted with a replacement claim.
 
-Done 2026-12-03: all three steps. Computed to n = 1,000; C-013 refuted and replaced by C-027; second exception n = 583 (C-028); chain to 10^9 gives exact-looking constants (C-026). Open next: prove C-026 from the low 8 bits of the chain; find what n = 88 and 583 have in common; independent check of the data beyond n = 150 (AV-002).
+Done 2026-12-03: all three steps. Computed to n = 1,000; C-013 refuted and replaced by C-027; second exception n = 583 (C-028); chain to 10^9 gives exact-looking constants (C-026). Then to n = 30,000 with `taxed-rs`: C-014 (10/3) refuted by proof (Proposition 5, Corollary 6), taking C-015 and C-030 with it; replacements C-031 to C-034; 110 exceptions (C-035).
+
+Open next: is λ finite, and what is it (C-032)? Prove C-026 from the low 8 bits of the chain. Explain the exceptions and the doubling pattern in hole depths (C-027, C-035). Referee Proposition 5. Independent check of the data beyond n = 300 (AV-002).
 
 ## Invariants
 
@@ -64,7 +66,7 @@ Python 3.10 or later, numpy.
 ## Pitfalls
 
 - See ATTACK_VECTORS.md for the canonical list.
-- Figures for M(n) beyond n = 1,000 are lower bounds, not values (AV-011).
+- Figures for M(n) beyond n = 30,000 are lower bounds, not values (AV-011). Lower bounds still prove things: any real bracketing bounds λ from below (Proposition 5).
 - The OEIS blocks automated searches; sequence lookups have to be done by hand by the author.
 - `taxed.py` time grows as n^4 (n = 1,000: 11 minutes). `taxed-rs` grows as about n^1.8 (n = 8,000: 30 s), but `witnesses.csv` grows as n^2: 0.9 GB at n = 8,000.
 

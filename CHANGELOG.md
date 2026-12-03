@@ -22,7 +22,10 @@ Format follows [Keep a Changelog](https://keepachangelog.com). No versions relea
 
 - 2026-12-03: F-016 `taxed-rs`, a Rust core with brute-force and value-by-value algorithms (IMP-007, D-013).
 
+- 2026-12-03: `results.csv` to n = 30,000 with `taxed-rs`. THEOREMS.md Proposition 5 and Corollary 6. F-017 `lower_bound.py` and `certificate_C-014.txt`. Claims C-031 to C-035. D-014.
+
 ### Changed
+- 2026-12-03: C-014 refuted by proof (λ > 10/3); C-015 and C-030 refuted as a consequence. Phase 2 goal changed (D-014).
 - 2026-12-03: D-012 `witnesses.csv` no longer committed; regenerate with `taxed.py`.
 - 2026-12-03: C-013 refuted at n = 313; replaced by C-027. Evidence for C-014, C-015, C-016 and C-024 updated to n = 1,000 and the chain to 10^9.
 - 2026-12-03: D-011 accepted: MIT for code, CC BY 4.0 for documents and data. `LICENSE-DOCS.md` added; README licence section updated.

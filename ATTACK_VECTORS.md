@@ -16,10 +16,10 @@ Severity: Critical (must hold) | Major (regression on release blocks) | Minor (t
 
 ### AV-011 A lower bound read as an exact value
 **Severity:** Major
-**Description.** The evidence for C-014 beyond n = 1,000 comes from iterating M(i) ⊕ M(n − i), which is only a lower bound on M(n) because of the n = 88 exception (C-016). Quoting those figures as values of M(n) would be wrong.
-**Detection.** Manual review of any text citing M(n) for n > 1,000.
+**Description.** Evidence for the dearest totals beyond n = 30,000 comes from iterating M(i) ⊕ M(n − i), which is only a lower bound on M(n) because of the n = 88 exception (C-016). Quoting those figures as values of M(n) would be wrong.
+**Detection.** Manual review of any text citing M(n) for n > 30,000.
 **Related claims.** C-014, C-016.
-**History.** Identified 2026-12-02 when the exception was found. A second exception, n = 583, found 2026-12-03 (C-028).
+**History.** Identified 2026-12-02 when the exception was found. A second exception, n = 583, found 2026-12-03 (C-028). The reverse mistake also happened: a lower bound above 10/3 was on record from 2026-12-02 and already refuted C-014, because lower bounds come from real bracketings and M is superadditive; it went unnoticed until 2026-12-03. A lower bound cannot show where M(n) is, but it can rule values out.
 
 ### AV-006 Multiple comparisons
 **Severity:** Major

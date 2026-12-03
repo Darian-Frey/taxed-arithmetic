@@ -273,3 +273,23 @@ No Tier 1 document is exempted.
 - A second implementation to maintain, checked byte for byte against `taxed.py`.
 
 **Reversal conditions.** Revisit the GPU if a question needs brute force at a scale the CPU cannot reach.
+
+### D-014 Phase 2 goal: the value of λ, not the proof of 10/3
+**Decided:** 2026-12-03
+**Recorded:** 2026-12-03
+**Status:** Accepted
+**Related:** C-014, C-031, C-032, ROADMAP Phase 2
+
+**Context.** Phase 2 aimed to prove that M(n)/n tends to 10/3 (C-014). The n = 30,000 run and Proposition 5 showed the limit exists and is above 10/3.
+
+**Options.**
+- **A. Keep 10/3 as the target, as a close approximation.** Rejected: it is false, and Proposition 5 makes every better bracketing found a permanent improvement on the bound.
+- **B. Make the value of λ the target.** Chosen: prove λ finite, then bound it from above and below.
+
+**Decision.** Option B. C-014 refuted; C-031 and C-032 replace it. C-015 and C-030, which depended on it, refuted and replaced by C-033 and C-034.
+
+**Consequences.**
+- Lower bounds on λ are now cheap and rigorous: any explicit bracketing gives one. Upper bounds are the open side.
+- The "dearest trees" question becomes: which bracketing shapes have the best ratio?
+
+**Reversal conditions.** None; the refutation is a proof.

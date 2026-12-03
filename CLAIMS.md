@@ -148,35 +148,48 @@ Notation is defined in SPEC.md. Unless an entry says otherwise, Authors is: Shan
 
 **Falsification conditions.** The greatest depth of a hole below the maximum keeps growing in longer runs: a proof that it is unbounded, or data in which it grows steadily (for example like log n).
 
-**Current evidence.** Computed to n = 1,000 (2026-12-03). The deepest hole is 5 below the maximum for n ≤ 300, 6 at n = 313, 467 and 928, and 7 at n = 621 (S(621) has max 2059 and holes 2052 to 2055). It has grown twice in this range, so a bound that grows slowly with n is a live alternative. 93 values of n up to 1,000 have holes, spread evenly (7 to 13 per hundred); no S(n) has more than 5 holes.
+**Current evidence.** Computed to n = 30,000 with `taxed-rs` (2026-12-03). The record depth of a hole below the maximum rises 5, 6, 7, 8, 10, 12, 15 at n = 159, 313, 621, 1,235, 1,236, 4,921 and 9,834: roughly at doublings of n, about two more per doubling, which is the log-like growth the falsification conditions warn about. But no new record appears between n = 9,835 and 30,000, a factor of three. Evidence is mixed. 2,797 values of n up to 30,000 have holes; the most in one S(n) is 10, at n = 19,658, near the next doubling.
 
 **Reversal conditions.** Refuted if a falsification condition fires; if the depth grows but slowly, restate as a new claim with the growth rate.
 
-### C-014 Growth of the dearest total
-**Status:** Proposed
+### C-031 The dearest ratio has a limit above 10/3
+**Status:** Supported
 **Domain:** Mathematical
-**Related:** C-007, C-016, AV-011
+**Related:** C-014, C-032, C-033, THEOREMS.md Proposition 5 and Corollary 6, AV-003
 
-**Statement.** max S(n) / n tends to 10/3.
+**Statement.** M(n)/n tends to a limit λ (possibly infinite), λ = sup M(n)/n, and λ > 10/3. More precisely λ ≥ 3.33490.
 
-**Falsification conditions.** Exact values of max S(n) whose ratio to n settles away from 10/3, or a proof of a different limit, or of no limit.
+**Falsification conditions.** An error in Proposition 5 or Corollary 6; a bracketing in `certificate_C-014.txt` that does not total 22,667.
 
-**Current evidence.** Exact values to n = 1,000 (2026-12-03): the ratio rises slowly, 3.29 at n = 300, 3.306 at 500, 3.316 at 700, 3.319 at 1,000, and lies between 3.315 and 3.322 for 901 ≤ n ≤ 1,000. Consistent with 10/3 = 3.3333 but not yet close. Iterating M(i) ⊕ M(n − i) beyond the computed range gives a lower bound with ratio 3.3339 at n = 10,000 and 3.3344 at n = 20,000. This is lower-bound evidence only, and the last figure is already above 10/3 = 3.3333, so the limit, if it exists, may be slightly larger.
+**Current evidence.** Proved, except that the value of the certificate bracketing is computed (`lower_bound.py`, column-by-column carries). The figure 3.33490 is L(29519)/29519 = 98,443/29,519, where L is the dearest-halves recursion of `lower_bound.py`; each L(n) is the value of a real bracketing, so it is a lower bound for λ. Computed with numpy, not written out as a certificate.
 
 **Reversal conditions.** Refuted if a falsification condition fires.
 
-### C-015 Size of S(n)
+### C-032 The dearest ratio is finite and about 3.335
 **Status:** Proposed
 **Domain:** Mathematical
-**Related:** C-008, C-013, C-014, C-027
+**Related:** C-031
 
-**Statement.** The size of S(n) is asymptotic to 4n/3.
+**Statement.** λ is finite, and close to 3.335.
 
-**Falsification conditions.** Failure of C-013 or C-014, or sizes that diverge from 4n/3.
+**Falsification conditions.** A proof that λ is infinite, or M(n)/n continuing to rise well beyond 3.335 in longer runs.
 
-**Current evidence.** Size divided by n: 1.297 at n = 300, 1.310 at 500, 1.319 at 700, 1.321 at 1,000, against 4/3 = 1.3333; rising slowly, like C-014. C-013 has failed, but only in its constant. The argument needs only that the number of holes stays small compared with n, and no S(n) with n ≤ 1,000 has more than 5. So C-027 can replace C-013 in the derivation, and this claim stands.
+**Current evidence.** Exact M(n) to n = 30,000 with `taxed-rs`: M(n)/n is 3.3190 at n = 1,000, 3.3328 at 5,000, 3.3339 at 10,000, 3.3344 at 20,000 and 3.33477 at 30,000, still rising slowly. M(n) − 10n/3 is −14.3, 5.7, 21.3 and 43.0 at n = 1,000, 10,000, 20,000 and 30,000. The approach is slow, so 3.335 is a guess at the limit, not an estimate with error bars.
 
-**Reversal conditions.** Refuted if a falsification condition fires.
+**Reversal conditions.** Refuted if a falsification condition fires; restate the value as data improve.
+
+### C-033 Size of S(n) follows the dearest ratio
+**Status:** Proposed
+**Domain:** Mathematical
+**Related:** C-015, C-027, C-031
+
+**Statement.** The size of S(n) divided by n tends to λ − 2.
+
+**Falsification conditions.** The number of holes of S(n) growing in proportion to n.
+
+**Current evidence.** For n ≥ 9, S(n) lies between 2n − 1 and M(n), so size ≤ M(n) − 2n + 2, and size/n can tend to nothing above λ − 2 (proved). Equality holds exactly when the number of holes is small compared with n. Up to n = 30,000 no S(n) has more than 10 holes. size/n is 1.33483 at n = 30,000, against M(30000)/30000 − 2 = 1.33477.
+
+**Reversal conditions.** Refuted if the falsification condition fires.
 
 ### C-016 Dearest trees and the n = 88 exception
 **Status:** Supported
@@ -201,6 +214,19 @@ Notation is defined in SPEC.md. Unless an entry says otherwise, Authors is: Shan
 **Falsification conditions.** A recomputation that finds a different set of exceptions, or different excesses, in this range.
 
 **Current evidence.** Exhaustive computation to n = 1,000 with `taxed.py` and `taxed.py exceptions`, 2026-12-03. Author's code only (AV-002). The exceptions are rare and small so far, but they do recur, so the iterated lower bound behind C-014 is not exact (AV-011).
+
+**Reversal conditions.** Refuted if the falsification condition fires.
+
+### C-035 Dearest-tree exceptions to n = 30,000
+**Status:** Supported
+**Domain:** Mathematical
+**Related:** C-016, C-028, AV-002, F-016
+
+**Statement.** For 2 ≤ n ≤ 30,000 there are 110 values of n where M(n) exceeds the maximum over i of M(i) ⊕ M(n − i). In 109 of them the excess is 1; at n = 19,664 it is 3 (M = 65,573 against 65,570).
+
+**Falsification conditions.** A recomputation giving a different list or different excesses.
+
+**Current evidence.** Exhaustive computation with `taxed-rs` (value-by-value algorithm), 2026-12-03, checked against brute force only to n = 2,000. The exceptions are spread evenly, 15 to 28 per 5,000 values of n. The list was produced by a throwaway check; `taxed.py exceptions` gives the same list but is slow at this size (IMP-009).
 
 **Reversal conditions.** Refuted if the falsification condition fires.
 
@@ -232,18 +258,18 @@ Notation is defined in SPEC.md. Unless an entry says otherwise, Authors is: Shan
 
 **Reversal conditions.** Refuted if the falsification condition fires.
 
-### C-030 Complexity grows like 3m/10
+### C-034 Complexity is the inverse of the dearest total
 **Status:** Proposed
 **Domain:** Mathematical
-**Related:** C-029, C-014
+**Related:** C-029, C-030, C-031
 
-**Statement.** cx(m) is inv_M(m) or inv_M(m) + 1 for every reachable m, and cx(m)/m tends to 3/10.
+**Statement.** cx(m) is inv_M(m) or inv_M(m) + 1 for every reachable m, and cx(m)/m tends to 1/λ.
 
-**Falsification conditions.** An m needing inv_M(m) + 2 or more ones; or failure of C-014, of which the limit 3/10 is the reciprocal.
+**Falsification conditions.** An m needing inv_M(m) + 2 or more ones.
 
-**Current evidence.** C-029 for m ≤ 1,999. cx(m)/m is 0.330 at m = 100, 0.304 at 1,000 and 0.3026 at 1,900. The first part would follow if every hole of S(n) lies in S(n + 1). Not the same sequence as integer complexity, and the sequence was not checked against the OEIS (searches by hand only).
+**Current evidence.** C-029 for m ≤ 1,999. The limit follows from the first part and Proposition 5 if λ is finite (C-032); 1/λ ≤ 1/3.33490 = 0.29986.
 
-**Reversal conditions.** Refuted if a falsification condition fires.
+**Reversal conditions.** Refuted if the falsification condition fires.
 
 ### Non-associativity
 
@@ -416,3 +442,42 @@ Notation is defined in SPEC.md. Unless an entry says otherwise, Authors is: Shan
 **Falsification conditions.** An n with a hole more than 5 below max S(n).
 
 **Current evidence.** Refuted by the n = 1,000 run, 2026-12-03: S(313) has max 1034 and a hole at 1028, 6 below the maximum; S(621) has a hole 7 below. True for n ≤ 300. Only the constant failed, so as the reversal conditions say, the claim is restated without it as C-027.
+
+### C-014 Growth of the dearest total
+**Status:** Refuted (2026-12-03)
+**Domain:** Mathematical
+**Related:** C-007, C-016, C-031, AV-011
+
+**Statement.** max S(n) / n tends to 10/3.
+
+**Falsification conditions.** Exact values of max S(n) whose ratio to n settles away from 10/3, or a proof of a different limit, or of no limit.
+
+**Current evidence.** Exact values to n = 1,000 (2026-12-03): the ratio rises slowly, 3.29 at n = 300, 3.306 at 500, 3.316 at 700, 3.319 at 1,000, and lies between 3.315 and 3.322 for 901 ≤ n ≤ 1,000. Consistent with 10/3 = 3.3333 but not yet close. Iterating M(i) ⊕ M(n − i) beyond the computed range gives a lower bound with ratio 3.3339 at n = 10,000 and 3.3344 at n = 20,000. This is lower-bound evidence only, and the last figure is already above 10/3 = 3.3333, so the limit, if it exists, may be slightly larger.
+
+**Refutation.** Proved false, 2026-12-03 (THEOREMS.md Proposition 5 and Corollary 6): M is superadditive, so the limit is the supremum of M(n)/n, and an explicit bracketing of 6,800 ones totals 22,667 > 10 × 6,800 / 3. The lower bound quoted above (3.3339 at n = 10,000) already implied this, because lower bounds come from real bracketings; the connection was not seen until the n = 30,000 run. Replaced by C-031 and C-032.
+
+### C-015 Size of S(n)
+**Status:** Refuted (2026-12-03)
+**Domain:** Mathematical
+**Related:** C-008, C-013, C-014, C-027, C-033
+
+**Statement.** The size of S(n) is asymptotic to 4n/3.
+
+**Falsification conditions.** Failure of C-013 or C-014, or sizes that diverge from 4n/3.
+
+**Current evidence.** Size divided by n: 1.297 at n = 300, 1.310 at 500, 1.319 at 700, 1.321 at 1,000, against 4/3 = 1.3333; rising slowly, like C-014. C-013 has failed, but only in its constant. The argument needs only that the number of holes stays small compared with n, and no S(n) with n ≤ 1,000 has more than 5. So C-027 can replace C-013 in the derivation, and this claim stands.
+
+**Refutation.** 2026-12-03: one of its falsification conditions, failure of C-014, has fired. The data agree: size/n is 1.33320 at n = 5,000 and 1.33483 at n = 30,000, above 4/3 and rising. Replaced by C-033.
+
+### C-030 Complexity grows like 3m/10
+**Status:** Refuted (2026-12-03)
+**Domain:** Mathematical
+**Related:** C-029, C-014, C-034
+
+**Statement.** cx(m) is inv_M(m) or inv_M(m) + 1 for every reachable m, and cx(m)/m tends to 3/10.
+
+**Falsification conditions.** An m needing inv_M(m) + 2 or more ones; or failure of C-014, of which the limit 3/10 is the reciprocal.
+
+**Current evidence.** C-029 for m ≤ 1,999. cx(m)/m is 0.330 at m = 100, 0.304 at 1,000 and 0.3026 at 1,900. The first part would follow if every hole of S(n) lies in S(n + 1). Not the same sequence as integer complexity, and the sequence was not checked against the OEIS (searches by hand only).
+
+**Refutation.** 2026-12-03: its falsification condition "failure of C-014" has fired, so the limit cannot be 3/10. The first half of the statement is untouched and carried into C-034.

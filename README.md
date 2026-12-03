@@ -1,7 +1,7 @@
 > **Status:** Active
 > **Provenance:** Shane Hartley (direction, review, repository); Claude (definitions, proofs, code and documents, from 2026-11-30); Claude subagent (adversarial review of THEOREMS.md, 2026-12-02)
 > **Last reviewed:** 2026-12-03
-> **Why this status:** Definition fixed, first theorems proved and refereed once, computed to n = 1,000. Phase 2 (the dearest totals) in progress.
+> **Why this status:** Definition fixed, first theorems proved and refereed once, computed to n = 30,000. Phase 2 (the dearest totals) in progress; the 10/3 conjecture refuted.
 
 # Taxed Arithmetic
 
@@ -18,6 +18,7 @@ Headline results so far (see [CLAIMS.md](CLAIMS.md) and [THEOREMS.md](THEOREMS.m
 - Every total from n ones is at least 2n − 1, and this is attained for every n except 3 and 7.
 - Exactly five positive integers cannot be built from 1s: 2, 4, 5, 10 and 12.
 - All bracketings of up to 9 variables give different functions, so ⊕ is as non-associative as an operation can be, at least that far.
+- The dearest total of n ones, divided by n, tends to a limit, and that limit is above 10/3 (it was conjectured to be exactly 10/3).
 - None of the associated integer sequences was in the OEIS on 2026-12-02.
 
 ## Quick start
@@ -53,7 +54,9 @@ primes_test.py     chain and pair tests against the primes
 chain.py           chain constants to a chosen limit, in constant memory
 complexity.py      taxed complexity: fewest 1s for each m; writes complexity.csv
 complexity.csv     m, complexity for m <= 1999
-results.csv        n, size, min, max, chain, holes for n <= 1000
+lower_bound.py     builds and checks the bracketing that refutes C-014
+certificate_C-014.txt   that bracketing: 6,800 ones totalling 22,667 > 10n/3
+results.csv        n, size, min, max, chain, holes for n <= 30000 (made by taxed-rs)
 witnesses.csv      one decomposition value = a (+) b for every value; not committed, made by taxed.py (D-012)
 review/            independent code written by the reviewer; shares nothing with taxed.py
 THEOREMS.md        proofs

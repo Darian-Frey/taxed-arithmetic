@@ -61,6 +61,15 @@ Effort vocabulary: trivial | small | medium | large.
 **Proposal.** Move scripts to `tools/` and data to `data/`.
 **Trade-offs.** Every path in README.md, SPEC.md, CLAUDE.md and the scripts' output locations changes. Not worth doing until there are more files.
 
+### IMP-009: Vectorise `taxed.py exceptions`
+**Status:** suggested
+**Found:** 2026-12-03
+**Location:** taxed.py `exceptions`
+**Effort:** trivial
+**Description.** The check calls `tadd` in pure Python for every split of every n, so its time grows as n^2: minutes for the n = 30,000 `results.csv`.
+**Proposal.** Compute each row with numpy and a popcount table, as the throwaway check for C-035 did (about a second for n = 30,000), or move the check into `taxed-rs`.
+**Trade-offs.** None worth noting.
+
 ## Applied
 
 ### IMP-007: Compiled core

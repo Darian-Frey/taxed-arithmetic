@@ -3,7 +3,7 @@
 > **Status:** Active
 > **Provenance:** Proofs written 2026-12-02; constructions machine-checked by `check_window.py`; revised the same day after an adversarial review
 > **Last reviewed:** 2026-12-03
-> **Why this status:** Two theorems and two corollaries proved, with the base cases 9 ≤ n ≤ 64 and the sets S(1) to S(8) by computation; one adversarial review done, no outside review
+> **Why this status:** Two theorems, a proposition and three corollaries proved, with the base cases 9 ≤ n ≤ 64 and the sets S(1) to S(8) by computation; one adversarial review done, no outside review
 
 ## Definitions
 
@@ -67,6 +67,22 @@ The unreachable positive integers are exactly 2, 4, 5, 10 and 12.
 
 **Proof.** W(n) ends at 2n + 5 and W(n + 1) starts at 2n + 1, so by Theorem 2 the union of S(n) over n ≥ 9 contains every integer from 17 upwards. By Theorem 1 an integer below 17 can only lie in S(n) for n ≤ 8. In the complete sets S(1) to S(8) listed below, the values below 17 that occur are 1, 3, 6, 7, 8, 9, 11, 13, 14, 15 and 16, which leaves 2, 4, 5, 10 and 12. ∎
 
+## Proposition 5 (C-031, the dearest ratio has a limit)
+
+Write M(n) for max S(n). For all i, k ≥ 1, M(i + k) ≥ M(i) + M(k). Consequently M(n)/n tends to a limit λ, possibly infinite, and λ = sup over n of M(n)/n. In particular λ ≥ M(n)/n for every single n.
+
+**Proof.** Take a bracketing of i ones with value M(i) and one of k ones with value M(k), and join them: the result is a bracketing of i + k ones with value M(i) ⊕ M(k) = M(i) + M(k) + c(M(i), M(k)) ≥ M(i) + M(k). So M(i + k) ≥ M(i) + M(k): the sequence is superadditive. By Fekete's lemma (applied to −M(n), which is subadditive), M(n)/n tends to sup M(n)/n. ∎
+
+In plain terms: joining the two dearest bracketings never loses value, so the best ratio seen at any n can be copied and combined forever. The ratio can therefore never settle below the best value it has ever reached.
+
+## Corollary 6 (C-014 refuted)
+
+λ > 10/3.
+
+**Proof.** The file `certificate_C-014.txt` holds a bracketing of 6,800 ones whose value is 22,667, and 3 × 22,667 = 68,001 > 68,000 = 3 × (10 × 6,800 / 3). So M(6800)/6800 > 10/3, and λ ≥ M(6800)/6800 by Proposition 5. ∎
+
+The evaluation of the 20,398-character bracketing is by machine (`lower_bound.py`, which re-adds every pair column by column); it can be repeated with any implementation of ⊕.
+
 ## The sets S(1) to S(8)
 
 Corollaries 3 and 4 need these sets to be complete, not just each listed value to be attainable. They are small enough to enumerate by hand from the definition.
@@ -89,6 +105,8 @@ Corollaries 3 and 4 need these sets to be complete, not just each listed value t
 - every n from 65 to 200,000, all seven offsets;
 - 20,000 random n up to 2^201, weighted towards powers of two and their neighbours, where Case B and Case C apply.
 
+`lower_bound.py` builds the bracketing behind Corollary 6 and evaluates it with a column-by-column carry counter shared with no other script.
+
 These checks guard against slips in the algebra. The proof does not depend on them, except for the base cases 9 ≤ n ≤ 64, which are computed.
 
 ## Review
@@ -102,6 +120,8 @@ One adversarial review was run on 2026-12-02 by a separate agent given only this
 - Observation, not used: the constructions already work from n = 28, so base cases 9 to 27 would probably suffice.
 
 ## Not yet done
+
+- Whether λ in Proposition 5 is finite. Expected, since the tax on a ⊕ b is at most the bit length of the larger number, but not proved here. The best value found is 3.33490 at n = 29,519 (C-031).
 
 - No review by a person or by an outside mathematician. The reviewer above is the same kind of model as the author.
 - An earlier version of this document said the base cases had been cross-checked "with separate code". That was wrong: the cross-check reused the same carry routine. The independent check is the one in `review/`.
