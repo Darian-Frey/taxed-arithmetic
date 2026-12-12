@@ -5,6 +5,7 @@ Format follows [Keep a Changelog](https://keepachangelog.com). No versions relea
 ## [Unreleased]
 
 ### Added
+- 2026-12-12: ninth adversarial review, of Proposition 12 (Claude Sonnet; `review/check_prop12.py`, in `run_checks.py`). Correct; but parts (a) and (b) are in substance Theorem 4.3.1 of Huang and Lehtonen (Discrete Math. 2023), now credited in THEOREMS.md, CLAIMS.md, the note and README; the "exactly 1" claim needed the triple in index order; (a) limited to full linear terms. AV-005 history updated.
 - 2026-12-12: THEOREMS.md Proposition 12 (by hand): non-equivalent bracketings of x1 ⊕ … ⊕ xn give different functions, so the associative spectrum of ⊕ is the Catalan sequence (C-025, now Supported) and commutativity is the only identity (C-041, (2n − 3)!! functions). F-024 `tools/spectrum.py` rebuilds the lost C-017 check (IMP-005), in `run_checks.py`.
 - 2026-12-12: eighth adversarial review, of the short note, by a different model (Claude Sonnet); `review/check_note.py`. Eleven minor issues repaired in the note, and in THEOREMS.md Proposition 11 where they applied (two unsafe roundings, the 124-digit pattern, the justification of step(x), a missing constant in the step to all x; ε′ > 0 needs L < 1200).
 - 2026-12-12: F-023 `note/taxed.tex` and `note/taxed.pdf`, an 8-page note with every proved result, the open problems and a table of the computed steps. ROADMAP Phase 5 started.

@@ -38,7 +38,7 @@ Define $a \tx b = a + b + c(a,b)$, where $c(a,b)$ is the number of carries made 
 \[
 3.3352798 \le \lambda \le \tfrac{384}{115} < 3.33914,
 \]
-refuting an earlier conjecture that $\lambda = 10/3$. We show that different bracketings of $x_1 \tx \cdots \tx x_n$ always give different functions, so the associative spectrum of $\tx$ is the Catalan sequence. Finally we determine the density of the left-leaning chain $1, 1\tx 1, (1\tx 1)\tx 1, \dots$ to over 100 decimal places. It lies within $2.33 \times 10^{-10}$ of $86/255$, but is not equal to it. Several steps are computer-assisted: the base cases of the window theorem, the evaluation of two explicit bracketings, the two upper bounds on $\lambda$, and the chain densities. The certificates and checking programs are public.
+refuting an earlier conjecture that $\lambda = 10/3$. Different bracketings of $x_1 \tx \cdots \tx x_n$ always give different functions, so the associative spectrum of $\tx$ is the Catalan sequence; this follows a known theorem on operations with a neutral element. Finally we determine the density of the left-leaning chain $1, 1\tx 1, (1\tx 1)\tx 1, \dots$ to over 100 decimal places. It lies within $2.33 \times 10^{-10}$ of $86/255$, but is not equal to it. Several steps are computer-assisted: the base cases of the window theorem, the evaluation of two explicit bracketings, the two upper bounds on $\lambda$, and the chain densities. The certificates and checking programs are public.
 \end{abstract}
 
 \section{Introduction}
@@ -354,7 +354,7 @@ where $\Delta(i) = N(2^{i+1}-1) - N(2^i - 1)$, so $\Delta = 1, 1, 2, 3, 6, 11, 2
 A \emph{bracketing} of $x_1, \dots, x_n$ inserts brackets into $x_1 \tx \cdots \tx x_n$, keeping the variables in order; there are $C_{n-1}$ of them, the Catalan numbers. A \emph{labelled bracketing} allows the variables in any order, and two are \emph{equivalent} if one becomes the other by swapping the sides of some $\tx$; by commutativity, equivalent labelled bracketings give the same function. The equivalence classes are the rooted binary trees with leaves labelled $1, \dots, n$, of which there are $(2n-3)!! = 1 \cdot 3 \cdots (2n-3)$. For a set $S$ of variables, $T|_S$ is the bracketing that $T$ induces on $S$: delete the other variables, and replace each $\tx$ that has lost one side by the side that remains.
 
 \begin{proposition}\label{prop:spectrum}
-Non-equivalent labelled bracketings of $x_1, \dots, x_n$ give different functions on the positive integers. In particular the $C_{n-1}$ bracketings of $x_1, \dots, x_n$ in order give pairwise different functions: the associative spectrum of $\tx$ is the Catalan sequence.
+Non-equivalent labelled bracketings of $x_1, \dots, x_n$ (each variable used once) give different functions on the positive integers. In particular the $C_{n-1}$ bracketings of $x_1, \dots, x_n$ in order give pairwise different functions: the associative spectrum of $\tx$ is the Catalan sequence.
 \end{proposition}
 
 \begin{lemma}[markers]\label{lem:markers}
@@ -381,7 +381,7 @@ Take $i, j, k$ from Lemma~\ref{lem:triples}, put $x_i, x_j, x_k = 1, 2, 3$, and 
 all below $2^4$ and all different. So, by Lemma~\ref{lem:markers}, $T$ and $T'$ have different totals. Bracketings in order are pairwise non-equivalent, since each is recovered from its class by putting the side with the lower variables on the left at every $\tx$.
 \end{proof}
 
-Only Lemma~\ref{lem:markers} uses carries. It stands in for a neutral element, which the positive integers lack. On the non-negative integers $0$ is neutral, and setting the other variables to $0$ gives the result at once. The same argument shows that every non-associative operation with a neutral element has Catalan spectrum. This may well be known, but we have not found it stated. The notion of associative spectrum is due to Cs\'ak\'any and Waldhauser~\cite{CW}. Huang and Lehtonen~\cite{HL} use the same substitution of a neutral element for the order of variables. That a binary tree is determined by its triples is standard in phylogenetics~\cite{ASSU}. The proposition was checked by machine, against slips, on every pair of bracketings for $n \le 8$, and up to commutativity for $n \le 6$ (\file{tools/spectrum.py}).
+This is not new in substance. For a commutative operation with a neutral element, Huang and Lehtonen~\cite[Theorem~4.3.1]{HL23} prove exactly this dichotomy: such an operation is either associative, or its associative spectrum is $C_{n-1}$ and its associative-commutative spectrum is $(2n-3)!!$, the most a commutative operation allows. Their proof is the argument above, with the neutral element on all but three variables. On the non-negative integers $0$ is neutral for $\tx$, so their theorem applies there directly. Only Lemma~\ref{lem:markers} uses carries: on the positive integers, which lack a neutral element, distinct large powers of $2$ stand in for one. The same argument shows that every non-associative operation with a neutral element, commutative or not, has Catalan spectrum, but we have seen this stated only in the commutative case. The associative spectrum is due to Cs\'ak\'any and Waldhauser~\cite{CW}, and that a binary tree is determined by its triples is standard in phylogenetics~\cite{ASSU}. The proposition was checked by machine, against slips, on every pair of bracketings for $n \le 8$, and up to commutativity for $n \le 6$ (\file{tools/spectrum.py}).
 
 \section{Open problems}\label{sec:open}
 
@@ -441,7 +441,7 @@ The programs under \file{review/} were written separately, from the statements a
 \begin{thebibliography}{9}
 \bibitem{ASSU} A.~V. Aho, Y.~Sagiv, T.~G. Szymanski and J.~D. Ullman, Inferring a tree from lowest common ancestors with an application to the optimization of relational expressions, \emph{SIAM J. Comput.} 10 (1981) 405--421.
 \bibitem{CW} B.~Cs\'ak\'any and T.~Waldhauser, Associative spectra of binary operations, \emph{Mult.-Valued Log.} 5 (2000) 175--200.
-\bibitem{HL} J.~Huang and E.~Lehtonen, Associative-commutative spectra for some varieties of groupoids, \emph{Enumer. Combin. Appl.} 4(4) (2024) S2R29, arXiv:2401.15786.
+\bibitem{HL23} J.~Huang and E.~Lehtonen, The associative-commutative spectrum of a binary operation, \emph{Discrete Math.} 346(10) (2023) 113535, arXiv:2202.11826.
 \end{thebibliography}
 
 \section*{Acknowledgements}

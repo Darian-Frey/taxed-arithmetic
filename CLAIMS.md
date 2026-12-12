@@ -250,11 +250,11 @@ Notation is defined in SPEC.md. Unless an entry says otherwise, Authors is: Shan
 **Domain:** Mathematical
 **Related:** C-017, C-025, THEOREMS.md Proposition 12
 
-**Statement.** For every n, labelled bracketings of x1, …, xn (variables in any order) that are not equivalent under swapping the two sides of a ⊕ give different functions on the positive integers. So there are exactly (2n − 3)!! different functions, one for each rooted binary tree with n labelled leaves.
+**Statement.** For every n, labelled bracketings of x1, …, xn (variables in any order, each used once) that are not equivalent under swapping the two sides of a ⊕ give different functions on the positive integers. So there are exactly (2n − 3)!! different functions, one for each rooted binary tree with n labelled leaves: the associative-commutative spectrum of ⊕ is (2n − 3)!!.
 
 **Falsification conditions.** Two non-equivalent labelled bracketings that agree on every input.
 
-**Current evidence.** Proved 2026-12-12 by hand (THEOREMS.md Proposition 12(a)); the three bracketings of 1, 2, 3 total 8, 10 and 7. Checked against slips by `tools/spectrum.py`: the proof's inputs separate every pair for n ≤ 6 (451,608 pairs), and random inputs separate all (2n − 3)!! classes for n ≤ 8 (135,135 at n = 8). Not yet refereed.
+**Current evidence.** Proved 2026-12-12 by hand (THEOREMS.md Proposition 12(a)); the three bracketings of 1, 2, 3 total 8, 10 and 7. Checked against slips by `tools/spectrum.py`: the proof's inputs separate every pair for n ≤ 6 (451,608 pairs), and random inputs separate all (2n − 3)!! classes for n ≤ 8 (135,135 at n = 8). Refereed 2026-12-12 (ninth review). In substance Theorem 4.3.1 of Huang and Lehtonen (Discrete Math. 2023); see C-025.
 
 **Reversal conditions.** Refuted if the falsification condition fires.
 
@@ -375,7 +375,7 @@ Notation is defined in SPEC.md. Unless an entry says otherwise, Authors is: Shan
 
 **Falsification conditions.** Two different bracketings, of any size, that give the same function.
 
-**Current evidence.** Proved 2026-12-12 by hand (THEOREMS.md Proposition 12(b)), with no computed step: two different bracketings are separated by putting 1, 2, 3 on three variables and distinct powers of 2 from 2⁴ up on the rest, and their values differ by exactly 1. Checked against slips by `tools/spectrum.py`: the proof's inputs separate every pair for n ≤ 8, and random inputs separate all bracketings for n ≤ 11. Not yet refereed. The argument is elementary and may be known in general (any non-associative operation with a neutral element); see Proposition 12, "Relation to known results".
+**Current evidence.** Proved 2026-12-12 by hand (THEOREMS.md Proposition 12(b)), with no computed step: two different bracketings are separated by putting 1, 2, 3 on three variables, in the order of their indices, and distinct powers of 2 from 2⁴ up on the rest, and their values differ by exactly 1. Checked against slips by `tools/spectrum.py`: the proof's inputs separate every pair for n ≤ 8, and random inputs separate all bracketings for n ≤ 11. Refereed 2026-12-12 (ninth review, `review/check_prop12.py`). Not new in substance: for commutative operations with a neutral element this is Theorem 4.3.1 of Huang and Lehtonen, Discrete Math. 346 (2023) 113535, which applies directly to ⊕ on the non-negative integers; the project's part is the stand-in for 0 on the positive integers (Lemma 12.1).
 
 **Reversal conditions.** Refuted if the falsification condition fires.
 
@@ -460,7 +460,7 @@ Notation is defined in SPEC.md. Unless an entry says otherwise, Authors is: Shan
 
 **Falsification conditions.** Any earlier publication doing so.
 
-**Current evidence.** Web searches; arXiv 1807.04623 and 1003.2081 read and excluded. MathSciNet and zbMATH not searched. Etherington's work not yet read.
+**Current evidence.** Web searches; arXiv 1807.04623 and 1003.2081 read and excluded. MathSciNet and zbMATH not searched. Etherington's work not yet read. The operation itself is still not found; but one result proved here about it, total non-associativity (Proposition 12), is a known general theorem about commutative operations with a neutral element (Huang and Lehtonen, Discrete Math. 2023; found by the ninth review, 2026-12-12).
 
 **Reversal conditions.** Withdrawn if prior art is found.
 
