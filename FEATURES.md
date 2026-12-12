@@ -110,7 +110,7 @@ The author and any AI partner working on the project; later, anyone who wants to
 ### F-022 Exact chain densities
 **Priority:** Should
 **Acceptance:**
-- `python3 tools/chain_density.py` computes the chain densities D and D_odd as exact intervals of width below 10^-58, in about 1 s, checks its recursion against a direct run of the chain for L <= 23, and prints "C-026 refuted"
+- `python3 tools/chain_density.py` computes the chain densities D and D_odd, and D_odd/D, as exact intervals of width about 6 × 10^-118, in about 1 s, checks its recursion against a direct run of the chain for L <= 23, and prints "C-026 refuted"
 - `taxed-rs/target/release/chaincount 38` counts the chain directly (positions of 2^j - 1), independent of the recursion, in about 2 minutes
 **Status:** Complete (2026-12-12)
 **Notes:** THEOREMS.md Proposition 11, C-040; in the quick tier of `run_checks.py`.
@@ -139,7 +139,7 @@ The author and any AI partner working on the project; later, anyone who wants to
 - `review/` contains code that imports nothing from `taxed.py` and counts carries column by column
 - It reproduces the base cases, the minima for n ≤ 8 and the unreachables
 **Status:** Complete (2026-12-02)
-**Notes:** Written by the reviewing agents. AV-002. Do not refactor it to share code with `taxed.py`. `check_prop5.py` (2026-12-03) checks Corollary 6 and C-031: `python3 review/check_prop5.py`, about 14 s. `check_prop7.py` (2026-12-03) checks Proposition 7: `python3 review/check_prop7.py`, about 9 s. `check_prop8.py` (2026-12-03) re-checks the certificate of Proposition 8 independently: `python3 review/check_prop8.py`, about 90 s. `check_cor9.py` (2026-12-03) re-checks Corollary 9: `python3 review/check_cor9.py`, about 8 s. `check_prop10.py` (2026-12-03) re-checks Proposition 10 and tests real pairs: `python3 review/check_prop10.py [CHMAX] [EXHAUSTIVE] [RANDOM]`, about 3 s by default.
+**Notes:** Written by the reviewing agents. AV-002. Do not refactor it to share code with `taxed.py`. `check_prop5.py` (2026-12-03) checks Corollary 6 and C-031: `python3 review/check_prop5.py`, about 14 s. `check_prop7.py` (2026-12-03) checks Proposition 7: `python3 review/check_prop7.py`, about 9 s. `check_prop8.py` (2026-12-03) re-checks the certificate of Proposition 8 independently: `python3 review/check_prop8.py`, about 90 s. `check_cor9.py` (2026-12-03) re-checks Corollary 9: `python3 review/check_cor9.py`, about 8 s. `check_prop10.py` (2026-12-03) re-checks Proposition 10 and tests real pairs: `python3 review/check_prop10.py [CHMAX] [EXHAUSTIVE] [RANDOM]`, about 3 s by default. `check_prop11.py` (2026-12-12) re-derives the chain densities and brute-forces Lemmas 11.1 and 11.2: `python3 review/check_prop11.py`, about 9 s. All are in the quick tier of `run_checks.py` except `check_prop8.py` (full tier).
 
 ### F-010 Test suite
 **Priority:** Should

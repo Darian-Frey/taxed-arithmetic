@@ -3,7 +3,7 @@
 > **Status:** Active
 > **Provenance:** Proofs written 2026-12-02; constructions machine-checked by `check_window.py`; revised the same day after an adversarial review
 > **Last reviewed:** 2026-12-12
-> **Why this status:** Two theorems, five propositions and four corollaries proved (Propositions 8, 10 and 11 and Corollary 9 computer-assisted), with the base cases 9 ≤ n ≤ 64 and the sets S(1) to S(8) by computation; Theorems 1–2 and Corollaries 3–4 reviewed adversarially on 2026-12-02, Proposition 5 and Corollary 6, Proposition 7, and Proposition 8, and Corollary 9, on 2026-12-03, and Proposition 10, on 2026-12-03; Proposition 11 (2026-12-12) not yet reviewed; no outside review
+> **Why this status:** Two theorems, five propositions and four corollaries proved (Propositions 8, 10 and 11 and Corollary 9 computer-assisted), with the base cases 9 ≤ n ≤ 64 and the sets S(1) to S(8) by computation; Theorems 1–2 and Corollaries 3–4 reviewed adversarially on 2026-12-02, Proposition 5 and Corollary 6, Proposition 7, and Proposition 8, and Corollary 9, on 2026-12-03, and Proposition 10, on 2026-12-03, and Proposition 11 on 2026-12-12; no outside review
 
 ## Definitions
 
@@ -223,9 +223,9 @@ Write τ(x) for the number of trailing 1 bits of x, and step(x) = x ⊕ 1 = x + 
     D     = 0.33725490219361495743356993362…,
     D_odd = 0.23333333333333333338754344195…,
 
-each known to about 60 decimal places by a finite exact computation;
+each known to more than 100 decimal places by a finite exact computation;
 
-(c) in particular D ≠ 86/255 (D is larger by 2.33 × 10⁻¹⁰, about 2⁻³²) and D_odd ≠ 7/30 (larger by 5.42 × 10⁻²⁰, about 2⁻⁶⁴), so C-026 is false in both parts. The share of odd terms, D_odd/D = 0.6918604646…, is not 119/172 = 0.6918604651… either.
+(c) in particular D ≠ 86/255 (D is larger by 2.328… × 10⁻¹⁰, about 2⁻³²) and D_odd ≠ 7/30 (larger by 5.42 × 10⁻²⁰, about 2⁻⁶⁴), so C-026 is false in both parts. The share of odd terms, D_odd/D = 0.6918604646…, is not 119/172 = 0.6918604651… either.
 
 **Lemma 11.1 (no skipping).** If L ≥ 1 and 0 ≤ y < 2^L − 1, then step(y) ≤ 2^L − 1. Hence every chain from s ≤ 2^L − 1 contains 2^L − 1.
 
@@ -245,19 +245,23 @@ Both sums have at most m(L) ≤ 2L − 1 terms, each 0 or 1, so |c(L)| ≤ 2L. D
 
     W(L)/2^L → W(1)/2 + Σ_{L≥1} c(L)/2^(L+1),
 
-and the tail from L = L₀ on is at most Σ_{L≥L₀} L/2^L = (L₀ + 1)/2^(L₀ − 1) in absolute value. For general x the same lemmas give N(x) = D·x + O((log x)²) (split x by its top bit and use Lemma 11.2 once per bit), and likewise for N_odd, so the limits along x = 2^L − 1 are the limits for all x.
+and the tail from L = L₀ on is at most Σ_{L≥L₀} L/2^L = (L₀ + 1)/2^(L₀ − 1) in absolute value. Call the limit D_w (D for w = 1, D_odd for odd w). Taking L₀ = L, |W(L) − D_w·2^L| ≤ 2^L(L + 1)/2^(L−1) = 2(L + 1).
 
-**The computation.** `tools/chain_density.py` computes c(L) exactly for every L < 200, with exact fractions, and so places D and D_odd in intervals of width below 10⁻⁵⁸. Both intervals lie strictly above 86/255 and 7/30 respectively. This proves (b) and (c). ∎
+*All x.* Let W(x) now also mean the w-sum over chain terms ≤ x. Take L ≥ 1 and 2^L − 1 ≤ x < 2^(L+1) − 1, and write x = 2^L + u with −1 ≤ u < 2^L − 1. By Lemma 11.2, W(x) = W(2^L − 1) + (w-sum of the terms ≤ u of the chain from L). That chain has at most m(L) ≤ 2L − 1 terms of its own below m(L), and from m(L) on it is the chain from 1; so its w-sum up to u differs from W(u) by at most 2L (including when u < m(L), since then W(u) ≤ u < 2L). With the bound above, |W(x) − D_w·x| ≤ |W(u) − D_w·u| + 2L + 2(L + 1). Repeating with u in place of x, once for each binary digit of x, gives |W(x) − D_w·x| ≤ Σ_{L ≤ log₂ x + 1} (4L + 2) + O(1) = O((log x)²). So W(x)/x → D_w for all x, not only along x = 2^L − 1.
 
-**Remark (a closed form).** Let T(L) = N(2^L − 1), the position of 2^L − 1 in the chain, with T(0) = 0, and Δ(i) = T(i + 1) − T(i) (so Δ = 1, 1, 2, 3, 6, 11, 22, 43, …). A refinement of Lemma 11.2 shows that the position at which the chain from x joins, counted back, is additive over the binary digits of x, and summing the recursion then gives
+**The computation.** `tools/chain_density.py` computes c(L) exactly for every L < 400, with exact fractions, and so places D and D_odd in intervals of width 6.2 × 10⁻¹¹⁸. These lie strictly above 86/255 and 7/30, and the interval they give for D_odd/D lies strictly below 119/172. This proves (b) and (c). ∎
+
+**Remark (a closed form; the proof is only sketched).** Let T(L) = N(2^L − 1), the position of 2^L − 1 in the chain, with T(0) = 0, and Δ(i) = T(i + 1) − T(i) (so Δ = 1, 1, 2, 3, 6, 11, 22, 43, …). A refinement of Lemma 11.2 shows that the position at which the chain from x joins, counted back, is additive over the binary digits of x, and summing the recursion then gives
 
     D = 1 − Σ_{i≥0} Δ(i)/(2^(2^i) + 1) = 1 − 1/3 − 1/5 − 2/17 − 3/257 − 6/65537 − 11/4294967297 − …,
 
-a series over the Fermat numbers 3, 5, 17, 257, 65537, … . This explains the near miss: 255 = 3 · 5 · 17, so fractions over 255 come from stopping the series early, and the first neglected term, 11/(2^32 + 1), is the 2.3 × 10⁻¹⁰. The script checks that the closed form agrees with the interval; the proof of (b) and (c) does not use it. Whether D is rational is not known.
+a series over the Fermat numbers 3, 5, 17, 257, 65537, … . The script checks that the closed form agrees with the interval; the proof of (b) and (c) does not use it. Its partial sums are 2/3, 7/15, 89/255, 22108/65535, …, so it does not by itself explain why 86/255 came so close. (An earlier version of this Remark said it did; that was wrong, as the seventh review pointed out.)
 
-**Computed parts (AV-003).** The values c(L) for L < 200 and the resulting intervals. Lemmas 11.1 and 11.2 and the recursion are proved by hand. As checks against slips, not part of the proof: the recursion's values T(L) agree with a direct run of the chain for L ≤ 23 (in the script), and with a separate direct count in Rust for L ≤ 40, which also shows N(2^L − 1) − 86(2^L − 1)/255 growing from about 12 at L = 32 to 270 at L = 40, as the recursion predicts.
+**Remark (the near miss; computed, not proved).** Computing D to within 2⁻¹¹⁸⁹ (`review/check_prop11.py`) gives D = 86/255 + 1/(2^32 − 1) + ε with 0 < ε, about 2⁻¹²⁸. In binary 86/255 = 0.01010110 01010110 … repeats the 8 digits 01010110, while D = 0.01010110 01010110 01010110 01010111 …: the same pattern, with one extra 1 in every block of 32 digits, at least for the first 128 digits. So the chain follows 86/255 extremely closely, and the extra 1/(2^32 − 1) per unit of x is what separates the counts, by about x/2^32. Likewise D_odd = 7/30 + 1/(2^64 − 1) + ε′ with ε′ > 0 much smaller still. Why these patterns appear is not explained, and whether D is rational is not known.
 
-In plain terms: the chain looked as if it hit exactly 86 numbers in every 255, and to 10^9 the count matched that to nine decimal places. But the chain has a self-similar structure: past each number of the form 2^L − 1 it repeats itself, shifted up by 2^L. That structure gives an exact formula for the density, and the formula differs from 86/255 in the tenth decimal place, at about 1 part in 2^32. The difference only shows in the counts beyond about 2^34 ≈ 17 billion, so no run to 10^9 could have seen it. The odd terms do the same thing at 1 part in 2^64.
+**Computed parts (AV-003).** The values c(L) for L < 400 and the resulting intervals. Lemmas 11.1 and 11.2 and the recursion are proved by hand. As checks against slips, not part of the proof: the recursion's values T(L) agree with a direct run of the chain for L ≤ 23 (in the script), and with a separate direct count in Rust for L ≤ 40, which also shows N(2^L − 1) − 86(2^L − 1)/255 growing from about 12 at L = 32 to 270 at L = 40, as the recursion predicts.
+
+In plain terms: the chain looked as if it hit exactly 86 numbers in every 255, and to 10^9 the count matched that to nine decimal places. But the chain has a self-similar structure: past each number of the form 2^L − 1 it repeats itself, shifted up by 2^L. That structure gives an exact recursion for the counts, and the density it gives differs from 86/255 in the tenth decimal place, by about 1 part in 2^32: written in binary, the true density is the repeating pattern of 86/255 with one extra 1 every 32 digits. At x = 10^9 that difference is worth about a quarter of a term, far smaller than the count's natural wobble of about 10, so no count alone could show it; it becomes clear only from about 2^36 ≈ 69 billion on. The odd terms do the same thing at 1 part in 2^64.
 
 ## The sets S(1) to S(8)
 
@@ -283,9 +287,9 @@ Corollaries 3 and 4 need these sets to be complete, not just each listed value t
 
 `tools/lower_bound.py` builds the bracketing behind Corollary 6 and evaluates it with a column-by-column carry counter shared with no other script. `review/check_prop5.py` checks the same bracketing, and the bound in C-031, with the reviewer's own code.
 
-The certificates of Propositions 8 and 10 are checked exactly by `tools/verify_potential.py` and `tools/verify_potential_flag.py`, and Corollary 9's by `tools/lambda_lower.py`. For Propositions 8 and 10 these checks are part of the proof (AV-003).
+The certificates of Propositions 8 and 10 are checked exactly by `tools/verify_potential.py` and `tools/verify_potential_flag.py`, and Corollary 9's by `tools/lambda_lower.py`. For Propositions 8 and 10 these checks are part of the proof (AV-003), as is `tools/chain_density.py` for Proposition 11.
 
-These checks guard against slips in the algebra. The proof does not depend on them, except for the base cases 9 ≤ n ≤ 64, which are computed.
+The checks above for Theorem 2 and Corollary 6 guard against slips in the algebra; those proofs do not depend on them, except for the base cases 9 ≤ n ≤ 64 of Theorem 2, which are computed. The computer-assisted results (Propositions 8, 10 and 11, Corollary 9) do depend on their scripts, as each one's "Computed parts" says.
 
 ## Review
 
@@ -340,11 +344,19 @@ A separate agent, given this document, SPEC.md, C-039 and the certificate, refer
 - Minor issues: README still quoted λ < 3.36843; the count of non-small pairs was 49,152 instead of 48,896; the tail sentence called the bound decreasing in c, when what decreases is its maximum on each range, and only from j = 4; h0(0) not marked as unused; the slip check had no adversarial pairs; "Why the flag helps" rested on an unsaved floating-point dual and was imprecise; "What did not help" overstated what the searches show. All repaired in this revision.
 - Independent confirmations: every case of Lemma 10.1 in exact arithmetic, with ch up to 8,191 and its own tail from 2^13, maximum E = 0; Φ(1) = 269/115, so λ ≤ 384/115; least Φ over large x is 151/23, at x = 128; 2.7 million real pairs, including adversarial families, satisfy the inequality; no n ≤ 30,000 breaks M(n) ≤ (384n − 269)/115. Its case handling is equivalent to the author's.
 
+### Seventh review, 2026-12-12
+
+A separate agent, given this document, SPEC.md, C-024, C-026 and C-040, refereed Proposition 11. It wrote its own exact checker before reading `tools/chain_density.py` or the Rust counter. Its code is `review/check_prop11.py`; it shares nothing with `tools/` or `taxed-rs/`.
+
+- Verdicts: Proposition 11 correct with gaps; the refutation of C-026 correct (it needs only the limit along x = 2^L − 1); C-040 correct with gaps; C-024's move to Supported justified.
+- One major issue: the Remark explained the near miss by "stopping the Fermat series early", which is false (the partial sums are 2/3, 7/15, 89/255, …, and the first neglected term is 2.56 × 10⁻⁹, not 2.3 × 10⁻¹⁰). Replaced by the computed description D = 86/255 + 1/(2^32 − 1) + ε, also in CLAIMS.md and ROADMAP.md.
+- Minor issues: interval width misstated (now 6.2 × 10⁻¹¹⁸ with L < 400); the step to all x only sketched (now written out); the gap 2.328… × 10⁻¹⁰ rounded up to 2.33 (AV-012); Machine checks did not list the script; the script did not check D_odd/D ≠ 119/172, used skippable asserts and rounded printing, and had an off-by-one in its docstring; C-024's false aside not flagged; two wordings overstated. All repaired in this revision.
+- Independent confirmations: Lemma 11.1 for all y < 2^20; m(s) ≤ 2s − 1 for all s < 2^16; Lemma 11.2 for L ≤ 20 by direct comparison; its own recursion against a direct run of the chain for L ≤ 26, and T(40) = 370,815,686,500, equal to the Rust count; D and D_odd to 70 places, equal to the author's; 86/255, 7/30 and 119/172 all excluded; max |c(L)|/L = 0.43 for L < 400.
+
 ## Not yet done
 
 - The value of λ. Proposition 10 shows λ ≤ 384/115 = 3.33913…, against the computed lower bound 3.3352798 (Corollary 9). Potentials of the same kind using the last 8 bits gave no improvement in an uncertified floating-point search, and the same held for Proposition 8's kind, which stopped at 64/19 = 3.36842…. Before that, Proposition 7 gave λ ≤ 4: M(n)/n is 3.33477 at n = 30,000 and rising only slowly (C-032). The best ratio of the dearest-halves recursion for n ≤ 30,000 is 98,443/29,519 = 3.33490…, at n = 29,519 (C-031).
 
-- Proposition 11 (added 2026-12-12) has not been reviewed; its computation is checked by one script, plus a direct count of the chain.
-- No review by a person or by an outside mathematician. All six reviewers above are the same kind of model as the author.
+- No review by a person or by an outside mathematician. All seven reviewers above are the same kind of model as the author.
 - An earlier version of this document said the base cases had been cross-checked "with separate code". That was wrong: the cross-check reused the same carry routine. The independent check is the one in `review/`.
 - `results.csv` for n > 300 and `witnesses.csv` have not been independently checked. Neither is used by the proofs.

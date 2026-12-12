@@ -237,11 +237,11 @@ Notation is defined in SPEC.md. Unless an entry says otherwise, Authors is: Shan
 **Domain:** Mathematical
 **Related:** C-024, C-026, THEOREMS.md Proposition 11, AV-003
 
-**Statement.** The chain contains 2^L − 1 for every L ≥ 1. The number of chain terms ≤ x is D·x + O((log x)²) and the number of odd ones is D_odd·x + O((log x)²), where D = 0.33725490219361495743356993362… and D_odd = 0.23333333333333333338754344195…, each known to about 60 decimal places. In particular D ≠ 86/255 and D_odd ≠ 7/30.
+**Statement.** The chain contains 2^L − 1 for every L ≥ 1. The number of chain terms ≤ x is D·x + O((log x)²) and the number of odd ones is D_odd·x + O((log x)²), where D = 0.33725490219361495743356993362… and D_odd = 0.23333333333333333338754344195…, each known to more than 100 decimal places. In particular D ≠ 86/255, D_odd ≠ 7/30 and D_odd/D ≠ 119/172.
 
 **Falsification conditions.** An error in Lemma 11.1, Lemma 11.2 or the recursion; `tools/chain_density.py` failing; a direct count of the chain disagreeing with the recursion.
 
-**Current evidence.** Proved 2026-12-12 with a finite exact computation (THEOREMS.md Proposition 11). The recursion agrees with a direct run of the chain for L ≤ 23 in the script, and with a separate direct count in Rust (`taxed-rs/src/bin/chaincount.rs`) for L ≤ 40. A closed form, D = 1 − Σ Δ(i)/(2^(2^i) + 1) over the Fermat numbers, agrees to 60 places; its proof is only sketched. Whether D is rational is not known. Not yet reviewed.
+**Current evidence.** Proved 2026-12-12 with a finite exact computation (THEOREMS.md Proposition 11). The recursion agrees with a direct run of the chain for L ≤ 23 in the script, and with a separate direct count in Rust (`taxed-rs/src/bin/chaincount.rs`) for L ≤ 40. A closed form, D = 1 − Σ Δ(i)/(2^(2^i) + 1) over the Fermat numbers, agrees with the interval; its proof is only sketched. Computed, not proved: D = 86/255 + 1/(2^32 − 1) + ε with ε about 2⁻¹²⁸, and D_odd = 7/30 + 1/(2^64 − 1) + a much smaller ε′. Whether D is rational is not known. Refereed 2026-12-12 (THEOREMS.md, Seventh review): correct after repairs, with an independent exact checker, `review/check_prop11.py`.
 
 **Reversal conditions.** Refuted if a falsification condition fires.
 
@@ -392,7 +392,7 @@ Notation is defined in SPEC.md. Unless an entry says otherwise, Authors is: Shan
 
 **Falsification conditions.** Longer runs in which either quantity fails to settle, or settles away from the stated value. For 9/13: more digits that disagree with 0.692307….
 
-**Current evidence.** `chain.py` to 10^9 (337,254,909 terms), 2026-12-03: density 0.3372549, odd fraction 0.6918605, both unchanged in the 7th digit from 10^7 to 10^9. The two approximate values stand. The 9/13 guess is ruled out: 9/13 = 0.6923077 disagrees in the 4th digit. The exact values conjectured in C-026 (86/255 and 119/172) were refuted on 2026-12-12; the true values are given to 60 places in C-040, and both limits exist (proved there). So the statement is proved, apart from its aside "may be 9/13", which was already ruled out; Supported from 2026-12-12.
+**Current evidence.** `chain.py` to 10^9 (337,254,909 terms), 2026-12-03: density 0.3372549, odd fraction 0.6918605, both unchanged in the 7th digit from 10^7 to 10^9. The two approximate values stand. The 9/13 guess is ruled out: 9/13 = 0.6923077 disagrees in the 4th digit. The exact values conjectured in C-026 (86/255 and 119/172) were refuted on 2026-12-12; the true values are given to more than 100 places in C-040, and both limits exist (proved there). Supported from 2026-12-12 for the two limits only: the aside "The second may be 9/13" in the Statement is refuted (the odd share is 0.6918604646…, not 9/13 = 0.6923076…), and is kept only because statements are not edited.
 
 **Reversal conditions.** Refuted if a falsification condition fires.
 
@@ -464,7 +464,7 @@ Notation is defined in SPEC.md. Unless an entry says otherwise, Authors is: Shan
 
 **Current evidence.** `chain.py` to 10^9, 2026-12-03, and a check of the differences at checkpoints up to 10^8: both stay below 10 throughout, while x grows by a factor of 10^5. The denominator 255 = 2^8 − 1 suggests a cycle in the low 8 binary digits, which would give a proof (ROADMAP Phase 3, "Explain the two chain constants"). Pattern only, so Proposed (AV-001).
 
-**Refutation.** Proved false, 2026-12-12 (THEOREMS.md Proposition 11): the chain repeats itself, shifted by 2^L, above each 2^L − 1, which gives an exact recursion for the counts. The density is D = 0.33725490219361…, larger than 86/255 by 2.33 × 10⁻¹⁰ (about 2⁻³²), and the odd density is larger than 7/30 by 5.42 × 10⁻²⁰ (about 2⁻⁶⁴); so terms − 86x/255 grows in proportion to x. It stays near 10 up to x = 2^32, which is why the runs to 10^9 matched to nine decimal places, and a direct count shows it reaching about 270 at x = 2^40. The values with denominators 255 = 3·5·17 and 30 come from stopping a series over the Fermat numbers early. Replaced by C-040.
+**Refutation.** Proved false, 2026-12-12 (THEOREMS.md Proposition 11): the chain repeats itself, shifted by 2^L, above each 2^L − 1, which gives an exact recursion for the counts. The density is D = 0.33725490219361…, larger than 86/255 by 2.328… × 10⁻¹⁰ (about 2⁻³²), and the odd density is larger than 7/30 by 5.42 × 10⁻²⁰ (about 2⁻⁶⁴); so terms − 86x/255 grows in proportion to x. It stays near 10 up to x = 2^32 and becomes clear only from about 2^36, which is why the runs to 10^9 matched to nine decimal places; a direct count shows it reaching 270 at x = 2^40. Why it came so close (computed, not proved): D = 86/255 + 1/(2^32 − 1) + ε with ε about 2⁻¹²⁸, so in binary D is the 8-digit repeating pattern of 86/255 with one extra 1 in every 32 digits; and D_odd = 7/30 + 1/(2^64 − 1) + ε′ with ε′ much smaller. Replaced by C-040.
 
 ### C-006 S(n) is a full interval for n ≥ 24
 **Status:** Refuted (2026-12-02)

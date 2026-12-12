@@ -293,3 +293,23 @@ No Tier 1 document is exempted.
 - The "dearest trees" question becomes: which bracketing shapes have the best ratio?
 
 **Reversal conditions.** None; the refutation is a proof.
+
+### D-015 C-026 refuted; the chain constants are exact but not 86/255
+**Decided:** 2026-12-12
+**Recorded:** 2026-12-12
+**Status:** Accepted
+**Related:** C-024, C-026, C-040, ROADMAP Phase 3, AV-001
+
+**Context.** ROADMAP's first next action was to prove C-026 (chain density exactly 86/255, odd terms 7x/30), expected to follow from a cycle in the last 8 binary digits. The chain turned out to be self-similar instead, and its exact densities differ from both values (Proposition 11, refereed in the seventh review).
+
+**Options.**
+- **A. Keep 86/255 as "the" constant, as an approximation.** Rejected: it is false, and the error grows in proportion to x.
+- **B. Refute C-026 and state the true constants.** Chosen.
+
+**Decision.** Option B. C-026 refuted; C-040 states the densities to more than 100 places; C-024 (the limits exist) becomes Supported. "Explain the chain constants" in ROADMAP Phase 3 is done, with a new open question: is D rational, and why is D = 86/255 + 1/(2^32 − 1) + (about 2⁻¹²⁸)?
+
+**Consequences.**
+- AV-001 gains its strongest example: nine matching decimal places were not evidence of exactness.
+- Exact-looking constants from data elsewhere in the project (for example λ ≈ 3.3353) should be treated with the same caution.
+
+**Reversal conditions.** None; the refutation is a proof.
