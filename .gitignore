@@ -4,3 +4,6 @@ data/witnesses.csv
 *.tmp
 target/
 data/potential_k*.json
+note/*.aux
+note/*.log
+note/*.out

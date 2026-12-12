@@ -3,7 +3,7 @@
 > **Status:** Active
 > **Provenance:** Shane Hartley with Claude; invented in conversation 2026-11-30; extended 2026-12-02; restructured 2026-12-03 when the claims register moved to CLAIMS.md (D-010)
 > **Last reviewed:** 2026-12-12
-> **Why this status:** Phases 0 and 1 essentially done; Phase 2 has its main result (3.3352798 ≤ λ < 3.33914, refereed) with some items open; Phase 3 started in places; Phases 4 and 5 not started
+> **Why this status:** Phases 0 and 1 essentially done; Phase 2 has its main result (3.3352798 ≤ λ < 3.33914, refereed) with some items open; Phase 3 started in places; Phase 4 not started; Phase 5 started (the short note)
 
 ## 1. What it is
 
@@ -137,8 +137,8 @@ Each of these changes one rule. Do them only after Phase 1, so there is somethin
   - Known wrinkle for both: numbers like 1/2 have two binary forms, 0.1 and 0.0111…, which can give different carries. A convention is needed.
 
 ### Phase 5 — Uses and write-up
-**Status:** Not started
-**Features delivered:** F-012
+**Status:** In progress
+**Features delivered:** F-023 (the short note); F-012 not started
 
 - Test the cost-model reading: does the cheapest bracketing say anything true about the cheapest order in which to add numbers in hardware?
 - Compare with floating-point summation order as another commutative, non-associative system.
@@ -150,7 +150,7 @@ Each of these changes one rule. Do them only after Phase 1, so there is somethin
   - Later, as the variations land: a base selector, the proportional-tax mode, negatives, and the tax rate for fractions.
   - Platform undecided. A single web page would make it easy to share alongside the write-up.
 - Submit any new sequences to the OEIS.
-- Write a short note: definition, the theorems from Phase 1, the open problems from Phases 2 and 3.
+- ~~Write a short note: definition, the theorems from Phase 1, the open problems from Phases 2 and 3.~~ Done 2026-12-12: `note/taxed.pdf` (F-023), covering everything proved.
 
 ## 4. Risks
 
@@ -168,7 +168,7 @@ The canonical list of failure modes is [ATTACK_VECTORS.md](ATTACK_VECTORS.md). T
 Updated 2026-12-03. Phase 2's main question is answered as far as current methods reach: 3.3352798 ≤ λ < 3.33914 (Propositions 5 to 10 and Corollary 9, all refereed); narrowing it further needs a new kind of argument (THEOREMS.md Proposition 10, "What did not help").
 
 1. ~~Prove the chain constants 86/255 and 119/172 (C-026)~~: done 2026-12-12, and they are false. The chain is self-similar above each 2^L − 1, which gives the exact densities (Proposition 11, C-040): they exceed 86/255 by about 2⁻³² and 7/30 by about 2⁻⁶⁴. Proposition 11 refereed 2026-12-12 (seventh review).
-2. Write the short note (Phase 5) and put it, with `THEOREMS.md`, in front of a person or a different model for review (AV-004). Every review so far has been by the same kind of model as the author.
+2. ~~Write the short note (Phase 5)~~ (done 2026-12-12, `note/taxed.pdf`, F-023) and put it, with `THEOREMS.md`, in front of a person or a different model for review (AV-004). Every review so far has been by the same kind of model as the author.
 3. By hand, by the author: read Etherington on commutative non-associative arithmetic, and submit the max, chain and size sequences to the OEIS (automated searches and submissions are blocked).
 
 Done from the previous list (2026-12-03): Phase 2 started and its three named problems handled (10/3 refuted, the n = 88 exception shown to recur, λ bounded); five further adversarial reviews.

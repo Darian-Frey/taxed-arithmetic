@@ -1,6 +1,6 @@
 > **Status:** Active
 > **Provenance:** Shane Hartley (direction, review, repository); Claude (definitions, proofs, code and documents, from 2026-11-30); Claude subagent (adversarial review of THEOREMS.md, 2026-12-02)
-> **Last reviewed:** 2026-12-03
+> **Last reviewed:** 2026-12-12
 > **Why this status:** Definition fixed, first theorems proved and refereed once, computed to n = 30,000. Phase 2 (the dearest totals) in progress; the 10/3 conjecture refuted.
 
 # Taxed Arithmetic
@@ -20,6 +20,8 @@ Headline results so far (see [CLAIMS.md](CLAIMS.md) and [THEOREMS.md](THEOREMS.m
 - All bracketings of up to 9 variables give different functions, so ⊕ is as non-associative as an operation can be, at least that far.
 - The dearest total of n ones, divided by n, tends to a limit λ with 3.33527 < λ < 3.33914 (λ ≤ 384/115). It was conjectured to be exactly 10/3, which is now ruled out. Every total of n ones is at most 4n − 3.
 - None of the associated integer sequences was in the OEIS on 2026-12-02.
+
+A self-contained 8-page write-up of every proved result is in [note/taxed.pdf](note/taxed.pdf) (source `note/taxed.tex`).
 
 ## Quick start
 

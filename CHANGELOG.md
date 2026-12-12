@@ -5,6 +5,7 @@ Format follows [Keep a Changelog](https://keepachangelog.com). No versions relea
 ## [Unreleased]
 
 ### Added
+- 2026-12-12: F-023 `note/taxed.tex` and `note/taxed.pdf`, an 8-page note with every proved result, the open problems and a table of the computed steps. ROADMAP Phase 5 started.
 - 2026-12-12: THEOREMS.md Proposition 11: the chain is self-similar above each 2^L − 1, giving its exact densities, D = 0.33725490219361… and D_odd = 0.23333333333333333338754…; C-026 (86/255 and 7/30) refuted. Claim C-040; C-024 now Supported. F-022: `tools/chain_density.py` (in `run_checks.py`) and `taxed-rs/src/bin/chaincount.rs`. AV-001 history updated.
 - 2026-11-30: definition of taxed addition and first brute force to n = 40 (C-001 to C-010).
 - 2026-12-02: F-001, F-002, F-003 `taxed.py` with witnesses, `results.csv` and `witnesses.csv` to n = 300.
