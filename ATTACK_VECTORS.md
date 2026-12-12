@@ -11,8 +11,8 @@ Severity: Critical (must hold) | Major (regression on release blocks) | Minor (t
 **Description.** A pattern that holds for every n computed so far is stated as true for all n. This has already produced three false claims and two missed exceptions.
 **Detection.** Manual review: any claim not proved or exhaustively computed must have Status Proposed in CLAIMS.md and state its tested range. Before a write-up, rerun every Proposed claim at the largest n available.
 **Related decisions.** D-010.
-**Related claims.** C-006, C-007, C-008, C-013 (refuted); C-004; C-014, C-015, C-024, C-025, C-026, C-027.
-**History.** C-006 to C-008 were stated from n ≤ 40 and refuted at n ≤ 300 on 2026-12-02. See BUG-001, BUG-002. C-013 (constant 5) stated from n ≤ 300 and refuted at n = 313 on 2026-12-03.
+**Related claims.** C-006, C-007, C-008, C-013, C-014, C-026 (refuted); C-004; C-015, C-024, C-025, C-027.
+**History.** C-006 to C-008 were stated from n ≤ 40 and refuted at n ≤ 300 on 2026-12-02. See BUG-001, BUG-002. C-013 (constant 5) stated from n ≤ 300 and refuted at n = 313 on 2026-12-03. C-026 (chain density exactly 86/255, odd terms 7x/30) matched the data to 10^9 to nine decimal places, with the error staying near 10 up to 2^32, and was still false: the true values differ by about 2⁻³² and 2⁻⁶⁴, and the error grows in proportion to x from about 2^34 on (refuted by proof 2026-12-12, Proposition 11). Agreement to many digits is not evidence of exactness when the structure is self-similar.
 
 ### AV-011 A lower bound read as an exact value
 **Severity:** Major

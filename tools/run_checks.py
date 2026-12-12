@@ -29,6 +29,7 @@ CHECKS = [
     ("tools/lambda_lower.py", r"lambda >= 3\.335279834", "quick", False),
     ("tools/primes_test.py", None, "quick", False),
     ("tools/chain.py 1e7", r"0\.3372554", "quick", False),
+    ("tools/chain_density.py", r"C-026 refuted", "quick", False),
     ("review/brute.py", None, "quick", False),
     ("review/check_prop5.py", r"3\.33490 <= best: True", "quick", False),
     ("review/check_prop7.py", r"all steps OK", "quick", False),

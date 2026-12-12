@@ -107,6 +107,14 @@ The author and any AI partner working on the project; later, anyone who wants to
 
 ### Verification
 
+### F-022 Exact chain densities
+**Priority:** Should
+**Acceptance:**
+- `python3 tools/chain_density.py` computes the chain densities D and D_odd as exact intervals of width below 10^-58, in about 1 s, checks its recursion against a direct run of the chain for L <= 23, and prints "C-026 refuted"
+- `taxed-rs/target/release/chaincount 38` counts the chain directly (positions of 2^j - 1), independent of the recursion, in about 2 minutes
+**Status:** Complete (2026-12-12)
+**Notes:** THEOREMS.md Proposition 11, C-040; in the quick tier of `run_checks.py`.
+
 ### F-021 Parallel check runner
 **Priority:** Should
 **Acceptance:**

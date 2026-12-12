@@ -232,6 +232,19 @@ Notation is defined in SPEC.md. Unless an entry says otherwise, Authors is: Shan
 
 **Reversal conditions.** Refuted if a falsification condition fires.
 
+### C-040 The chain densities
+**Status:** Supported
+**Domain:** Mathematical
+**Related:** C-024, C-026, THEOREMS.md Proposition 11, AV-003
+
+**Statement.** The chain contains 2^L − 1 for every L ≥ 1. The number of chain terms ≤ x is D·x + O((log x)²) and the number of odd ones is D_odd·x + O((log x)²), where D = 0.33725490219361495743356993362… and D_odd = 0.23333333333333333338754344195…, each known to about 60 decimal places. In particular D ≠ 86/255 and D_odd ≠ 7/30.
+
+**Falsification conditions.** An error in Lemma 11.1, Lemma 11.2 or the recursion; `tools/chain_density.py` failing; a direct count of the chain disagreeing with the recursion.
+
+**Current evidence.** Proved 2026-12-12 with a finite exact computation (THEOREMS.md Proposition 11). The recursion agrees with a direct run of the chain for L ≤ 23 in the script, and with a separate direct count in Rust (`taxed-rs/src/bin/chaincount.rs`) for L ≤ 40. A closed form, D = 1 − Σ Δ(i)/(2^(2^i) + 1) over the Fermat numbers, agrees to 60 places; its proof is only sketched. Whether D is rational is not known. Not yet reviewed.
+
+**Reversal conditions.** Refuted if a falsification condition fires.
+
 ### C-033 Size of S(n) follows the dearest ratio
 **Status:** Proposed
 **Domain:** Mathematical
@@ -371,30 +384,17 @@ Notation is defined in SPEC.md. Unless an entry says otherwise, Authors is: Shan
 ### The chain and the primes
 
 ### C-024 Chain constants
-**Status:** Proposed
+**Status:** Supported
 **Domain:** Mathematical
-**Related:** C-009, C-022, C-026, IMP-003, F-009
+**Related:** C-009, C-022, C-026, C-040, IMP-003, F-009
 
 **Statement.** The chain has a density, about 0.3373 (so chain(n) grows like 2.965n), and the proportion of odd terms tends to a limit, about 0.692. The second may be 9/13.
 
 **Falsification conditions.** Longer runs in which either quantity fails to settle, or settles away from the stated value. For 9/13: more digits that disagree with 0.692307….
 
-**Current evidence.** `chain.py` to 10^9 (337,254,909 terms), 2026-12-03: density 0.3372549, odd fraction 0.6918605, both unchanged in the 7th digit from 10^7 to 10^9. The two approximate values stand. The 9/13 guess is ruled out: 9/13 = 0.6923077 disagrees in the 4th digit. The exact values are now conjectured in C-026.
+**Current evidence.** `chain.py` to 10^9 (337,254,909 terms), 2026-12-03: density 0.3372549, odd fraction 0.6918605, both unchanged in the 7th digit from 10^7 to 10^9. The two approximate values stand. The 9/13 guess is ruled out: 9/13 = 0.6923077 disagrees in the 4th digit. The exact values conjectured in C-026 (86/255 and 119/172) were refuted on 2026-12-12; the true values are given to 60 places in C-040, and both limits exist (proved there). So the statement is proved, apart from its aside "may be 9/13", which was already ruled out; Supported from 2026-12-12.
 
 **Reversal conditions.** Refuted if a falsification condition fires.
-
-### C-026 Exact chain constants
-**Status:** Proposed
-**Domain:** Mathematical
-**Related:** C-024, F-009
-
-**Statement.** The number of chain terms up to x is 86x/255 + O(log x), and the number of odd chain terms up to x is 7x/30 + O(log x). So the chain has density exactly 86/255 = 0.337254…, chain(n) grows like (255/86)n = 2.9651…n, and the proportion of odd terms tends to exactly 119/172 = 0.691860….
-
-**Falsification conditions.** The differences (terms − 86x/255) or (odd terms − 7x/30) growing faster than a constant times log x in a longer run, or a proof of different limits.
-
-**Current evidence.** `chain.py` to 10^9, 2026-12-03, and a check of the differences at checkpoints up to 10^8: both stay below 10 throughout, while x grows by a factor of 10^5. The denominator 255 = 2^8 − 1 suggests a cycle in the low 8 binary digits, which would give a proof (ROADMAP Phase 3, "Explain the two chain constants"). Pattern only, so Proposed (AV-001).
-
-**Reversal conditions.** Refuted if a falsification condition fires; Supported if proved.
 
 ### C-022 The chain is blind to primes apart from parity
 **Status:** Proposed
@@ -452,6 +452,19 @@ Notation is defined in SPEC.md. Unless an entry says otherwise, Authors is: Shan
 **Reversal conditions.** Withdrawn if prior art is found.
 
 ## Withdrawn / refuted claims
+
+### C-026 Exact chain constants
+**Status:** Refuted (2026-12-12)
+**Domain:** Mathematical
+**Related:** C-024, C-040, F-009, AV-001
+
+**Statement.** The number of chain terms up to x is 86x/255 + O(log x), and the number of odd chain terms up to x is 7x/30 + O(log x). So the chain has density exactly 86/255 = 0.337254…, chain(n) grows like (255/86)n = 2.9651…n, and the proportion of odd terms tends to exactly 119/172 = 0.691860….
+
+**Falsification conditions.** The differences (terms − 86x/255) or (odd terms − 7x/30) growing faster than a constant times log x in a longer run, or a proof of different limits.
+
+**Current evidence.** `chain.py` to 10^9, 2026-12-03, and a check of the differences at checkpoints up to 10^8: both stay below 10 throughout, while x grows by a factor of 10^5. The denominator 255 = 2^8 − 1 suggests a cycle in the low 8 binary digits, which would give a proof (ROADMAP Phase 3, "Explain the two chain constants"). Pattern only, so Proposed (AV-001).
+
+**Refutation.** Proved false, 2026-12-12 (THEOREMS.md Proposition 11): the chain repeats itself, shifted by 2^L, above each 2^L − 1, which gives an exact recursion for the counts. The density is D = 0.33725490219361…, larger than 86/255 by 2.33 × 10⁻¹⁰ (about 2⁻³²), and the odd density is larger than 7/30 by 5.42 × 10⁻²⁰ (about 2⁻⁶⁴); so terms − 86x/255 grows in proportion to x. It stays near 10 up to x = 2^32, which is why the runs to 10^9 matched to nine decimal places, and a direct count shows it reaching about 270 at x = 2^40. The values with denominators 255 = 3·5·17 and 30 come from stopping a series over the Fermat numbers early. Replaced by C-040.
 
 ### C-006 S(n) is a full interval for n ≥ 24
 **Status:** Refuted (2026-12-02)

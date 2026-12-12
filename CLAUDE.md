@@ -6,8 +6,8 @@ Taxed arithmetic: the operation a ⊕ b = a + b + (binary carries), and the sets
 
 ## Current state
 
-- `THEOREMS.md`: Theorems 1 and 2, Corollaries 3 and 4 (refereed once by an AI reviewer); Proposition 5 and Corollary 6, added 2026-12-03, refereed once by an AI reviewer the same day (`review/check_prop5.py`); Proposition 7 (λ ≤ 4), added and refereed 2026-12-03 (`review/check_prop7.py`); Proposition 8 (λ ≤ 64/19, computer-assisted), added and refereed 2026-12-03 (`review/check_prop8.py`); Proposition 10 (λ ≤ 384/115, computer-assisted), added and refereed 2026-12-03 (`review/check_prop10.py`). One open cosmetic bug (BUG-007).
-- `CLAIMS.md`: 39 claims: 22 Supported, 10 Proposed, 7 Refuted.
+- `THEOREMS.md`: Theorems 1 and 2, Corollaries 3 and 4 (refereed once by an AI reviewer); Proposition 5 and Corollary 6, added 2026-12-03, refereed once by an AI reviewer the same day (`review/check_prop5.py`); Proposition 7 (λ ≤ 4), added and refereed 2026-12-03 (`review/check_prop7.py`); Proposition 8 (λ ≤ 64/19, computer-assisted), added and refereed 2026-12-03 (`review/check_prop8.py`); Proposition 10 (λ ≤ 384/115, computer-assisted), added and refereed 2026-12-03 (`review/check_prop10.py`); Proposition 11 (the chain densities, refuting C-026), added 2026-12-12, not yet reviewed. One open cosmetic bug (BUG-007).
+- `CLAIMS.md`: 40 claims: 24 Supported, 8 Proposed, 8 Refuted.
 - Layout: Python scripts in `tools/`, data in `data/`, Rust core in `taxed-rs/`, documents at the top level. Scripts find `data/` from their own location.
 - `tools/taxed.py`: works, base 2 only. `data/results.csv` covers n ≤ 30,000 (from `taxed-rs`, 39 s) and is committed. `witnesses.csv` is not committed (D-012): regenerate it with the `taxed-rs` line below.
 - `taxed-rs/`: Rust core, byte-identical output to `taxed.py`, n = 1,000 in 0.2 s (F-016, D-013). Use it for anything beyond n = 300; `taxed.py` stays as the reference and for `show`.
@@ -37,7 +37,7 @@ Then λ ≥ 3.3352798 (Corollary 9, C-038), so 3.3352798 ≤ λ ≤ 64/19 < 3.36
 
 Then λ ≤ 384/115 = 3.33913… (Proposition 10, C-039; refereed): the same kind of potential, also told whether x < 2^k, so small + small additions are exact. Found by constraint generation (`tools/potential_cut.py` with the Rust oracle `cutgen`), checked exactly by `tools/verify_potential_flag.py`. So 3.3352798 ≤ λ ≤ 384/115 < 3.33914.
 
-Open next: narrow 3.3352798 ≤ λ ≤ 384/115. Tried and failed to beat 384/115 (2026-12-03, floating point): k = 8, a bit-length term, exact prices below 2^15 from the data, a trailing-ones counter on the high part (`tools/experiments/`). The LP dual cheats on the timing of carries in the high part, which behaves as a counter; a further gain needs a new kind of argument (THEOREMS.md Proposition 10, "What did not help"). Prove C-026 from the low 8 bits of the chain. Explain the exceptions and the doubling pattern in hole depths (C-027, C-035). Independent check of the data beyond n = 300 (AV-002).
+Open next: narrow 3.3352798 ≤ λ ≤ 384/115. Tried and failed to beat 384/115 (2026-12-03, floating point): k = 8, a bit-length term, exact prices below 2^15 from the data, a trailing-ones counter on the high part (`tools/experiments/`). The LP dual cheats on the timing of carries in the high part, which behaves as a counter; a further gain needs a new kind of argument (THEOREMS.md Proposition 10, "What did not help"). C-026 (chain density 86/255) refuted 2026-12-12 by Proposition 11 (C-040): the chain is self-similar above each 2^L − 1, the densities are Fermat-number series, and they differ from 86/255 and 7/30 by about 2⁻³² and 2⁻⁶⁴; get it reviewed (`tools/chain_density.py`, `taxed-rs/src/bin/chaincount.rs`). Explain the exceptions and the doubling pattern in hole depths (C-027, C-035). Independent check of the data beyond n = 300 (AV-002).
 
 ## Invariants
 

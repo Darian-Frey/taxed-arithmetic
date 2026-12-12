@@ -2,7 +2,7 @@
 
 > **Status:** Active
 > **Provenance:** Shane Hartley with Claude; invented in conversation 2026-11-30; extended 2026-12-02; restructured 2026-12-03 when the claims register moved to CLAIMS.md (D-010)
-> **Last reviewed:** 2026-12-03
+> **Last reviewed:** 2026-12-12
 > **Why this status:** Phases 0 and 1 essentially done; Phase 2 has its main result (3.3352798 ≤ λ < 3.33914, refereed) with some items open; Phase 3 started in places; Phases 4 and 5 not started
 
 ## 1. What it is
@@ -21,10 +21,10 @@ The register of claims, with status, evidence and falsification conditions, is i
 
 In brief, as of 2026-12-03:
 
-- **Proved:** the minimum (C-004), the bottom window (C-012), the five unreachables (C-005), the dearest ratio has a limit above 10/3 (C-031), and that limit is between 3.3352798 and 384/115 = 3.33913… (C-036 to C-039).
+- **Proved:** the minimum (C-004), the bottom window (C-012), the five unreachables (C-005), the dearest ratio has a limit above 10/3 (C-031), and that limit is between 3.3352798 and 384/115 = 3.33913… (C-036 to C-039); the chain densities, exactly to 60 places, which refutes 86/255 (C-024, C-040).
 - **Established by computation:** non-associativity up to 9 variables (C-017), the n = 88 exception (C-016), absence from the OEIS (C-011).
-- **Open conjectures:** holes within a bounded distance of the top (C-027), the limit λ about 3.335 (C-032), size of S(n) about (λ − 2)n (C-033), complexity the inverse of the dearest total (C-034), total non-associativity (C-025), the chain constants exactly 86/255 and 119/172 (C-024, C-026).
-- **Refuted:** C-006, C-007, C-008, C-013, C-014, C-015, C-030.
+- **Open conjectures:** holes within a bounded distance of the top (C-027), the limit λ about 3.335 (C-032), size of S(n) about (λ − 2)n (C-033), complexity the inverse of the dearest total (C-034), total non-associativity (C-025), whether the chain density is rational (C-040).
+- **Refuted:** C-006, C-007, C-008, C-013, C-014, C-015, C-026, C-030.
 - **Phase 2, 2026-12-03:** computed to n = 1,000 in Python, then to n = 30,000 with `taxed-rs`. The dearest ratio tends to a limit above 10/3 (C-031, proved), refuting C-014 and with it C-015 and C-030. 110 dearest-tree exceptions up to 30,000 (C-035).
 
 ## 3. Phases
@@ -90,7 +90,7 @@ Goal: understand ⊕ as an algebraic object, beyond sums of ones.
   - Does the chain 1, 3, 6, 7, 11, 14, 15, … hit primes more or less often than a random sequence of the same density would? First look done (C-022): no, once parity is allowed for.
   - Does a ⊕ b land on primes more or less often than a + b does? First look done (C-023): no.
   - **Prime distribution.** Added 2026-12-02. Remaining tests: primes in residue classes mod 3, 4, 8 and 16 along the chain, since tax depends on low binary digits and a bias mod 8 would not show up in a parity check; gaps between consecutive primes on the chain; and the count of primes in S(n), expected to be dull because S(n) is nearly a full interval.
-  - Explain the two chain constants in C-024. The chain is a deterministic walk driven by trailing 1 bits, so both should come out of a small Markov chain on the low bits.
+  - Explain the two chain constants in C-024. Done 2026-12-12 (Proposition 11, C-040), but not by a finite cycle on the low bits: the chain is self-similar, and the constants are series over the Fermat numbers. C-026's exact values were refuted. Open: is D rational?
   - Two of the five unreachables (2 and 5) are prime. Presumed chance; note it and move on unless the base-p versions show a pattern.
 - **Other number sets.** Added 2026-12-02. Run the same three tests as for primes (cost to build from 1s, hit rate of the chain, hit rate of a ⊕ b against a + b) on each of these, and report them side by side with the primes so that anything unusual stands out against a baseline:
   - Squares and cubes, and perfect powers generally.
@@ -167,7 +167,7 @@ The canonical list of failure modes is [ATTACK_VECTORS.md](ATTACK_VECTORS.md). T
 
 Updated 2026-12-03. Phase 2's main question is answered as far as current methods reach: 3.3352798 ≤ λ < 3.33914 (Propositions 5 to 10 and Corollary 9, all refereed); narrowing it further needs a new kind of argument (THEOREMS.md Proposition 10, "What did not help").
 
-1. Prove the chain constants 86/255 and 119/172 (C-026, Phase 3), probably from a cycle in the last 8 binary digits of the chain.
+1. ~~Prove the chain constants 86/255 and 119/172 (C-026)~~: done 2026-12-12, and they are false. The chain is self-similar above each 2^L − 1, which gives the exact densities (Proposition 11, C-040): they exceed 86/255 by about 2⁻³² and 7/30 by about 2⁻⁶⁴. Next in its place: get Proposition 11 reviewed.
 2. Write the short note (Phase 5) and put it, with `THEOREMS.md`, in front of a person or a different model for review (AV-004). Every review so far has been by the same kind of model as the author.
 3. By hand, by the author: read Etherington on commutative non-associative arithmetic, and submit the max, chain and size sequences to the OEIS (automated searches and submissions are blocked).
 
