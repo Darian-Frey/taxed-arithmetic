@@ -84,7 +84,7 @@ Goal: understand ⊕ as an algebraic object, beyond sums of ones.
 - **Taxed complexity.** For each integer m, the fewest 1s needed to build it. This is the analogue of integer complexity and gives a new integer sequence. First look done 2026-12-03 (`complexity.py`, C-029, C-030): it is the inverse of the dearest total M(n), plus 1 when m falls in a hole, so it brings little new beyond Phase 2. Not yet searched in the OEIS.
 - **Compounding.** How much more than the ledger tax does compounding force, and for which n is the gap largest?
 - **Measuring non-associativity.** How large can (a⊕b)⊕c − a⊕(b⊕c) be, and when is it zero?
-- **Total non-associativity.** Prove that the associative spectrum of ⊕ is the Catalan sequence for every n (C-017 covers n ≤ 9).
+- **Total non-associativity.** ~~Prove that the associative spectrum of ⊕ is the Catalan sequence for every n (C-017 covers n ≤ 9).~~ Proved 2026-12-12 (THEOREMS.md Proposition 12, C-025), together with the commutative version: non-equivalent labelled bracketings give different functions (C-041).
 - **Primes among the values.** Added 2026-12-02. All testable from `results.csv` and `witnesses.csv`:
   - Are primes cheaper or dearer to build from 1s than their neighbours? Compare the taxed complexity of primes and composites of similar size.
   - Does the chain 1, 3, 6, 7, 11, 14, 15, … hit primes more or less often than a random sequence of the same density would? First look done (C-022): no, once parity is allowed for.
@@ -165,10 +165,12 @@ The canonical list of failure modes is [ATTACK_VECTORS.md](ATTACK_VECTORS.md). T
 
 ## 5. Next three actions
 
-Updated 2026-12-03. Phase 2's main question is answered as far as current methods reach: 3.3352798 ≤ λ < 3.33914 (Propositions 5 to 10 and Corollary 9, all refereed); narrowing it further needs a new kind of argument (THEOREMS.md Proposition 10, "What did not help").
+Updated 2026-12-12. Phase 2's main question is answered as far as current methods reach: 3.3352798 ≤ λ < 3.33914 (Propositions 5 to 10 and Corollary 9, all refereed); narrowing it further needs a new kind of argument (THEOREMS.md Proposition 10, "What did not help"). The short note is written and refereed (F-023, eighth review).
 
-1. ~~Prove the chain constants 86/255 and 119/172 (C-026)~~: done 2026-12-12, and they are false. The chain is self-similar above each 2^L − 1, which gives the exact densities (Proposition 11, C-040): they exceed 86/255 by about 2⁻³² and 7/30 by about 2⁻⁶⁴. Proposition 11 refereed 2026-12-12 (seventh review).
-2. ~~Write the short note (Phase 5)~~ (done 2026-12-12, `note/taxed.pdf`, F-023) and put it, with `THEOREMS.md`, in front of a person or a different model for review (AV-004). Every review so far has been by the same kind of model as the author.
-3. By hand, by the author: read Etherington on commutative non-associative arithmetic, and submit the max, chain and size sequences to the OEIS (automated searches and submissions are blocked).
+1. ~~Total non-associativity (C-017, C-025; Phase 3).~~ Proved 2026-12-12 (Proposition 12, C-025, C-041; `tools/spectrum.py`). Added to the note (Section 5). Next: an adversarial review of Proposition 12.
+2. A mechanical check of quoted bounds (IMP-011): bounds have been rounded the unsafe way five times (AV-012).
+3. By hand, by the author: put `note/taxed.pdf` in front of a person for review (AV-004; all eight reviews so far are by Claude models); read Etherington on commutative non-associative arithmetic; submit the max, chain and size sequences to the OEIS (automated searches and submissions are blocked).
 
-Done from the previous list (2026-12-03): Phase 2 started and its three named problems handled (10/3 refuted, the n = 88 exception shown to recur, λ bounded); five further adversarial reviews.
+Later, from Phase 2: the shapes of the dearest trees, the count of bracketings per value, holes near the top (C-027), why the dearest-tree exceptions occur, and narrowing λ once there is a new idea.
+
+Done from the previous list (2026-12-03 to 2026-12-12): the chain constants of C-026 refuted (Proposition 11, C-040, seventh review); the short note written (F-023) and refereed by a different model (eighth review).

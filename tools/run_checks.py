@@ -30,6 +30,7 @@ CHECKS = [
     ("tools/primes_test.py", None, "quick", False),
     ("tools/chain.py 1e7", r"0\.3372554", "quick", False),
     ("tools/chain_density.py", r"C-026 refuted", "quick", False),
+    ("tools/spectrum.py", r"\(2n - 3\)!! for n <= 8: confirmed", "quick", False),
     ("review/brute.py", None, "quick", False),
     ("review/check_prop5.py", r"3\.33490 <= best: True", "quick", False),
     ("review/check_prop7.py", r"all steps OK", "quick", False),

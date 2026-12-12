@@ -115,11 +115,18 @@ The author and any AI partner working on the project; later, anyone who wants to
 **Status:** Complete (2026-12-12)
 **Notes:** THEOREMS.md Proposition 11, C-040; in the quick tier of `run_checks.py`.
 
+### F-024 Associative spectrum check
+**Priority:** Should
+**Acceptance:**
+- `python3 tools/spectrum.py` checks the witness (1 ⊕ 2) ⊕ 3 = 8 ≠ 7 = 1 ⊕ (2 ⊕ 3); that the inputs built in the proof of Proposition 12 separate every pair of bracketings for n ≤ 8 and every pair of labelled bracketings up to commutativity for n ≤ 6; and that random inputs separate all C(n − 1) bracketings for n ≤ 11 and all (2n − 3)!! classes for n ≤ 8; in about 20 s
+**Status:** Complete (2026-12-12)
+**Notes:** THEOREMS.md Proposition 12, C-017, C-025, C-041. Rebuilds the lost C-017 script (IMP-005). In the quick tier of `run_checks.py`. One random input is not enough to separate bracketings, since their values differ only through the carries; it uses vectors of values.
+
 ### F-023 Short note
 **Priority:** Should
 **Acceptance:**
 - `note/taxed.tex` states and proves everything in THEOREMS.md (Theorems 1–2, Corollaries, Propositions 5–11 and Corollary 9) for a reader outside the project, lists the open problems, and says which steps are computed and which script checks each
-- `pdflatex taxed.tex`, run twice in `note/`, builds `note/taxed.pdf` (8 pages) without warnings
+- `pdflatex taxed.tex`, run twice in `note/`, builds `note/taxed.pdf` (10 pages since Proposition 12 was added) without warnings
 **Status:** Complete (2026-12-12)
 **Notes:** ROADMAP Phase 5. Byline "Shane Hartley, with Claude". Its numbering differs from THEOREMS.md. Not yet reviewed outside the project (AV-004).
 
@@ -153,7 +160,7 @@ The author and any AI partner working on the project; later, anyone who wants to
 **Priority:** Should
 **Acceptance:**
 - One command runs every check that currently lives in ad hoc scripts, including the associative-spectrum check behind C-017
-**Status:** Not started
+**Status:** In progress: `tools/run_checks.py` (F-021) and `tools/spectrum.py` (F-024) cover the proof checkers and C-017
 **Notes:** IMP-005.
 
 ### Experiments

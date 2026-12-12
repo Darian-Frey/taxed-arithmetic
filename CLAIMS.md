@@ -245,6 +245,19 @@ Notation is defined in SPEC.md. Unless an entry says otherwise, Authors is: Shan
 
 **Reversal conditions.** Refuted if a falsification condition fires.
 
+### C-041 Commutativity is the only identity between bracketings
+**Status:** Supported
+**Domain:** Mathematical
+**Related:** C-017, C-025, THEOREMS.md Proposition 12
+
+**Statement.** For every n, labelled bracketings of x1, …, xn (variables in any order) that are not equivalent under swapping the two sides of a ⊕ give different functions on the positive integers. So there are exactly (2n − 3)!! different functions, one for each rooted binary tree with n labelled leaves.
+
+**Falsification conditions.** Two non-equivalent labelled bracketings that agree on every input.
+
+**Current evidence.** Proved 2026-12-12 by hand (THEOREMS.md Proposition 12(a)); the three bracketings of 1, 2, 3 total 8, 10 and 7. Checked against slips by `tools/spectrum.py`: the proof's inputs separate every pair for n ≤ 6 (451,608 pairs), and random inputs separate all (2n − 3)!! classes for n ≤ 8 (135,135 at n = 8). Not yet refereed.
+
+**Reversal conditions.** Refuted if the falsification condition fires.
+
 ### C-033 Size of S(n) follows the dearest ratio
 **Status:** Proposed
 **Domain:** Mathematical
@@ -349,20 +362,20 @@ Notation is defined in SPEC.md. Unless an entry says otherwise, Authors is: Shan
 
 **Falsification conditions.** Two bracketings with n ≤ 9 that agree on all inputs.
 
-**Current evidence.** Computed 2026-12-02: all bracketings separated by their values on 300 random inputs. Differing values prove the functions differ. The script was not kept; see IMP-005.
+**Current evidence.** Computed 2026-12-02: all bracketings separated by their values on 300 random inputs. Differing values prove the functions differ. The script was not kept; see IMP-005. Rebuilt 2026-12-12 as `tools/spectrum.py`, which separates all bracketings for n ≤ 11, and superseded by a proof for every n (C-025, THEOREMS.md Proposition 12).
 
 **Reversal conditions.** Refuted if the falsification condition fires.
 
 ### C-025 Total non-associativity
-**Status:** Proposed
+**Status:** Supported
 **Domain:** Mathematical
-**Related:** C-017
+**Related:** C-017, C-041, THEOREMS.md Proposition 12
 
 **Statement.** The associative spectrum of ⊕ equals the Catalan numbers for every n.
 
 **Falsification conditions.** Two different bracketings, of any size, that give the same function.
 
-**Current evidence.** C-017 only.
+**Current evidence.** Proved 2026-12-12 by hand (THEOREMS.md Proposition 12(b)), with no computed step: two different bracketings are separated by putting 1, 2, 3 on three variables and distinct powers of 2 from 2⁴ up on the rest, and their values differ by exactly 1. Checked against slips by `tools/spectrum.py`: the proof's inputs separate every pair for n ≤ 8, and random inputs separate all bracketings for n ≤ 11. Not yet refereed. The argument is elementary and may be known in general (any non-associative operation with a neutral element); see Proposition 12, "Relation to known results".
 
 **Reversal conditions.** Refuted if the falsification condition fires.
 

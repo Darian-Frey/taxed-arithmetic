@@ -17,7 +17,7 @@ Headline results so far (see [CLAIMS.md](CLAIMS.md) and [THEOREMS.md](THEOREMS.m
 
 - Every total from n ones is at least 2n − 1, and this is attained for every n except 3 and 7.
 - Exactly five positive integers cannot be built from 1s: 2, 4, 5, 10 and 12.
-- All bracketings of up to 9 variables give different functions, so ⊕ is as non-associative as an operation can be, at least that far.
+- Different bracketings of x1 ⊕ … ⊕ xn always give different functions, for every n, so ⊕ is as non-associative as an operation can be; the only identity between bracketings is commutativity.
 - The dearest total of n ones, divided by n, tends to a limit λ with 3.33527 < λ < 3.33914 (λ ≤ 384/115). It was conjectured to be exactly 10/3, which is now ruled out. Every total of n ones is at most 4n − 3.
 - None of the associated integer sequences was in the OEIS on 2026-12-02.
 

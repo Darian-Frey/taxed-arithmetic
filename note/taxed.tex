@@ -38,7 +38,7 @@ Define $a \tx b = a + b + c(a,b)$, where $c(a,b)$ is the number of carries made 
 \[
 3.3352798 \le \lambda \le \tfrac{384}{115} < 3.33914,
 \]
-refuting an earlier conjecture that $\lambda = 10/3$. Finally we determine the density of the left-leaning chain $1, 1\tx 1, (1\tx 1)\tx 1, \dots$ to over 100 decimal places. It lies within $2.33 \times 10^{-10}$ of $86/255$, but is not equal to it. Several steps are computer-assisted: the base cases of the window theorem, the evaluation of two explicit bracketings, the two upper bounds on $\lambda$, and the chain densities. The certificates and checking programs are public.
+refuting an earlier conjecture that $\lambda = 10/3$. We show that different bracketings of $x_1 \tx \cdots \tx x_n$ always give different functions, so the associative spectrum of $\tx$ is the Catalan sequence. Finally we determine the density of the left-leaning chain $1, 1\tx 1, (1\tx 1)\tx 1, \dots$ to over 100 decimal places. It lies within $2.33 \times 10^{-10}$ of $86/255$, but is not equal to it. Several steps are computer-assisted: the base cases of the window theorem, the evaluation of two explicit bracketings, the two upper bounds on $\lambda$, and the chain densities. The certificates and checking programs are public.
 \end{abstract}
 
 \section{Introduction}
@@ -47,7 +47,7 @@ School addition carries digits from one column to the next. Suppose every carry 
 \[
 (1 \tx 1) \tx 1 = 3 \tx 1 = 6, \qquad (1\tx 1)\tx(1\tx 1) = 3 \tx 3 = 8, \qquad ((1\tx 1)\tx 1)\tx 1 = 6 \tx 1 = 7.
 \]
-So four ones can total $7$ or $8$. This note studies which totals $n$ ones can reach. It looks at the least and greatest totals, at the numbers no bracketing of ones can make, and at the chain obtained by always adding one more $1$ on the right.
+So four ones can total $7$ or $8$. This note studies which totals $n$ ones can reach. It looks at the least and greatest totals, at the numbers no bracketing of ones can make, at whether two bracketings can ever agree on all inputs, and at the chain obtained by always adding one more $1$ on the right.
 
 The note is written to be self-contained. Everything stated as a theorem, proposition, lemma or corollary is proved here. Where a proof depends on a finite computation, we say exactly what is computed and where to find the program; Section~\ref{sec:computed} collects these. Statements we believe but have not proved are listed as open problems in Section~\ref{sec:open}.
 
@@ -349,6 +349,40 @@ D = 1 - \sum_{i \ge 0} \frac{\Delta(i)}{2^{2^i} + 1} = 1 - \frac13 - \frac15 - \
 where $\Delta(i) = N(2^{i+1}-1) - N(2^i - 1)$, so $\Delta = 1, 1, 2, 3, 6, 11, 22, 43, 87, \dots$. The series agrees with the computed interval, but its proof is only sketched, and Proposition~\ref{prop:chain} does not use it.
 \end{remark}
 
+\section{Total non-associativity}\label{sec:spectrum}
+
+A \emph{bracketing} of $x_1, \dots, x_n$ inserts brackets into $x_1 \tx \cdots \tx x_n$, keeping the variables in order; there are $C_{n-1}$ of them, the Catalan numbers. A \emph{labelled bracketing} allows the variables in any order, and two are \emph{equivalent} if one becomes the other by swapping the sides of some $\tx$; by commutativity, equivalent labelled bracketings give the same function. The equivalence classes are the rooted binary trees with leaves labelled $1, \dots, n$, of which there are $(2n-3)!! = 1 \cdot 3 \cdots (2n-3)$. For a set $S$ of variables, $T|_S$ is the bracketing that $T$ induces on $S$: delete the other variables, and replace each $\tx$ that has lost one side by the side that remains.
+
+\begin{proposition}\label{prop:spectrum}
+Non-equivalent labelled bracketings of $x_1, \dots, x_n$ give different functions on the positive integers. In particular the $C_{n-1}$ bracketings of $x_1, \dots, x_n$ in order give pairwise different functions: the associative spectrum of $\tx$ is the Catalan sequence.
+\end{proposition}
+
+\begin{lemma}[markers]\label{lem:markers}
+Let $T$ be a labelled bracketing and $S$ a non-empty set of its variables. Give the variables in $S$ positive values whose total under $T|_S$ is below $2^K$, and each other variable a value $2^e$, with a different $e \ge K$ for each. Then the total under $T$ is the total under $T|_S$ plus the sum of these powers of $2$.
+\end{lemma}
+
+\begin{proof}
+Since $a \tx b$ exceeds $a$ and $b$, every part of $T|_S$ totals less than $2^K$. By induction over the parts $P$ of $T$, $P$ totals $r + H$, where $r$ is the total of $P|_S$ ($0$ if $P$ has no variable in $S$) and $H$ is the sum of the powers of $2$ on the other variables of $P$. For $P = Q \tx R$ with totals $r_1 + H_1$ and $r_2 + H_2$, we have $r_1 + r_2 \le r < 2^K$. So the columns below $K$ carry as in $r_1 + r_2$ and nothing carries into column $K$. $H_1$ and $H_2$ have no common $1$ bit, so by F1 no higher column carries. Hence $Q \tx R = (r_1 \tx r_2) + H_1 + H_2 = r + H$, where $r \tx 0 = r$.
+\end{proof}
+
+\begin{lemma}[triples]\label{lem:triples}
+If $T$ and $T'$ are non-equivalent, then $T|_{\{i,j,k\}}$ and $T'|_{\{i,j,k\}}$ are non-equivalent for some three variables $x_i, x_j, x_k$.
+\end{lemma}
+
+\begin{proof}
+Induction on $n$. Let $T = P \tx Q$ split the variables into $A \cup B$, and $T' = P' \tx Q'$ into $A' \cup B'$. If $\{A, B\} = \{A', B'\}$, some pair of corresponding sides is non-equivalent, and induction applies. Otherwise two variables $x_i, x_j$ are on the same side of $T$, say in $A$, and on different sides of $T'$, say $x_i \in A'$ and $x_j \in B'$. (If not, $A$ and $B$ would each lie inside $A'$ or $B'$, and then $\{A, B\} = \{A', B'\}$.) Take $x_k \in B$. Then $T$ induces $(x_i \tx x_j) \tx x_k$ on these three, and $T'$ induces $(x_i \tx x_k) \tx x_j$ or $x_i \tx (x_j \tx x_k)$.
+\end{proof}
+
+\begin{proof}[Proof of Proposition~\ref{prop:spectrum}]
+Take $i, j, k$ from Lemma~\ref{lem:triples}, put $x_i, x_j, x_k = 1, 2, 3$, and put the distinct powers $2^4, 2^5, \dots$ on the other variables. The three bracketings of $1, 2, 3$ total
+\[
+(1 \tx 2) \tx 3 = 8, \qquad (1 \tx 3) \tx 2 = 10, \qquad (2 \tx 3) \tx 1 = 7,
+\]
+all below $2^4$ and all different. So, by Lemma~\ref{lem:markers}, $T$ and $T'$ have different totals. Bracketings in order are pairwise non-equivalent, since each is recovered from its class by putting the side with the lower variables on the left at every $\tx$.
+\end{proof}
+
+Only Lemma~\ref{lem:markers} uses carries. It stands in for a neutral element, which the positive integers lack. On the non-negative integers $0$ is neutral, and setting the other variables to $0$ gives the result at once. The same argument shows that every non-associative operation with a neutral element has Catalan spectrum. This may well be known, but we have not found it stated. The notion of associative spectrum is due to Cs\'ak\'any and Waldhauser~\cite{CW}. Huang and Lehtonen~\cite{HL} use the same substitution of a neutral element for the order of variables. That a binary tree is determined by its triples is standard in phylogenetics~\cite{ASSU}. The proposition was checked by machine, against slips, on every pair of bracketings for $n \le 8$, and up to commutativity for $n \le 6$ (\file{tools/spectrum.py}).
+
 \section{Open problems}\label{sec:open}
 
 \begin{problem}
@@ -369,10 +403,6 @@ Usually $M(n) = \max_i M(i) \tx M(n-i)$. For $2 \le n \le 30{,}000$ this fails a
 
 \begin{problem}[the chain]
 Is $D$ rational? Prove the Fermat-number series. Explain why $D$ is so close to $86/255 + 1/(2^{32}-1)$, and $D_{\mathrm{odd}}$ to $7/30 + 1/(2^{64}-1)$.
-\end{problem}
-
-\begin{problem}[total non-associativity]
-For $n \le 9$, the bracketings of $x_1 \tx \cdots \tx x_n$ define pairwise different functions: we checked this by evaluating them at random inputs, but that script was not kept, so the check cannot be reproduced from the repository. Is this true for all $n$? Equivalently, is the associative spectrum of $\tx$ the sequence of Catalan numbers?
 \end{problem}
 
 \begin{problem}[taxed complexity]
@@ -404,9 +434,15 @@ Proposition~\ref{prop:chain} & $\gamma(L)$ for $L < 400$, exactly & \file{tools/
 \end{tabular}
 \end{center}
 
-All the checks use exact integer or rational arithmetic. The repository's THEOREMS.md gives the same results with fuller proofs, under different numbers. Theorems~\ref{thm:lower} and~\ref{thm:window} (apart from the base cases), Propositions~\ref{prop:fekete} and~\ref{prop:four}, and Lemmas~\ref{lem:potential}--\ref{lem:selfsim} are proved by hand. The certificates themselves were found by linear programming (with constraint generation) and by heuristic search. Their correctness depends only on the exact checks, not on how they were found.
+All the checks use exact integer or rational arithmetic. The repository's THEOREMS.md gives the same results with fuller proofs, under different numbers. Theorems~\ref{thm:lower} and~\ref{thm:window} (apart from the base cases), Propositions~\ref{prop:fekete} and~\ref{prop:four}, and Lemmas~\ref{lem:potential}--\ref{lem:selfsim}, and Section~\ref{sec:spectrum} entire, are proved by hand. The certificates themselves were found by linear programming (with constraint generation) and by heuristic search. Their correctness depends only on the exact checks, not on how they were found.
 
 The programs under \file{review/} were written separately, from the statements alone, and share no code with the rest. They count carries column by column, where the main tools use F3. The data $S(n)$ for $n \le 30{,}000$ come from an exhaustive computation by the author's code (a Rust program, checked against the Python reference and a brute-force search). Only the range $n \le 300$ has been checked by independent code. Nothing in the proofs depends on the data beyond $n = 64$.
+
+\begin{thebibliography}{9}
+\bibitem{ASSU} A.~V. Aho, Y.~Sagiv, T.~G. Szymanski and J.~D. Ullman, Inferring a tree from lowest common ancestors with an application to the optimization of relational expressions, \emph{SIAM J. Comput.} 10 (1981) 405--421.
+\bibitem{CW} B.~Cs\'ak\'any and T.~Waldhauser, Associative spectra of binary operations, \emph{Mult.-Valued Log.} 5 (2000) 175--200.
+\bibitem{HL} J.~Huang and E.~Lehtonen, Associative-commutative spectra for some varieties of groupoids, \emph{Enumer. Combin. Appl.} 4(4) (2024) S2R29, arXiv:2401.15786.
+\end{thebibliography}
 
 \section*{Acknowledgements}
 

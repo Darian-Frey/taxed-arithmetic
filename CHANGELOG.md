@@ -5,6 +5,7 @@ Format follows [Keep a Changelog](https://keepachangelog.com). No versions relea
 ## [Unreleased]
 
 ### Added
+- 2026-12-12: THEOREMS.md Proposition 12 (by hand): non-equivalent bracketings of x1 ⊕ … ⊕ xn give different functions, so the associative spectrum of ⊕ is the Catalan sequence (C-025, now Supported) and commutativity is the only identity (C-041, (2n − 3)!! functions). F-024 `tools/spectrum.py` rebuilds the lost C-017 check (IMP-005), in `run_checks.py`.
 - 2026-12-12: eighth adversarial review, of the short note, by a different model (Claude Sonnet); `review/check_note.py`. Eleven minor issues repaired in the note, and in THEOREMS.md Proposition 11 where they applied (two unsafe roundings, the 124-digit pattern, the justification of step(x), a missing constant in the step to all x; ε′ > 0 needs L < 1200).
 - 2026-12-12: F-023 `note/taxed.tex` and `note/taxed.pdf`, an 8-page note with every proved result, the open problems and a table of the computed steps. ROADMAP Phase 5 started.
 - 2026-12-12: THEOREMS.md Proposition 11: the chain is self-similar above each 2^L − 1, giving its exact densities, D = 0.33725490219361… and D_odd = 0.23333333333333333338754…; C-026 (86/255 and 7/30) refuted. Claim C-040; C-024 now Supported. F-022: `tools/chain_density.py` (in `run_checks.py`) and `taxed-rs/src/bin/chaincount.rs`. AV-001 history updated.

@@ -60,7 +60,7 @@ Effort vocabulary: trivial | small | medium | large.
 **Description.** Several results rest on checks that were run once in throwaway scripts: the associative-spectrum check (C-017), the n = 88 exception (C-016), the medial-law counterexample.
 **Proposal.** Collect them as tests runnable with one command, with `results.csv` regenerated and compared.
 **Trade-offs.** A test dependency if pytest is used; plain assert scripts avoid that but report less.
-**Notes.** Delivers F-010. Addresses AV-007.
+**Notes.** Delivers F-010. Addresses AV-007. Partly done: `tools/run_checks.py` (F-021) runs every proof checker with one command, and the C-017 check is rebuilt as `tools/spectrum.py` (2026-12-12). Still throwaway: the n = 88 exception check (C-016, now `taxed.py exceptions`) and the medial-law counterexample.
 
 ### IMP-006: Smaller base range for Theorem 2
 **Status:** suggested
