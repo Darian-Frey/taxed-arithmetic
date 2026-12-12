@@ -36,6 +36,7 @@ CHECKS = [
     ("review/check_cor9.py", r", 0 mismatches", "quick", False),
     ("review/check_prop10.py", r"ALL CHECKS PASS", "quick", False),
     ("review/check_prop11.py", r"VERDICT: PASS", "quick", False),
+    ("review/check_note.py quick", r"ALL OK", "quick", False),
     ("review/check_prop8.py", r"violations 0,", "full", False),
     ("review/compare.py 300 data/results.csv", r"mismatches 0", "full", False),
     ("tools/chain.py 1e9", r"0\.3372549", "full", False),

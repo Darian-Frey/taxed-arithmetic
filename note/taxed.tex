@@ -4,6 +4,7 @@
 \usepackage{amsmath,amssymb,amsthm}
 \usepackage[margin=2.7cm]{geometry}
 \usepackage{booktabs}
+\usepackage{array}
 \usepackage{microtype}
 \usepackage[hidelinks]{hyperref}
 
@@ -19,6 +20,8 @@
 \newcommand{\tx}{\oplus}
 \newcommand{\s}{s}
 \newcommand{\repo}{\url{https://github.com/Darian-Frey/taxed-arithmetic}}
+\newcommand{\file}[1]{\nolinkurl{#1}}
+\makeatletter\g@addto@macro\UrlBreaks{\do\_\do\-}\makeatother
 \DeclareMathOperator{\bitlen}{len}
 \DeclareMathOperator{\step}{step}
 
@@ -35,7 +38,7 @@ Define $a \tx b = a + b + c(a,b)$, where $c(a,b)$ is the number of carries made 
 \[
 3.3352798 \le \lambda \le \tfrac{384}{115} < 3.33914,
 \]
-refuting a conjecture, suggested by the data, that $\lambda = 10/3$. Finally we determine the density of the left-leaning chain $1, 1\tx 1, (1\tx 1)\tx 1, \dots$ to over 100 decimal places. It lies within $2.33 \times 10^{-10}$ of $86/255$, but is not equal to it. The upper bound on $\lambda$, the lower bound and the chain densities are computer-assisted. The certificates and checking programs are public.
+refuting an earlier conjecture that $\lambda = 10/3$. Finally we determine the density of the left-leaning chain $1, 1\tx 1, (1\tx 1)\tx 1, \dots$ to over 100 decimal places. It lies within $2.33 \times 10^{-10}$ of $86/255$, but is not equal to it. Several steps are computer-assisted: the base cases of the window theorem, the evaluation of two explicit bracketings, the two upper bounds on $\lambda$, and the chain densities. The certificates and checking programs are public.
 \end{abstract}
 
 \section{Introduction}
@@ -135,14 +138,14 @@ $M(i+k) \ge M(i) + M(k)$ for all $i, k \ge 1$. Hence $M(n)/n$ tends to a limit $
 Joining dearest bracketings of $i$ and $k$ ones gives a bracketing of $i+k$ ones with value $M(i) \tx M(k) \ge M(i) + M(k)$. The rest is Fekete's lemma for superadditive sequences.
 \end{proof}
 
-So any single bracketing of $n$ ones with value $v$ proves $\lambda \ge v/n$. The data (exact to $n = 30{,}000$, Table~\ref{tab:data}) suggested $\lambda = 10/3$. That is false.
+So any single bracketing of $n$ ones with value $v$ proves $\lambda \ge v/n$. Exact values of $M(n)$ for $n \le 1{,}000$ suggested that $M(n)/n \to 10/3$. In fact the exact values (Table~\ref{tab:data}) satisfy $M(n) \le 10n/3$ for every $n < 6{,}800$, and $M(6{,}800) = 22{,}667$ is the first to exceed it. So the next result can be read directly from the data; we state it separately because its proof needs only one bracketing, which anyone can check.
 
 \begin{corollary}\label{cor:ten-thirds}
 $\lambda > 10/3$.
 \end{corollary}
 
 \begin{proof}
-An explicit bracketing of $6{,}800$ ones has value $22{,}667$, and $3 \times 22{,}667 > 10 \times 6{,}800$. The bracketing is a string of $20{,}398$ characters, given in the repository.
+An explicit bracketing of $6{,}800$ ones, a dearest one, has value $22{,}667$, and $3 \times 22{,}667 > 10 \times 6{,}800$. It is the file \file{data/certificate_C-014.txt}: a string of $20{,}398$ characters in which \texttt{1} is a leaf and \texttt{(XY)} stands for $X \tx Y$.
 \end{proof}
 
 \begin{table}[ht]
@@ -158,7 +161,7 @@ $n$ & $|S(n)|$ & $M(n)$ & $M(n)/n$\\
 30{,}000 & 40{,}045 & 100{,}043 & 3.33476\ldots\\
 \bottomrule
 \end{tabular}
-\caption{Exact values, computed by exhaustive search (Section~\ref{sec:computed}).}
+\caption{Exact values, computed by exhaustive search with the author's program; independently confirmed only for $n \le 300$ (Section~\ref{sec:computed}).}
 \label{tab:data}
 \end{table}
 
@@ -167,7 +170,7 @@ $\lambda \ge 3.3352798$.
 \end{corollary}
 
 \begin{proof}
-A bracketing $B$ of $298{,}679$ ones with value $996{,}166$ is given in the repository. If a bracketing of $m$ ones has value $v$, joining it to a copy of itself gives $2m$ ones with value $v \tx v = 2v + \s(v)$, by F3. Starting from $B$ and doubling $100$ times gives $2^{100} \cdot 298{,}679$ ones with an explicit value $V$. The ratio $V / (2^{100} \cdot 298{,}679)$ is $3.33527983\ldots$, and Proposition~\ref{prop:fekete} applies.
+A bracketing $B$ of $298{,}679$ ones with value $996{,}166$ is given in \file{data/certificate_lambda_lower.json}, as a table that gives, for each block size $m$ that occurs, the number of ones in its left part. If a bracketing of $m$ ones has value $v$, joining it to a copy of itself gives $2m$ ones with value $v \tx v = 2v + \s(v)$, by F3. Starting from $B$ and doubling $100$ times gives $2^{100} \cdot 298{,}679$ ones with an explicit value $V$. The ratio $V / (2^{100} \cdot 298{,}679)$ is $3.33527983\ldots$, and Proposition~\ref{prop:fekete} applies.
 \end{proof}
 
 Doubling a bracketing always raises the ratio, by $\s(v)/2m$, because the two equal halves carry at every $1$ bit. $B$ was found by a heuristic search: the best split of each $n$, using the best values already found for smaller $n$, run to $n = 300{,}000$. How it was found plays no part in the proof.
@@ -191,14 +194,14 @@ Thus $t \le 1 + \log_2(t+1)$. The function $1 + \log_2(t+1) - t$ vanishes at $t 
 The telescoping is the key idea, and the rest of this section refines it. Give each number $x$ a \emph{potential} $\Phi(x)$.
 
 \begin{lemma}[potentials]\label{lem:potential}
-Let $\Phi$ be bounded below, and $K$ a constant with $c(a,b) \le \Phi(a) + \Phi(b) - \Phi(a \tx b) + K$ for all $a, b \ge 1$. Then $\lambda \le 1 + \Phi(1) + K$. Moreover $M(n) \le n(1 + \Phi(1) + K) - K - \min \Phi$.
+Let $\Phi$ be bounded below, and $K$ a constant with $c(a,b) \le \Phi(a) + \Phi(b) - \Phi(a \tx b) + K$ for all $a, b \ge 1$. Then $\lambda \le 1 + \Phi(1) + K$. Moreover $M(n) \le n(1 + \Phi(1) + K) - K - \inf \Phi$.
 \end{lemma}
 
 \begin{proof}
 Summing over the additions of a bracketing with value $v$, the $\Phi$ terms telescope: $T \le n\Phi(1) - \Phi(v) + (n-1)K$. Then use $v = n + T$.
 \end{proof}
 
-With $\Phi = \s$ this is close to Proposition~\ref{prop:four}, but no constant $K$ works for $\Phi = \s$ alone. We look for $\Phi(x) = A\,\s(x) + h(x \bmod 2^k)$, so that only finitely many cases have to be checked. The next lemma shows that the higher bits enter only through a single number.
+With $\Phi = \s$ this is close to Proposition~\ref{prop:four}, but no constant $K$ works for $\Phi = \s$ alone. We look for $\Phi(x) = A\,\s(x) + h(x \bmod 2^k)$, so that only finitely many cases have to be checked. Here $A \ge 0$ is a constant and $h$ a table of $2^k$ numbers; we call $(k, A, h)$ a \emph{certificate}. The next lemma shows that the higher bits enter only through a single number.
 
 \begin{lemma}[only the low bits matter]\label{lem:low}
 Fix $k \ge 1$ and $a, b \ge 1$, with $v = a \tx b$ and $c = c(a,b)$. Write
@@ -206,7 +209,7 @@ Fix $k \ge 1$ and $a, b \ge 1$, with $v = a \tx b$ and $c = c(a,b)$. Write
 a_\ell = a \bmod 2^k,\quad b_\ell = b \bmod 2^k,\quad u = (a+b) \bmod 2^k,\\
 v_\ell = (u + c) \bmod 2^k,\quad \iota = \bigl\lfloor (u + (c \bmod 2^k))/2^k \bigr\rfloor .
 \end{gather*}
-Let $c_h \ge 0$ be the number of carries in columns $k$ and above. Then
+Then
 \[
 \s(v) - \s(a+b) \le \s(v_\ell) - \s(u) + \s\bigl(\lfloor c/2^k \rfloor + \iota\bigr).
 \]
@@ -216,20 +219,21 @@ Let $c_h \ge 0$ be the number of carries in columns $k$ and above. Then
 Write $a + b = H 2^k + u$ and $c = C 2^k + (c \bmod 2^k)$. Then $v = (H + C + \iota) 2^k + v_\ell$. So $\s(v) \le \s(H) + \s(C + \iota) + \s(v_\ell)$, while $\s(a+b) = \s(H) + \s(u)$.
 \end{proof}
 
-By F3, $c - [\Phi(a) + \Phi(b) - \Phi(v)] = (1-A)c + A[\s(v) - \s(a+b)] + h(v_\ell) - h(a_\ell) - h(b_\ell)$. By Lemma~\ref{lem:low} this is at most a quantity $E(a_\ell, b_\ell, c_h)$ that depends only on $a_\ell$, $b_\ell$ and $c_h$, because $c$ equals the number of low carries (a function of $a_\ell, b_\ell$) plus $c_h$. If $A > 1$ the term $(1-A)c$ makes $E$ negative once $c_h$ is large. So only finitely many cases need checking, and $K = \sup E$ is a finite computation.
+By F3, $c - [\Phi(a) + \Phi(b) - \Phi(v)] = (1-A)c + A[\s(v) - \s(a+b)] + h(v_\ell) - h(a_\ell) - h(b_\ell)$. By Lemma~\ref{lem:low} this is at most a quantity $E(a_\ell, b_\ell, c_h)$, where $c_h \ge 0$ is the number of carries in columns $k$ and above. It depends only on $a_\ell$, $b_\ell$ and $c_h$, because $c$ equals the number of carries in columns below $k$ (a function of $a_\ell, b_\ell$) plus $c_h$, and $u$, $v_\ell$ and $\iota$ are functions of $a_\ell$, $b_\ell$ and $c$. If $A > 1$ the term $(1-A)c$ makes $E$ negative once $c_h$ is large. So only finitely many cases need checking, and $K = \sup E$ is a finite computation.
 
 \begin{proposition}\label{prop:64-19}
 $\lambda \le 64/19$, and $M(n) \le (64n - 45)/19$ for every $n \ge 1$.
 \end{proposition}
 
 \begin{proof}[Proof (computer-assisted)]
-Take $k = 7$ and $A = 64/19$, with the $128$ rational values of $h$ given in the certificate; $h(1) = -1$. An exact check gives $E \le 0$ for all $8{,}256$ unordered pairs $(a_\ell, b_\ell)$ and every $c_h \le 4095$. For $c \ge 2^{12}$ we use
+Take $k = 7$ and $A = 64/19$, with the $128$ rational values of $h$ given in \file{data/certificate_lambda_upper.json}; $h(1) = -1$. An exact check gives $E \le 0$ for all $8{,}256$ unordered pairs $(a_\ell, b_\ell)$ and every $c_h \le 4095$. For $c \ge 2^{12}$ we use
 \[
-E \le (1-A)c + A\bigl(k + \bitlen(c)\bigr) + \max h - 2\min h.
-\] On each range $2^j \le c < 2^{j+1}$ this bound is largest at $c = 2^j$, decreases with $j$, and is already negative at $j = 12$. So $K = 0$ and $\lambda \le 1 + A + h(1) = 64/19$. For the explicit bound, the certificate gives $\min \Phi = \Phi(1) = 45/19$.
+E \le (1-A)c + A\bigl(k + \bitlen(c)\bigr) + \max h - 2\min h,
+\]
+which holds because $\s(v_\ell) - \s(u) \le k$ and $\lfloor c/2^k \rfloor + \iota \le c$, so that $\s(\lfloor c/2^k \rfloor + \iota) \le \bitlen(c)$. On each range $2^j \le c < 2^{j+1}$ this bound is largest at $c = 2^j$, decreases with $j$, and is already negative at $j = 12$. So $K = 0$ and $\lambda \le 1 + A + h(1) = 64/19$. For the explicit bound, the least value of $\Phi$ is $\Phi(1) = 45/19$, checked from the certificate.
 \end{proof}
 
-\paragraph{Telling small numbers apart.} The linear program that finds $h$ has a dual, which can be read as a ``pretend bracketing'' that sees only the last $k$ digits of each number. The extremal pretend bracketing for Proposition~\ref{prop:64-19} uses the step $1 \tx 3 \to 7$, which needs a carry in column $7$ or above. This is impossible for the actual numbers $1$ and $3$, but the potential cannot tell them from large numbers ending in the same seven digits. The cure is to let the potential know whether $x < 2^k$. Call such $x$ \emph{small}, and set
+\paragraph{Telling small numbers apart.} For fixed $k$, finding the best $A$ and $h$ is a linear program, and we found the certificate that way. The dual linear program can be read as a ``pretend bracketing'': a weighted collection of additions that respects every constraint visible in the last $k$ digits but not necessarily the true higher digits. The extremal pretend bracketing for Proposition~\ref{prop:64-19} uses the step $1 \tx 3 \to 7$, which needs a carry in column $7$ or above. This is impossible for the actual numbers $1$ and $3$, but the potential cannot tell them from large numbers ending in the same seven digits. The cure is to let the potential know whether $x < 2^k$. Call such $x$ \emph{small}, and set
 \[
 \Phi(x) = \begin{cases} A\,\s(x) + h_0(x) & x < 2^k,\\ A\,\s(x) + h_1(x \bmod 2^k) & x \ge 2^k.\end{cases}
 \]
@@ -252,20 +256,20 @@ $\lambda \le 384/115 = 3.3391304\ldots$, and $M(n) \le (384n - 269)/115$ for eve
 \end{proposition}
 
 \begin{proof}[Proof (computer-assisted)]
-Take $k = 7$, $A = 128/115$ and the $256$ values of $h_0, h_1$ of the certificate, all with denominator $115$, where $h_0(1) = 141/115$. An exact check covers four groups of cases.
+Take $k = 7$, $A = 128/115$ and the $256$ values of $h_0, h_1$ in \file{data/certificate_lambda_upper_flag.json}, all with denominator $115$, where $h_0(1) = 141/115$. A \emph{state} is what $\Phi$ sees of a number: either a small number $1, \dots, 127$ itself, or ``large, with last seven digits $a_\ell$'' for one of $128$ values of $a_\ell$; so there are $255$ states. An exact check covers three groups of cases, counting ordered pairs.
 \begin{itemize}
-\item All $16{,}129$ small--small pairs.
-\item All $48{,}896$ other pairs of states, with every allowed $c_h \le 4095$ ($c_h = 0$ only, where Lemma~\ref{lem:cases}(3) applies).
-\item Every larger $c$, by the same tail bound as before. Its increments are $(128 - 13 \cdot 2^j)/115 < 0$ for $j \ge 4$, and it is negative at $j = 12$.
+\item All $127^2 = 16{,}129$ pairs of small numbers, exactly (Lemma~\ref{lem:cases}(1)).
+\item All $255^2 - 127^2 = 48{,}896$ other pairs of states, by the bound of Lemma~\ref{lem:cases}(2), with every $c_h \le 4095$; except that when exactly one of $a, b$ is small and $a_\ell + b_\ell < 2^7$, only $c_h = 0$ occurs, by Lemma~\ref{lem:cases}(3).
+\item Every $c \ge 2^{12}$, by the same tail bound as in Proposition~\ref{prop:64-19}, with $\max$ and $\min$ over both tables. Its increments are $(128 - 13 \cdot 2^j)/115 < 0$ for $j \ge 4$, and it is negative at $j = 12$.
 \end{itemize}
-The largest $E$ is $0$, so $\lambda \le 1 + A + h_0(1) = 384/115$. The least value of $\Phi$ is $\Phi(1) = 269/115$, which gives the explicit bound.
+The largest $E$ is $0$, so $\lambda \le 1 + A + h_0(1) = 384/115$. The least value of $\Phi$ is $\Phi(1) = 269/115$ (checked from the certificate), which gives the explicit bound.
 \end{proof}
 
 So
 \[
 3.3352798 \le \lambda \le \tfrac{384}{115} < 3.33914,
 \]
-a gap below $0.0039$. The difference $384n/115 - M(n)$ is about $46$, $77$ and $131$ at $n = 8{,}000$, $16{,}000$ and $30{,}000$. It grows roughly in proportion to $n$, which suggests that $\lambda$ is strictly below $384/115$, and close to $3.3353$.
+a gap below $0.0039$. The difference $384n/115 - M(n)$ is about $46$, $77$ and $131$ at $n = 8{,}000$, $16{,}000$ and $30{,}000$. It grows roughly linearly, like $0.0039n + 15$, which suggests that $\lambda$ is strictly below $384/115$, and close to $3.3353$.
 
 \paragraph{What did not help.} Several refinements of the potential were tried and gave nothing better than $384/115$. These searches were in floating point and are not proofs.
 \begin{itemize}
@@ -278,7 +282,7 @@ In the duals, a large number repeatedly absorbs small ones, so its high part beh
 
 \section{The chain}
 
-Let $\step(x) = x \tx 1 = x + 1 + \tau(x)$, by F1. The \emph{chain from $s$} is $s, \step(s), \step(\step(s)), \dots$, and \emph{the chain} is the chain from $1$:
+Let $\step(x) = x \tx 1 = x + 1 + \tau(x)$: adding $1$ to $x$, the carry runs through the $\tau(x)$ trailing $1$s of $x$ and stops at the first $0$, so there are exactly $\tau(x)$ carries. The \emph{chain from $s$} is $s, \step(s), \step(\step(s)), \dots$, and \emph{the chain} is the chain from $1$:
 \[
 1, 3, 6, 7, 11, 14, 15, 20, 21, 23, 27, 30, 31, \dots
 \]
@@ -300,15 +304,23 @@ The chain terms in $(2^L - 1, 2^{L+1} - 1]$ are exactly $2^L + y$, for $y$ runni
 $\step(2^L - 1) = 2^L + L$. For $y < 2^L - 1$ the low $L$ bits of $2^L + y$ are not all $1$, so $\step(2^L + y) = 2^L + \step(y)$. By Lemma~\ref{lem:noskip}, $\step(y) \le 2^L - 1$.
 \end{proof}
 
-The chain from $L$ joins the chain from $1$ at some term $m(L) \le 2L - 1$, by Lemma~\ref{lem:noskip}. Let $w$ be either $1$ on all numbers or the indicator of odd numbers; in both cases $w(2^L + y) = w(y)$. Let $W(L)$ be the $w$-sum over chain terms $\le 2^L - 1$. Lemma~\ref{lem:selfsim} gives
+Since $\step$ is a function, two chains that share a term share every later term. Let $b$ be the bit length of $L$; by Lemma~\ref{lem:noskip} the chain from $L$ reaches $2^b - 1$, which is on the chain from $1$. So the chain from $L$ joins the chain from $1$ at its first term $m(L)$ that lies on it, and $L \le m(L) \le 2^b - 1 \le 2L - 1$.
+
+Let $w$ be either $1$ on all numbers or the indicator of odd numbers; in both cases $w(2^L + y) = w(y)$. Let $N_w(x)$ be the sum of $w$ over chain terms $\le x$ (so $N_1 = N$), with $N_w(-1) = 0$. By Lemma~\ref{lem:selfsim}, the terms in $(2^L - 1, 2^{L+1} - 1]$ contribute the $w$-sum of the chain from $L$ up to $2^L - 1$. That chain consists of its own terms below $m(L)$, then the terms of the chain from $1$ from $m(L)$ to $2^L - 1$. Hence
 \[
-W(L+1) = 2W(L) + c(L),
+N_w(2^{L+1} - 1) = 2N_w(2^L - 1) + \gamma(L),
 \]
-where $c(L)$ is the $w$-sum of the chain from $L$ below $m(L)$, minus that of the chain from $1$ below $m(L)$. Here $|c(L)| \le 2L$. Therefore
+where $\gamma(L)$ is the $w$-sum of the chain from $L$ below $m(L)$ minus $N_w(m(L) - 1)$. The first sum has at most $m(L) - L \le L - 1$ terms and the second at most $m(L) - 1 \le 2L - 2$, each $0$ or $1$, so $-(2L-2) \le \gamma(L) \le L - 1$ and $|\gamma(L)| \le 2L$. Dividing by $2^{L+1}$ and summing,
 \[
-\frac{W(L)}{2^L} \longrightarrow D_w = \frac{W(1)}{2} + \sum_{L \ge 1} \frac{c(L)}{2^{L+1}},
+\frac{N_w(2^L - 1)}{2^L} \longrightarrow D_w = \frac{N_w(1)}{2} + \sum_{L \ge 1} \frac{\gamma(L)}{2^{L+1}},
 \]
-with the tail from $L_0$ on at most $(L_0 + 1)/2^{L_0 - 1}$. Applying Lemma~\ref{lem:selfsim} once for each binary digit of $x$ shows $|W(x) - D_w x| = O((\log x)^2)$ for all $x$, not only for $x = 2^L - 1$.
+and the tail of the sum from $L_0$ on is at most $\sum_{L \ge L_0} L/2^L = (L_0 + 1)/2^{L_0 - 1}$ in absolute value. Taking $L_0 = L$ gives $|N_w(2^L - 1) - D_w 2^L| \le 2(L+1)$.
+
+\emph{All $x$.} Let $e(x) = N_w(x) - D_w x$. Take $2^L - 1 \le x < 2^{L+1} - 1$ and write $x = 2^L + u$ with $-1 \le u < 2^L - 1$. By Lemma~\ref{lem:selfsim}, $N_w(x) = N_w(2^L - 1) + {}$($w$-sum of the terms $\le u$ of the chain from $L$). By the same counting as for $\gamma(L)$, that $w$-sum differs from $N_w(u)$ by at most $2L$. (This includes the case $u < m(L)$, where both are at most $2L - 2$.) Since $D_w x = D_w(2^L - 1) + D_w(u + 1)$, $|e(2^L - 1)| \le 2(L+1) + D_w$ and $D_w \le 1$,
+\[
+|e(x)| \le |e(u)| + 2L + 2(L+1) + 2 .
+\]
+Here $u$ has fewer binary digits than $x$, so repeating at most $L + 1$ times gives $|e(x)| = O(L^2) = O((\log x)^2)$. So $N_w(x)/x \to D_w$ for all $x$, not only along $x = 2^L - 1$.
 
 \begin{proposition}\label{prop:chain}
 The chain has density $D$ and odd density $D_{\mathrm{odd}}$, with
@@ -320,17 +332,17 @@ In particular $D \ne 86/255$ (larger by $2.328\ldots \times 10^{-10}$) and $D_{\
 \end{proposition}
 
 \begin{proof}[Proof (computer-assisted)]
-Compute $c(L)$ exactly for every $L < 400$ and bound the tail. This places $D$ and $D_{\mathrm{odd}}$ in intervals of width $6.2 \times 10^{-118}$, which exclude $86/255$ and $7/30$; their quotient excludes $119/172$.
+Compute $\gamma(L)$ exactly for every $L < 400$ and bound the tail. This places $D$ and $D_{\mathrm{odd}}$ in intervals of width below $6.3 \times 10^{-118}$, which exclude $86/255$ and $7/30$; their quotient excludes $119/172$.
 \end{proof}
 
 The excess of $N(x)$ over $86x/255$ is about $x/2^{32}$, a quarter of a term at $x = 10^9$. This is far below the count's natural fluctuation of about ten, so no direct count to $10^9$ could have shown it. A direct count to $2^{40}$ confirms the recursion exactly: $N(2^{40} - 1) = 370{,}815{,}686{,}500$, which is $270$ more than $86(2^{40}-1)/255$.
 
 \begin{remark}[computed, not proved]
-To within $2^{-1189}$,
+The same computation taken to $L < 1200$ places $D$ and $D_{\mathrm{odd}}$ within $2^{-1188}$, and gives
 \[
-D = \frac{86}{255} + \frac{1}{2^{32} - 1} + \varepsilon, \qquad 0 < \varepsilon \approx 2^{-128}.
+D = \frac{86}{255} + \frac{1}{2^{32} - 1} + \varepsilon, \qquad D_{\mathrm{odd}} = \frac{7}{30} + \frac{1}{2^{64} - 1} + \varepsilon',
 \]
-In binary, $86/255$ repeats $01010110$. $D$ repeats the same pattern with one extra $1$ in every block of $32$ digits, at least for the first $128$ digits. Likewise $D_{\mathrm{odd}} = 7/30 + 1/(2^{64}-1) + \varepsilon'$ with $0 < \varepsilon' \ll 2^{-64}$. Summing the recursion also suggests a series over the Fermat numbers,
+with $\varepsilon = 2^{-128}(1 + \delta)$ and $\varepsilon' = 2^{-1024}(1 + \delta')$, where $|\delta|$ and $|\delta'|$ are below $10^{-3}$. In binary, $86/255$ repeats $01010110$, and $D$ repeats the same pattern with one extra $1$ in every block of $32$ digits for the first $124$ digits, where $\varepsilon$ first shows. Summing the recursion also suggests a series over the Fermat numbers,
 \[
 D = 1 - \sum_{i \ge 0} \frac{\Delta(i)}{2^{2^i} + 1} = 1 - \frac13 - \frac15 - \frac{2}{17} - \frac{3}{257} - \frac{6}{65537} - \cdots,
 \]
@@ -360,7 +372,7 @@ Is $D$ rational? Prove the Fermat-number series. Explain why $D$ is so close to 
 \end{problem}
 
 \begin{problem}[total non-associativity]
-For $n \le 9$, the bracketings of $x_1 \tx \cdots \tx x_n$ define pairwise different functions, as we checked by evaluating them at random inputs. Is this true for all $n$? Equivalently, is the associative spectrum of $\tx$ the sequence of Catalan numbers?
+For $n \le 9$, the bracketings of $x_1 \tx \cdots \tx x_n$ define pairwise different functions: we checked this by evaluating them at random inputs, but that script was not kept, so the check cannot be reproduced from the repository. Is this true for all $n$? Equivalently, is the associative spectrum of $\tx$ the sequence of Catalan numbers?
 \end{problem}
 
 \begin{problem}[taxed complexity]
@@ -373,31 +385,31 @@ All programs, data and certificates are at
 \begin{center}\repo\end{center}
 under the MIT licence (code) and CC~BY~4.0 (text and data). The command
 \begin{center}\texttt{python3 tools/run\_checks.py}\end{center}
-runs every proof checker below in about $16$ seconds.
+runs every proof checker below in about $16$ seconds; \texttt{python3 tools/chain\_density.py 1200} gives the figures of the Remark on the chain.
 
 \begin{center}
 \small
-\begin{tabular}{p{0.24\textwidth}p{0.36\textwidth}p{0.3\textwidth}}
+\begin{tabular}{>{\raggedright\arraybackslash}p{0.2\textwidth}>{\raggedright\arraybackslash}p{0.33\textwidth}>{\raggedright\arraybackslash}p{0.37\textwidth}}
 \toprule
 Result & What is computed & Checked by\\
 \midrule
-Theorem~\ref{thm:window} & $W(n) \subseteq S(n)$ for $9 \le n \le 64$ & exhaustive $S(n)$; independent brute force to $n = 160$\\
+Theorem~\ref{thm:window} & $W(n) \subseteq S(n)$ for $9 \le n \le 64$ & exhaustive $S(n)$; independent brute force (to $n = 70$ in the quick run; once to $n = 160$)\\
 Corollaries~\ref{cor:min}, \ref{cor:unreach} & Table~\ref{tab:small} & by hand, and by machine\\
-Corollary~\ref{cor:ten-thirds} & value of one bracketing & \texttt{tools/lower\_bound.py}; \texttt{review/check\_prop5.py}\\
-Corollary~\ref{cor:lower} & value of one bracketing, doubled $100$ times & \texttt{tools/lambda\_lower.py}; \texttt{review/check\_cor9.py}\\
-Proposition~\ref{prop:64-19} & $E \le 0$ on all cases; tail; $\min\Phi$ & \texttt{tools/verify\_potential.py}\\
-Proposition~\ref{prop:384-115} & as above, with the flag & \texttt{tools/verify\_potential\_\allowbreak flag.py}\\
-Proposition~\ref{prop:chain} & $c(L)$ for $L < 400$, exactly & \texttt{tools/chain\_density.py}; \texttt{review/check\_prop11.py}\\
+Corollary~\ref{cor:ten-thirds} & value of one bracketing & \file{tools/lower_bound.py}; \file{review/check_prop5.py}\\
+Corollary~\ref{cor:lower} & value of one bracketing, doubled $100$ times & \file{tools/lambda_lower.py}; \file{review/check_cor9.py}\\
+Proposition~\ref{prop:64-19} & $E \le 0$ on all cases; tail; $\min\Phi$ & \file{tools/verify_potential.py}\\
+Proposition~\ref{prop:384-115} & as above, with the flag & \file{tools/verify_potential_flag.py}\\
+Proposition~\ref{prop:chain} & $\gamma(L)$ for $L < 400$, exactly & \file{tools/chain_density.py}; \file{review/check_prop11.py}\\
 \bottomrule
 \end{tabular}
 \end{center}
 
 All the checks use exact integer or rational arithmetic. The repository's THEOREMS.md gives the same results with fuller proofs, under different numbers. Theorems~\ref{thm:lower} and~\ref{thm:window} (apart from the base cases), Propositions~\ref{prop:fekete} and~\ref{prop:four}, and Lemmas~\ref{lem:potential}--\ref{lem:selfsim} are proved by hand. The certificates themselves were found by linear programming (with constraint generation) and by heuristic search. Their correctness depends only on the exact checks, not on how they were found.
 
-The programs under \texttt{review/} were written separately, from the statements alone, and share no code with the rest. They count carries column by column, where the main tools use F3. The data $S(n)$ for $n \le 30{,}000$ come from an exhaustive computation by the author's code (a Rust program, checked against the Python reference and a brute-force search). Only the range $n \le 300$ has been checked by independent code. Nothing in the proofs depends on the data beyond $n = 64$.
+The programs under \file{review/} were written separately, from the statements alone, and share no code with the rest. They count carries column by column, where the main tools use F3. The data $S(n)$ for $n \le 30{,}000$ come from an exhaustive computation by the author's code (a Rust program, checked against the Python reference and a brute-force search). Only the range $n \le 300$ has been checked by independent code. Nothing in the proofs depends on the data beyond $n = 64$.
 
 \section*{Acknowledgements}
 
-This project was carried out with Claude, an AI model made by Anthropic. Claude wrote the proofs, the programs and this note under the author's direction, and separate instances of Claude refereed each result adversarially. No human mathematician has yet checked the proofs, so the author welcomes corrections.
+This project was carried out with Claude, an AI model made by Anthropic. Claude wrote the proofs, the programs and this note under the author's direction, and separate instances of Claude refereed each result adversarially (Claude Opus for the results, Claude Sonnet for this note). No human mathematician has yet checked the proofs, so the author welcomes corrections.
 
 \end{document}
