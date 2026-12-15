@@ -123,6 +123,15 @@ The author and any AI partner working on the project; later, anyone who wants to
 **Status:** Complete (2026-12-15)
 **Notes:** IMP-011, AV-012. Deliberate exceptions, mostly history, are listed in the script with reasons. When a listed figure's wording changes, its pattern must be updated; the script says so.
 
+### F-027 Dearest-tree exceptions explained
+**Priority:** Should
+**Acceptance:**
+- `python3 tools/dearest.py` lists every way of reaching M(n) at each exception in `results.csv`, checks the form stated in C-044 and the identities of Proposition 14, and compares with `data/exceptions.csv`, in about 3 s
+- `python3 tools/dearest.py FILE --write` does the same for a longer `results.csv` and rewrites `data/exceptions.csv` (to n = 100,000: about 35 s, after `taxed-rs 100000 --out DIR`, about 8 min)
+- `taxed-rs/target/release/topk N K` runs the recursion of C-046, keeping the values within K of each maximum
+**Status:** Complete (2026-12-15)
+**Notes:** C-044, C-045, C-046, THEOREMS.md Proposition 14; `dearest.py` is in the quick tier of `run_checks.py`. The results for n > 30,000 are not committed, only the list of exceptions.
+
 ### F-025 Series for the chain densities
 **Priority:** Should
 **Acceptance:**

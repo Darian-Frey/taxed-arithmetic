@@ -148,7 +148,7 @@ Notation is defined in SPEC.md. Unless an entry says otherwise, Authors is: Shan
 
 **Falsification conditions.** The greatest depth of a hole below the maximum keeps growing in longer runs: a proof that it is unbounded, or data in which it grows steadily (for example like log n).
 
-**Current evidence.** Computed to n = 30,000 with `taxed-rs` (2026-12-03). The record depth of a hole below the maximum rises 5, 6, 7, 8, 10, 12, 15 at n = 159, 313, 621, 1,235, 1,236, 4,921 and 9,834: roughly at doublings of n, about two more per doubling, which is the log-like growth the falsification conditions warn about. But no new record appears between n = 9,835 and 30,000, a factor of three. Evidence is mixed. 2,797 values of n up to 30,000 have holes; the most in one S(n) is 10, at n = 19,658, near the next doubling.
+**Current evidence.** Computed to n = 30,000 with `taxed-rs` (2026-12-03). The record depth of a hole below the maximum rises 5, 6, 7, 8, 10, 12, 15 at n = 159, 313, 621, 1,235, 1,236, 4,921 and 9,834: roughly at doublings of n, about two more per doubling, which is the log-like growth the falsification conditions warn about. But no new record appears between n = 9,835 and 100,000, a factor of ten (extended from 30,000 on 2026-12-15 with `taxed-rs`): the depth 15 is reached again but not passed. Evidence still mixed, but now leaning towards the claim. 2,797 values of n up to 30,000 have holes; the most in one S(n) is 10, at n = 19,658, near the next doubling.
 
 **Reversal conditions.** Refuted if a falsification condition fires; if the depth grows but slowly, restate as a new claim with the growth rate.
 
@@ -326,13 +326,39 @@ Notation is defined in SPEC.md. Unless an entry says otherwise, Authors is: Shan
 ### C-035 Dearest-tree exceptions to n = 30,000
 **Status:** Supported
 **Domain:** Mathematical
-**Related:** C-016, C-028, AV-002, F-016
+**Related:** C-016, C-028, C-044, AV-002, F-016
 
 **Statement.** For 2 ≤ n ≤ 30,000 there are 110 values of n where M(n) exceeds the maximum over i of M(i) ⊕ M(n − i). In 109 of them the excess is 1; at n = 19,664 it is 3 (M = 65,573 against 65,570).
 
 **Falsification conditions.** A recomputation giving a different list or different excesses.
 
-**Current evidence.** Exhaustive computation with `taxed-rs` (value-by-value algorithm), 2026-12-03, checked against brute force only to n = 2,000. The exceptions are spread evenly, 15 to 28 per 5,000 values of n. The list was produced by a throwaway check; `taxed.py exceptions` gives the same list but is slow at this size (IMP-009).
+**Current evidence.** Exhaustive computation with `taxed-rs` (value-by-value algorithm), 2026-12-03, checked against brute force only to n = 2,000. The exceptions are spread evenly, 15 to 28 per 5,000 values of n. The list was produced by a throwaway check; `taxed.py exceptions` gives the same list but is slow at this size; `tools/dearest.py` takes 3 s (IMP-009). Extended to n = 100,000 and explained in C-044.
+
+**Reversal conditions.** Refuted if the falsification condition fires.
+
+### C-044 How the dearest-tree exceptions arise
+**Status:** Supported
+**Domain:** Mathematical
+**Related:** C-016, C-028, C-035, C-045, C-046, THEOREMS.md Proposition 14, AV-002, F-027
+
+**Statement.** For 2 ≤ n ≤ 100,000 there are exactly 374 values of n where M(n) exceeds the maximum over i of M(i) ⊕ M(n − i). The excess is 1 in 370 of them, 2 at n = 98,262, and 3 at n = 19,664, 58,963 and 78,622. In every one, every way of writing M(n) = a ⊕ b with a in S(i), b in S(n − i) has one piece equal to 1 = M(1) or 3 = M(2), and the other equal to the maximum for the remaining ones less 1; except at n = 39,314 and n = 98,257, where the only way is 1 ⊕ (M(n − 1) − 2).
+
+**Falsification conditions.** A recomputation that finds a different list, or another way of reaching M(n) at one of these n.
+
+**Current evidence.** Exhaustive computation of S(n) to n = 100,000 with `taxed-rs`, 2026-12-15 (7.6 min; its first 30,000 rows are identical to `results.csv`), then all ways listed by `tools/dearest.py`; the list is `data/exceptions.csv`. Of the 374, 261 use only the piece 1 and a drop of 1, 31 only the piece 3, and 80 either. Why the move works is proved (Proposition 14). Author's code only (AV-002). Extends C-035.
+
+**Reversal conditions.** Refuted if a falsification condition fires.
+
+### C-045 Every exception comes from a piece of 1 or 3
+**Status:** Proposed
+**Domain:** Mathematical
+**Related:** C-044, C-046, THEOREMS.md Proposition 14, AV-001
+
+**Statement.** Whenever M(n) exceeds the maximum over i of M(i) ⊕ M(n − i), M(n) = 1 ⊕ w with w in S(n − 1), or M(n) = 3 ⊕ w with w in S(n − 2).
+
+**Falsification conditions.** An exception whose small pieces are all larger than M(2) = 3.
+
+**Current evidence.** True for all 374 exceptions up to n = 100,000 (C-044). No proof. The drop below the maximum is deliberately left out of the statement: it was always 1 up to n = 30,000, and then 2 at n = 39,314 (C-046).
 
 **Reversal conditions.** Refuted if the falsification condition fires.
 
@@ -491,6 +517,19 @@ Notation is defined in SPEC.md. Unless an entry says otherwise, Authors is: Shan
 **Reversal conditions.** Withdrawn if prior art is found.
 
 ## Withdrawn / refuted claims
+
+### C-046 Two values of each S(n) determine the dearest totals
+**Status:** Refuted (2026-12-15)
+**Domain:** Mathematical
+**Related:** C-044, C-045, THEOREMS.md Proposition 14, AV-001, F-027
+
+**Statement.** M(n) can be computed exactly by a recursion that remembers, for each smaller size, only the maximum M and whether M − 1 is also a total. Equivalently, no dearest tree needs a piece more than 1 below its own maximum.
+
+**Falsification conditions.** An n where this recursion gives less than M(n).
+
+**Current evidence.** Exact for every n ≤ 30,000. Suggested by that data on 2026-12-15 and then tested on an exhaustive run to n = 100,000, with the prediction made before the run finished.
+
+**Refutation.** The same day: it fails at n = 39,314 (M = 131,109, predicted 131,108) and at n = 98,257, and is right for every other n ≤ 100,000. In both cases the maximum for n − 1 is 1 above a multiple of 16 or more, so the best move drops by 2 (Proposition 14(c) with d = 2). Remembering the values down to M − 2 reproduces every M(n) to 100,000 (`topk`), but Proposition 14(c) allows any drop in principle, so this is not claimed for all n.
 
 ### C-026 Exact chain constants
 **Status:** Refuted (2026-12-12)

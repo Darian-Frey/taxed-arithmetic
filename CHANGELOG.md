@@ -5,6 +5,7 @@ Format follows [Keep a Changelog](https://keepachangelog.com). No versions relea
 ## [Unreleased]
 
 ### Added
+- 2026-12-15: the dearest-tree exceptions explained. THEOREMS.md Proposition 14 (by hand, not yet refereed): dropping a piece to just below a multiple of a large power of 2 can gain more in carries than it loses. Exhaustive run to n = 100,000: all 374 exceptions are 1 or 3 added to such a number (C-044, `data/exceptions.csv`); conjectured for all n (C-045). A two-value recursion for M(n), exact to 30,000, refuted at n = 39,314 (C-046). F-027 `tools/dearest.py` and `topk`. IMP-009 applied. C-027: no new hole-depth record to n = 100,000.
 - 2026-12-15: F-026 `tools/check_bounds.py`, a mechanical check that quoted bounds are rounded safely (IMP-011, AV-012), in `run_checks.py`. It found one unsafe printout (BUG-010, fixed).
 - 2026-12-15: eleventh adversarial review, of Section 4 of the note (Claude Sonnet): correct; nine issues repaired, chiefly steps lost in shortening the proofs and the conditions of the cited transcendence criterion. The note is now 12 pages. BUG-009 fixed.
 - 2026-12-15: THEOREMS.md Proposition 13, from the brief `brief_chain_near_miss.md`: the chain densities as rapidly converging series, D = 1/3 + 1/255 + 1/(2^32 − 1) + …, which explains the near misses to 86/255 and 7/30 (C-042); D, D_odd and D_odd/D are transcendental (C-043). The apparent period 8 in e(i) fails at i = 31. F-025 `tools/chain_series.py`; tenth adversarial review (`review/check_prop13.py`); both in `run_checks.py`. Added to the note, now 11 pages.

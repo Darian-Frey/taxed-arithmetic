@@ -3,7 +3,7 @@
 > **Status:** Active
 > **Provenance:** Proofs written 2026-12-02; constructions machine-checked by `check_window.py`; revised the same day after an adversarial review
 > **Last reviewed:** 2026-12-15
-> **Why this status:** Two theorems, seven propositions and four corollaries proved (Propositions 8, 10 and 11 and Corollary 9 computer-assisted; Proposition 12 by hand, refereed 2026-12-12, and in substance known: Huang and Lehtonen 2023; Proposition 13 by hand, part (e) using a published theorem, refereed 2026-12-15), with the base cases 9 ≤ n ≤ 64 and the sets S(1) to S(8) by computation; Theorems 1–2 and Corollaries 3–4 reviewed adversarially on 2026-12-02, Proposition 5 and Corollary 6, Proposition 7, and Proposition 8, and Corollary 9, on 2026-12-03, and Proposition 10, on 2026-12-03, and Proposition 11 on 2026-12-12; no outside review
+> **Why this status:** Two theorems, eight propositions and four corollaries proved (Propositions 8, 10 and 11 and Corollary 9 computer-assisted; Proposition 12 by hand, refereed 2026-12-12, and in substance known: Huang and Lehtonen 2023; Proposition 13 by hand, part (e) using a published theorem, refereed 2026-12-15; Proposition 14 by hand, not yet refereed), with the base cases 9 ≤ n ≤ 64 and the sets S(1) to S(8) by computation; Theorems 1–2 and Corollaries 3–4 reviewed adversarially on 2026-12-02, Proposition 5 and Corollary 6, Proposition 7, and Proposition 8, and Corollary 9, on 2026-12-03, and Proposition 10, on 2026-12-03, and Proposition 11 on 2026-12-12; no outside review
 
 ## Definitions
 
@@ -354,6 +354,30 @@ Take K = Q(α, β), f_i = f(i) as in (d), and α₀ = 1/2. Each f(i) is αe(i) +
 **Computed parts (AV-003).** None. Parts (a) to (d) are proved by hand from Lemmas 11.1 and 11.2; part (e) also uses the theorem of Duverney and Nishioka, read in the paper. As checks against slips, `tools/chain_series.py` confirms in exact arithmetic, for both weights: Δ(i) on a direct run of the chain for i < 22; Lemma 13.1 from its definition for every x < 4,096; Δ(L) from the merge points and the formula for e(L) for every L < 1,200; and that the series lies within the interval for each density given by L = 1,200, where changing the sign of the term at i = 7 would take D outside it.
 
 In plain terms: the chain repeats itself, so every number x can be given a "position" on the chain even when it is not a term of it. That position turns out to be very simple: each binary digit of x contributes a fixed amount, whatever the other digits are. Going from L to L + 1 changes only the digits at the end of L, so the correction e(L) depends only on how many 1s L ends with. Putting this together gives the density as a sum of simple fractions 1/3 + 1/255 + 1/(2^32 − 1) + …, with denominators that grow at enormous speed. The fraction 86/255 was never a coincidence: it is the first two terms, and the third is about 2.3 × 10⁻¹⁰. Many of the e(L) are 0, but infinitely many are not, and that is why D is not a fraction. Suppose it were. Stop the sum after some terms: what has been added so far is a fraction whose denominator divides Q = 2^(2^I) − 1. So multiplying everything by Q, and by the denominator of D, would turn the part left over into a whole number. But the part left over is so small, about 1/Q², that after multiplying it is still nearly 0, and it is not exactly 0. A whole number cannot be nearly 0 without being 0. A deeper published theorem says more: D is not the solution of any polynomial equation with whole-number coefficients, so, like π, it is transcendental.
+
+## Proposition 14 (C-044, why a dearest tree can avoid the two maxima)
+
+Write M(n) = max S(n), P(n) for the maximum over i of M(i) ⊕ M(n − i), and v(x) for the number of zeros at the end of x in binary (so 2^v(x) is the largest power of 2 dividing x). Always P(n) ≤ M(n); n is an *exception* if P(n) < M(n).
+
+(a) For w ≥ 1, 1 ⊕ w = w + 1 + v(w + 1). If also w ≡ 3 (mod 4), then 3 ⊕ w = w + 3 + v(w + 1).
+
+(b) For x ≥ 2 and y ≥ 1, (x − 1) ⊕ y = (x ⊕ y) + v(x) − v(x + y) − 1. So lowering one piece by 1 raises the total exactly when v(x) ≥ v(x + y) + 2, and then v(y) = v(x + y): the lowered piece must end in at least two more zeros than the other.
+
+(c) Let n ≥ 2 and d ≥ 1, and suppose M(n − 1) − d is in S(n − 1). Then M(n) ≥ M(n − 1) + 1 − d + v(M(n − 1) − d + 1). If the right-hand side exceeds P(n), then n is an exception, and v(M(n − 1) − d + 1) ≥ d + 1; that is, M(n − 1) is exactly d − 1 above a multiple of 2^(d + 1).
+
+**Proof.** Adding 1 to w turns its v(w + 1) trailing 1s into 0s and the 0 above them into a 1, so
+
+    s(w + 1) = s(w) + 1 − v(w + 1).   (*)
+
+(a) By F3 the carries in 1 + w number 1 + s(w) − s(w + 1) = v(w + 1). If w ≡ 3 (mod 4), then w + 1 ends in 00, so s(w + 3) = s(w + 1) + 1 = s(w) + 2 − v(w + 1), and the carries in 3 + w number 2 + s(w) − s(w + 3) = v(w + 1).
+
+(b) By (*), s(x − 1) = s(x) − 1 + v(x) and s(x + y − 1) = s(x + y) − 1 + v(x + y). Put these in F3: going from x to x − 1 changes the carries by v(x) − v(x + y), and the plain sum by −1. The change is positive exactly when v(x) ≥ v(x + y) + 2. In that case y = (x + y) − x, where x is divisible by a higher power of 2 than x + y, so v(y) = v(x + y).
+
+(c) The total 1 ⊕ (M(n − 1) − d) is in S(n), and by (a) it equals the right-hand side; this is the bound. If it exceeds P(n), then M(n) > P(n). Also P(n) ≥ 1 ⊕ M(n − 1) ≥ M(n − 1) + 1, so v(M(n − 1) − d + 1) − d > 0. ∎
+
+**What is proved and what is computed (AV-003).** The proposition is proved by hand and says when the move works. That *every* exception up to n = 100,000 comes from this move, with small piece 1 or 3, is computed (C-044, `tools/dearest.py`); that it is always so is only conjectured (C-045). Not explained: why the small piece is never larger than 3, and whether there are infinitely many exceptions.
+
+In plain terms: you would expect the dearest total for n ones to come from joining two dearest pieces. Usually it does. But the tax pays for long runs of carries, and a number just *below* a round binary number, such as 279 = 100010111, ends in a run of 1s, so adding 1 to it sets off a chain of carries. For n = 88: M(87) = 280 = 100011000 is the dearest total for 87 ones, and 1 ⊕ 280 = 281. Take the slightly cheaper 279 instead: you lose 1 at the start, but adding 1 now carries three times, giving 283. The best you can do with two maxima is 282. Giving up more than 1 is worth it only if it reaches a much rounder number, which is why it is so rare: it happens twice in the first 100,000.
 
 ## The sets S(1) to S(8)
 

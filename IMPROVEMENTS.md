@@ -62,16 +62,17 @@ Effort vocabulary: trivial | small | medium | large.
 **Trade-offs.** No gain in rigour, and every bound would sit at its edge, making the proof easier to get wrong. Only worth it for a hand-checkable version.
 **Notes.** D-005.
 
+## Applied
+
 ### IMP-009: Vectorise `taxed.py exceptions`
-**Status:** suggested
+**Status:** applied (2026-12-15)
 **Found:** 2026-12-03
 **Location:** taxed.py `exceptions`
 **Effort:** trivial
 **Description.** The check calls `tadd` in pure Python for every split of every n, so its time grows as n^2: minutes for the n = 30,000 `results.csv`.
 **Proposal.** Compute each row with numpy and a popcount table, as the throwaway check for C-035 did (about a second for n = 30,000), or move the check into `taxed-rs`.
 **Trade-offs.** None worth noting.
-
-## Applied
+**Outcome.** `tools/dearest.py` (F-027) does the check with numpy in about 3 s. `taxed.py exceptions` is left as the slow reference.
 
 ### IMP-011: Mechanical check of quoted bounds
 **Status:** applied (2026-12-15)

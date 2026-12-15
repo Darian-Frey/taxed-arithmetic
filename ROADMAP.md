@@ -69,9 +69,9 @@ Goal: understand the dearest bracketing.
 
 - Extract the shapes of the dearest trees and look for a pattern (balanced, Fibonacci-like, or something else).
 - ~~Prove or refute the constant 10/3 in C-014~~: refuted 2026-12-03 (THEOREMS.md Corollary 6). New goal: is the limit λ finite, and what is it (C-032)? Finite: λ ≤ 4, proved 2026-12-03 (Proposition 7, C-036). So 3.33490 ≤ λ ≤ 4; then λ ≤ 64/19 = 3.36842… by a computer-assisted potential argument (Proposition 8, C-037). Then λ ≥ 3.3352798 by an explicit bracketing of 298,679 ones, doubled 100 times (Corollary 9, C-038). Then λ ≤ 384/115 = 3.33913… by a sharper potential that also knows whether a number is small (Proposition 10, C-039). Narrowing the remaining gap, now 3.3352798 ≤ λ ≤ 384/115 < 3.33914, is the open problem; the lower bound looks close to the truth, so the upper bound is the loose side. Potentials that see a fixed, finite part of a number's high bits seem to stop at 384/115 (THEOREMS.md Proposition 10, "What did not help"), so the next step needs a new kind of argument. Explain the irregular jumps (for example 64 to 70 at n = 22 to 23).
-- Work out what is special about n = 88 in C-016, and whether such exceptions recur beyond n = 300. They do: n = 583 is the only other one up to 1,000, again with excess 1 (C-028), and there are 110 up to 30,000, one with excess 3 (C-035).
+- Work out what is special about n = 88 in C-016, and whether such exceptions recur beyond n = 300. They do: n = 583 is the only other one up to 1,000, again with excess 1 (C-028), and there are 110 up to 30,000, one with excess 3 (C-035). Explained 2026-12-15 (Proposition 14, C-044): all 374 up to n = 100,000 add 1 or 3 to a number just below a multiple of a large power of 2.
 - Count how many bracketings give each value, not only which values occur. The distribution across the Catalan-many trees may be cleaner than the extremes.
-- **Status 2026-12-03.** Done: 10/3 refuted; λ bounded to 3.3352798 ≤ λ < 3.33914; 110 dearest-tree exceptions found up to n = 30,000. Open: narrowing λ further (needs a new idea); why the exceptions happen; the shapes of the dearest trees beyond "split in half"; the count of bracketings per value; holes near the top (C-027).
+- **Status 2026-12-03.** Done: 10/3 refuted; λ bounded to 3.3352798 ≤ λ < 3.33914; 110 dearest-tree exceptions found up to n = 30,000. Open: narrowing λ further (needs a new idea); why the small piece in an exception is always 1 or 3 (C-045; the mechanism is explained, Proposition 14); the shapes of the dearest trees beyond "split in half"; the count of bracketings per value; holes near the top (C-027).
 
 Exit: a formula, a recurrence or a clear statement of why there is none.
 
@@ -169,8 +169,9 @@ Updated 2026-12-15. Phase 2's main question is answered as far as current method
 
 1. ~~Total non-associativity (C-017, C-025; Phase 3).~~ Proved 2026-12-12 (Proposition 12, C-025, C-041; `tools/spectrum.py`). Added to the note (Section 5) and refereed (ninth review), which found it is in substance a known theorem (Huang and Lehtonen 2023, Theorem 4.3.1); credited.
 2. ~~A mechanical check of quoted bounds (IMP-011).~~ Done 2026-12-15: `tools/check_bounds.py` (F-026), in `run_checks.py`.
-3. By hand, by the author: put `note/taxed.pdf` in front of a person for review (AV-004; all eleven reviews so far are by Claude models); read Etherington on commutative non-associative arithmetic; submit the max, chain and size sequences to the OEIS (automated searches and submissions are blocked).
+3. ~~Why the dearest-tree exceptions occur.~~ Mechanism proved 2026-12-15 (Proposition 14; not yet refereed), and all 374 exceptions to n = 100,000 accounted for (C-044). Open: C-045.
+4. By hand, by the author: put `note/taxed.pdf` in front of a person for review (AV-004; all eleven reviews so far are by Claude models); read Etherington on commutative non-associative arithmetic; submit the max, chain and size sequences to the OEIS (automated searches and submissions are blocked).
 
-Later, from Phase 2: the shapes of the dearest trees, the count of bracketings per value, holes near the top (C-027), why the dearest-tree exceptions occur, and narrowing λ once there is a new idea.
+Later, from Phase 2: the shapes of the dearest trees, the count of bracketings per value, holes near the top (C-027), a proof of C-045, and narrowing λ once there is a new idea.
 
 Done from the previous list (2026-12-03 to 2026-12-12): the chain constants of C-026 refuted (Proposition 11, C-040, seventh review); the short note written (F-023) and refereed by a different model (eighth review). 2026-12-15: the near misses explained and D shown to be transcendental (Proposition 13, C-042, C-043, tenth review).

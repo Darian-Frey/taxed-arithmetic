@@ -30,6 +30,7 @@ CHECKS = [
     ("tools/primes_test.py", None, "quick", False),
     ("tools/chain.py 1e7", r"0\.3372554", "quick", False),
     ("tools/chain_density.py", r"C-026 refuted", "quick", False),
+    ("tools/dearest.py", r"just below the other maximum: confirmed", "quick", False),
     ("tools/check_bounds.py", r"all quoted bounds safe", "quick", False),
     ("tools/chain_series.py", r"confirmed for L < 1200", "quick", False),
     ("tools/spectrum.py", r"\(2n - 3\)!! for n <= 8: confirmed", "quick", False),
