@@ -149,8 +149,8 @@ The author and any AI partner working on the project; later, anyone who wants to
 ### F-023 Short note
 **Priority:** Should
 **Acceptance:**
-- `note/taxed.tex` states and proves everything in THEOREMS.md (Theorems 1–2, Corollaries, Propositions 5–11 and Corollary 9) for a reader outside the project, lists the open problems, and says which steps are computed and which script checks each
-- `pdflatex taxed.tex`, run twice in `note/`, builds `note/taxed.pdf` (12 pages since Proposition 13 was added) without warnings
+- `note/taxed.tex` states and proves everything in THEOREMS.md (Theorems 1–2, Corollaries, Propositions 5–8 and 10–14, and Corollary 9) for a reader outside the project, lists the open problems, and says which steps are computed and which script checks each
+- `pdflatex taxed.tex`, run twice in `note/`, builds `note/taxed.pdf` (13 pages since Proposition 14 was added) without warnings
 **Status:** Complete (2026-12-12)
 **Notes:** ROADMAP Phase 5. Byline "Shane Hartley, with Claude". Its numbering differs from THEOREMS.md. Not yet reviewed outside the project (AV-004).
 

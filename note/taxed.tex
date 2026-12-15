@@ -280,6 +280,55 @@ a gap below $0.0039$. The difference $384n/115 - M(n)$ is about $46$, $77$ and $
 \end{itemize}
 In the duals, a large number repeatedly absorbs small ones, so its high part behaves as a counter. The pretend bracketing chooses when that counter carries, at whatever bit just escapes what the potential sees. A potential that sees a fixed finite part of each number seems unable to close the gap.
 
+\subsection{When two dearest pieces are not enough}\label{sec:exceptions}
+
+One might expect a dearest bracketing to join two dearest pieces, so that $M(n)$ equals
+\[
+P(n) = \max_{1 \le i < n} M(i) \tx M(n-i).
+\]
+Always $P(n) \le M(n)$, and usually they are equal. Call $n$ an \emph{exception} if $P(n) < M(n)$. The first is $n = 88$. Here $M(87) = 280 = 100011000_2$, and $1 \tx 280 = 281$; the best that two maxima can do is $P(88) = 282$. But $279 = 100010111_2$ is also in $S(87)$, and adding $1$ to it carries three times, so $1 \tx 279 = 283 = M(88)$. Giving up $1$ in one piece is repaid by a longer run of carries. Write $v(x)$ for the exponent of the largest power of $2$ dividing $x$.
+
+\begin{proposition}\label{prop:exceptions}
+\begin{enumerate}
+\item For $w \ge 1$, $1 \tx w = w + 1 + v(w+1)$. If $w \equiv 3 \pmod 4$, then also $3 \tx w = w + 3 + v(w+1)$.
+\item Let $n \ge 2$, $d \ge 1$ and $w = M(n-1) - d \in S(n-1)$. Then
+\[
+M(n) \ge 1 \tx w = M(n-1) + 1 - d + v(w+1).
+\]
+If $1 \tx w > P(n)$, then $n$ is an exception and $v(w+1) \ge d + 1 + v(d)$.
+\item Let $n \ge 3$, $d \ge 1$ and $w = M(n-2) - d \in S(n-2)$, with $w \equiv 3 \pmod 4$. Then
+\[
+M(n) \ge 3 \tx w = M(n-2) + 3 - d + v(w+1).
+\]
+If $3 \tx w > P(n)$, then $n$ is an exception and $v(w+1) \ge d + 1$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(1) Adding $1$ to $w$ turns its $v(w+1)$ trailing $1$s into $0$s and the $0$ above them into a $1$, so $\s(w+1) = \s(w) + 1 - v(w+1)$. By F3, $c(1,w) = 1 + \s(w) - \s(w+1) = v(w+1)$. If $w \equiv 3 \pmod 4$, then $4$ divides $w+1$, so $\s(w+3) = \s(w+1) + 1$, and $c(3,w) = 2 + \s(w) - \s(w+3) = v(w+1)$.
+
+(2) Write $M = M(n-1)$. The bound is (1), since $1 \tx w \in S(n)$. Also $P(n) \ge 1 \tx M = M + 1 + v(M+1)$. So if $1 \tx w > P(n)$, then $v(w+1) \ge d + 1 + v(M+1)$. In particular $2^{d+1}$ divides $w + 1 = (M+1) - d$. Since $0 < d < 2^{d+1}$, it follows that $v(M+1) = v(d)$.
+
+(3) The bound is (1), since $3 = M(2)$ and so $3 \tx w \in S(n)$. Also $P(n) \ge 3 \tx M(n-2) \ge M(n-2) + 3$. So if $3 \tx w > P(n)$, then $v(w+1) > d$.
+\end{proof}
+
+So a drop of $1$ can win in (2) only if $M(n-1)$ is a multiple of $4$, and a drop of $2$ only if $M(n-1)$ is $1$ above a multiple of $16$. These conditions are necessary, not sufficient, since $P(n)$ also matters.
+
+These two moves account for every exception found. An exhaustive computation gives exactly $374$ exceptions with $n \le 100{,}000$, and in each of them every way of writing $M(n) = a \tx b$, with $a \in S(i)$, $b \in S(n-i)$ and $i \le n - i$, is one of the following.
+\begin{center}
+\begin{tabular}{lr}
+\toprule
+Ways of reaching $M(n)$ & Exceptions\\
+\midrule
+$1 \tx (M(n-1) - 1)$ only & $261$\\
+$3 \tx (M(n-2) - 1)$ only & $31$\\
+both of these & $80$\\
+$1 \tx (M(n-1) - 2)$ only & $2$\\
+\bottomrule
+\end{tabular}
+\end{center}
+The excess $M(n) - P(n)$ is $1$ in $370$ cases, $2$ at $n = 98{,}262$, and $3$ at $n = 19{,}664$, $58{,}963$ and $78{,}622$. The two drops of $2$, at $n = 39{,}314$ and $98{,}257$, are a warning about patterns in data: every one of the $110$ exceptions up to $30{,}000$ has a drop of $1$.
+
 \section{The chain}
 
 Let $\step(x) = x \tx 1 = x + 1 + \tau(x)$: adding $1$ to $x$, the carry runs through the $\tau(x)$ trailing $1$s of $x$ and stops at the first $0$, so there are exactly $\tau(x)$ carries. The \emph{chain from $s$} is $s, \step(s), \step(\step(s)), \dots$, and \emph{the chain} is the chain from $1$:
@@ -445,15 +494,15 @@ What is $\lambda$? Is it rational? The bounds leave $3.3352798 \le \lambda \le 3
 \end{problem}
 
 \begin{problem}
-Find an upper-bound method that is not a finite-window potential. Possible routes: one that tracks how the high parts of large numbers evolve, or an induction that uses the exact $M(n)$ for $n \le 30{,}000$.
+Find an upper-bound method that is not a finite-window potential. Possible routes: one that tracks how the high parts of large numbers evolve, or an induction that uses the exact $M(n)$ for $n \le 100{,}000$.
 \end{problem}
 
 \begin{problem}[holes]
-For $n \ge 9$, $S(n)$ fills $[2n-1, M(n)]$ except for a few \emph{holes} near the top. Up to $n = 30{,}000$ no $S(n)$ has more than $10$. Is the depth of the deepest hole below $M(n)$ bounded? The record depth rises $5, 6, 7, 8, 10, 12, 15$ at $n = 159, 313, 621, 1235, 1236, 4921, 9834$, roughly at doublings of $n$. But no new record appears between $9{,}835$ and $30{,}000$. If the number of holes is $o(n)$, then $|S(n)|/n \to \lambda - 2$.
+For $n \ge 9$, $S(n)$ fills $[2n-1, M(n)]$ except for a few \emph{holes} near the top. Up to $n = 100{,}000$ no $S(n)$ with $n \ge 9$ has more than $11$. Is the depth of the deepest hole below $M(n)$ bounded? The record depth rises $5, 6, 7, 8, 10, 12, 15$ at $n = 159, 313, 621, 1235, 1236, 4921, 9834$, roughly at doublings of $n$. But no new record appears between $9{,}835$ and $100{,}000$. If the number of holes is $o(n)$, then $|S(n)|/n \to \lambda - 2$.
 \end{problem}
 
 \begin{problem}[dearest-tree exceptions]
-Usually $M(n) = \max_i M(i) \tx M(n-i)$. For $2 \le n \le 30{,}000$ this fails at exactly $110$ values of $n$, the first two being $88$ and $583$. In $109$ of these the excess is $1$; at $n = 19{,}664$ it is $3$. Why do these exceptions occur, and how are they distributed?
+Does every exception $n$ in the sense of Section~\ref{sec:exceptions} have $M(n) = 1 \tx w$ with $w \in S(n-1)$, or $M(n) = 3 \tx w$ with $w \in S(n-2)$? This holds for all $374$ exceptions up to $100{,}000$. Are there infinitely many exceptions? Can the drop $M(n-1) - w$ be arbitrarily large?
 \end{problem}
 
 \begin{problem}[taxed complexity]
@@ -466,7 +515,7 @@ All programs, data and certificates are at
 \begin{center}\repo\end{center}
 under the MIT licence (code) and CC~BY~4.0 (text and data). The command
 \begin{center}\texttt{python3 tools/run\_checks.py}\end{center}
-runs every proof checker below in about $16$ seconds. Proposition~\ref{prop:series} is proved by hand, and \file{tools/chain_series.py} and \file{review/check_prop13.py} check it against slips.
+runs every proof checker below in under a minute on a recent desktop computer. Proposition~\ref{prop:series} is proved by hand, and \file{tools/chain_series.py} and \file{review/check_prop13.py} check it against slips. So is Proposition~\ref{prop:exceptions}; \file{tools/dearest.py} and \file{review/check_prop14.py} check it, and list the exceptions up to $30{,}000$. The list up to $100{,}000$ is in \file{data/exceptions.csv}.
 
 \begin{center}
 \small
@@ -485,9 +534,9 @@ Proposition~\ref{prop:chain} & $\gamma(L)$ for $L < 400$, exactly & \file{tools/
 \end{tabular}
 \end{center}
 
-All the checks use exact integer or rational arithmetic. The repository's THEOREMS.md gives the same results with fuller proofs, under different numbers. Theorems~\ref{thm:lower} and~\ref{thm:window} (apart from the base cases), Propositions~\ref{prop:fekete} and~\ref{prop:four}, and Lemmas~\ref{lem:potential}--\ref{lem:digits}, Proposition~\ref{prop:series} and Section~\ref{sec:spectrum} entire, are proved by hand; so is Theorem~\ref{thm:transcendental}, given the criterion of~\cite{DN}. The certificates themselves were found by linear programming (with constraint generation) and by heuristic search. Their correctness depends only on the exact checks, not on how they were found.
+All the checks use exact integer or rational arithmetic. The repository's THEOREMS.md gives the same results with fuller proofs, under different numbers. Theorems~\ref{thm:lower} and~\ref{thm:window} (apart from the base cases), Propositions~\ref{prop:fekete}, \ref{prop:four} and~\ref{prop:exceptions}, and Lemmas~\ref{lem:potential}--\ref{lem:digits}, Proposition~\ref{prop:series} and Section~\ref{sec:spectrum} entire, are proved by hand; so is Theorem~\ref{thm:transcendental}, given the criterion of~\cite{DN}. The certificates themselves were found by linear programming (with constraint generation) and by heuristic search. Their correctness depends only on the exact checks, not on how they were found.
 
-The programs under \file{review/} were written separately, from the statements alone, and share no code with the rest. They count carries column by column, where the main tools use F3. The data $S(n)$ for $n \le 30{,}000$ come from an exhaustive computation by the author's code (a Rust program, checked against the Python reference and a brute-force search). Only the range $n \le 300$ has been checked by independent code. Nothing in the proofs depends on the data beyond $n = 64$.
+The programs under \file{review/} were written separately, from the statements alone, and share no code with the rest. They count carries column by column, where the main tools use F3. The data $S(n)$ for $n \le 100{,}000$ come from an exhaustive computation by the author's code (a Rust program, checked against the Python reference and a brute-force search). The repository holds them for $n \le 30{,}000$; the rest take about eight minutes to regenerate. Only the range $n \le 700$ has been checked by code that computes $S(n)$ independently. Nothing in the proofs depends on the data beyond $n = 64$.
 
 \begin{thebibliography}{9}
 \bibitem{ASSU} A.~V. Aho, Y.~Sagiv, T.~G. Szymanski and J.~D. Ullman, Inferring a tree from lowest common ancestors with an application to the optimization of relational expressions, \emph{SIAM J. Comput.} 10 (1981) 405--421.
@@ -498,6 +547,6 @@ The programs under \file{review/} were written separately, from the statements a
 
 \section*{Acknowledgements}
 
-This project was carried out with Claude, an AI model made by Anthropic. Claude wrote the proofs, the programs and this note under the author's direction, and separate instances of Claude refereed each result adversarially (Claude Opus for the results, Claude Sonnet for this note). No human mathematician has yet checked the proofs, so the author welcomes corrections.
+This project was carried out with Claude, an AI model made by Anthropic. Claude wrote the proofs, the programs and this note under the author's direction, and separate instances of Claude refereed each result adversarially (Claude Opus for the earlier results, Claude Sonnet for the later ones and for this note). The exceptions are two additions made after the review of Proposition~\ref{prop:exceptions}: its part (3), and the term $v(d)$ in part (2). No human mathematician has yet checked the proofs, so the author welcomes corrections.
 
 \end{document}
