@@ -6,7 +6,7 @@ For each base b >= 3 and every n <= N:
                that it is 1 more for b^2 - b + 1 <= n <= b^2 - 1
   unreachable  exactly b, 2b, ..., b^2 and b^2 + 1 (checked up to N)
   first split  S(n) has one element for n < b^2 - 1 and more than one at n = b^2 - 1
-These are patterns in data, not proofs (AV-001).
+Proved by hand in THEOREMS.md Proposition 15; this compares them with the sets S(n).
 
 Usage: base_rules.py                  bases 3 to 12, N = b^2 + 60, computed here with taxed.py
        base_rules.py FILE BASE ...    results_baseB.csv files from taxed-rs N --base B --out DIR

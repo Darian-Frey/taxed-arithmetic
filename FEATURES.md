@@ -52,7 +52,14 @@ The author and any AI partner working on the project; later, anyone who wants to
 - `python3 tools/base_rules.py` tests C-047, C-048 and C-049 in bases 3 to 12 for n <= b^2 + 60, in about 1 s
 - With files from `taxed-rs N --base B --out DIR` it tests longer runs
 **Status:** Complete (2026-12-15)
-**Notes:** C-047, C-048, C-049. In the quick tier of `run_checks.py`. A check of patterns, not a proof.
+**Notes:** C-047, C-048, C-049. In the quick tier of `run_checks.py`. The proof is Proposition 15.
+
+### F-030 Check of the constructions in Proposition 15
+**Priority:** Should
+**Acceptance:**
+- `python3 tools/base_proof.py` builds the pair the proof gives for each reachable number, in bases 3 to 20, and checks it with column-by-column carries, in about 2 s
+**Status:** Complete (2026-12-15)
+**Notes:** C-047, C-048, C-049. In the quick tier of `run_checks.py`. Guards against slips; the proof does not depend on it.
 
 ### F-008 Dearest-tree exception check
 **Priority:** Should

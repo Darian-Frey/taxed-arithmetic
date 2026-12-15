@@ -30,6 +30,7 @@ CHECKS = [
     ("tools/primes_test.py", None, "quick", False),
     ("tools/chain.py 1e7", r"0\.3372554", "quick", False),
     ("tools/chain_density.py", r"C-026 refuted", "quick", False),
+    ("tools/base_proof.py", r"592817 numbers in bases 3 to 20, all correct", "quick", False),
     ("tools/base_rules.py", r"base rules: confirmed", "quick", False),
     ("tools/dearest.py", r"just below the other maximum: confirmed", "quick", False),
     ("tools/check_bounds.py", r"all quoted bounds safe", "quick", False),

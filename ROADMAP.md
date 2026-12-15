@@ -19,14 +19,15 @@ The tax is added to the value, so tax already paid changes later tax. If the tax
 
 The register of claims, with status, evidence and falsification conditions, is in [CLAIMS.md](CLAIMS.md). It was kept in this section until 2026-12-03 (D-010); the IDs are unchanged. Proofs are in [THEOREMS.md](THEOREMS.md), tool features in [FEATURES.md](FEATURES.md).
 
-In brief, as of 2026-12-15 (50 claims: 29 Supported, 11 Proposed, 10 Refuted):
+In brief, as of 2026-12-15 (50 claims: 32 Supported, 8 Proposed, 10 Refuted):
 
 - **Proved, sums of ones:** the minimum (C-004), the bottom window (C-012), the five unreachables (C-005).
+- **Proved, every base b ≥ 3:** the minimum, the unreachable numbers and the first n with two totals (C-047 to C-049, Proposition 15; not yet refereed).
 - **Proved, the dearest totals:** the ratio M(n)/n has a limit λ (C-031), with 3.3352798 ≤ λ ≤ 384/115 = 3.33913… (C-036 to C-039); how a dearest tree can avoid the two maxima (Proposition 14).
 - **Proved, the chain:** its densities, to more than 100 places and as series (C-024, C-040, C-042), and that they are transcendental (C-043).
 - **Proved, structure:** commutativity is the only identity between bracketings (C-025, C-041); in substance a known theorem.
 - **Established by computation:** every S(n) to n = 100,000, by two independent programs (F-016, F-028); the 374 dearest-tree exceptions there (C-044).
-- **Open conjectures:** holes within a bounded distance of the top (C-027); λ about 3.335 (C-032); size of S(n) about (λ − 2)n (C-033); complexity the inverse of the dearest total (C-034); every exception uses a piece of 1 or 3 (C-045); binary is the richest base (C-010); primes behave as chance predicts (C-022, C-023); the minimum, the unreachables and the first split in any base (C-047 to C-049).
+- **Open conjectures:** holes within a bounded distance of the top (C-027); λ about 3.335 (C-032); size of S(n) about (λ − 2)n (C-033); complexity the inverse of the dearest total (C-034); every exception uses a piece of 1 or 3 (C-045); binary is the richest base (C-010); primes behave as chance predicts (C-022, C-023).
 - **Refuted:** C-006, C-007, C-008, C-013, C-014, C-015, C-026, C-030, C-046, C-050.
 
 | Phase | State | Left to do |
@@ -35,7 +36,7 @@ In brief, as of 2026-12-15 (50 claims: 29 Supported, 11 Proposed, 10 Refuted):
 | 1 First theorems | Complete | — |
 | 2 The hard sequence | Main result done | Narrowing λ, C-027, C-045, tree shapes, bracketings per value |
 | 3 Structure | Hardest items done | Other number sets, more prime tests, π, size of the non-associativity, compounding, other generators |
-| 4 Variations | Started | Proofs of the base-b rules (C-047 to C-049), the dearest totals in other bases, then the other variations |
+| 4 Variations | Started | The dearest totals in other bases, then the other variations |
 | 5 Uses and write-up | Note done | A human reader, OEIS submissions, calculator, hardware and floating-point comparisons |
 
 ## 3. Phases
@@ -178,7 +179,7 @@ The canonical list of failure modes is [ATTACK_VECTORS.md](ATTACK_VECTORS.md). T
 
 Updated 2026-12-15.
 
-1. **Prove the rules for every base b ≥ 3.** The minimum (C-047), starting from the proof of Theorem 1; the first split at b² − 1 (C-049); then the unreachables (C-048), which need a bottom window like Theorem 2.
+1. **Referee Proposition 15** (the rules for every base b ≥ 3), then add it to the note.
 2. **The dearest totals in other bases.** Where the chain stops being the dearest (C-050), and whether max S(n)/n has a limit that can be found exactly for some b.
 3. **By hand, by the author.** Put `note/taxed.pdf` in front of a person for review (AV-004; all thirteen reviews so far are by Claude models); read Etherington on commutative non-associative arithmetic; compare OEIS A010062 and A233271 with the chain; submit the max, chain and size sequences to the OEIS (automated searches and submissions are blocked).
 
@@ -186,6 +187,7 @@ Left open in Phase 2: narrowing λ, which needs a new kind of argument (THEOREMS
 
 Finished actions, newest first:
 
+- 2026-12-15: the minimum, the unreachables and the first split proved for every base b ≥ 3 (Proposition 15).
 - 2026-12-15: a tool for any base (F-007), and rules for the minimum, the unreachables and the first split that hold in every base from 3 to 40 (C-047 to C-049, F-029).
 - 2026-12-15: every S(n) to n = 100,000 recomputed independently, no mismatch (F-028, AV-002).
 - 2026-12-15: why the dearest-tree exceptions occur (Proposition 14, C-044; twelfth and thirteenth reviews).

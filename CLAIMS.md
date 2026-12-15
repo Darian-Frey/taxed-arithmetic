@@ -447,41 +447,41 @@ Notation is defined in SPEC.md. Unless an entry says otherwise, Authors is: Shan
 **Reversal conditions.** Refuted if the falsification condition fires.
 
 ### C-047 The minimum in any base
-**Status:** Proposed
+**Status:** Supported
 **Domain:** Mathematical
-**Related:** C-004, C-010, C-048, C-049, AV-001, F-007, F-029
+**Related:** THEOREMS.md Proposition 15, C-004, C-010, C-048, C-049, AV-001, F-007, F-029
 
 **Statement.** Count the carries in base b ≥ 3 instead of base 2. Then min S(n) = n + ⌊(n − 1)/(b − 1)⌋, which is the n-th positive integer not divisible by b, except for b² − b + 1 ≤ n ≤ b² − 1, where it is 1 more. For b = 2 the formula gives 2n − 1, which is C-004, whose exceptions are n = 3 and n = 7.
 
 **Falsification conditions.** A base b ≥ 3 and an n where the minimum is anything else.
 
-**Current evidence.** Found 2026-12-15 from bases 3, 5, 7, 8, 10, 12 and 27 (n ≤ 2,000), then tested unchanged on bases not used to find it, 4, 6, 9, 11, 13, 17 and 25 (n ≤ 3,000), and then on every base from 3 to 40 (n ≤ b² + 2,000; n ≤ 20,000 for 3, 5, 7 and 11). No failure. No proof.
+**Current evidence.** Found 2026-12-15 from bases 3, 5, 7, 8, 10, 12 and 27 (n ≤ 2,000), then tested unchanged on bases not used to find it, 4, 6, 9, 11, 13, 17 and 25 (n ≤ 3,000), and then on every base from 3 to 40 (n ≤ b² + 2,000; n ≤ 20,000 for 3, 5, 7 and 11). No failure. Then proved by hand for every b ≥ 3, the same day (THEOREMS.md Proposition 15(a), (b)), not yet refereed.
 
 **Reversal conditions.** Refuted if the falsification condition fires.
 
 ### C-048 The unreachable numbers in any base
-**Status:** Proposed
+**Status:** Supported
 **Domain:** Mathematical
-**Related:** C-005, C-047, AV-001, F-007, F-029
+**Related:** THEOREMS.md Proposition 15, C-005, C-047, AV-001, F-007, F-029
 
 **Statement.** In base b ≥ 3 the positive integers that no bracketing of ones can reach are exactly b, 2b, 3b, …, b² and b² + 1: b + 1 numbers. Base 2 is different: its five are 2, 4, 5, 10 and 12 (C-005), where the pattern would give only 2, 4 and 5.
 
 **Falsification conditions.** A base b ≥ 3 in which one of these is reached, or another number is not.
 
-**Current evidence.** The same runs as C-047, over every number up to the largest n of each run. No failure. No proof. Whether b is prime makes no difference.
+**Current evidence.** The same runs as C-047, over every number up to the largest n of each run. No failure. Then proved by hand for every b ≥ 3, the same day (THEOREMS.md Proposition 15(d)), not yet refereed. Whether b is prime makes no difference.
 
 **Reversal conditions.** Refuted if the falsification condition fires.
 
 ### C-049 Bracketing first matters at b² − 1 ones
-**Status:** Proposed
+**Status:** Supported
 **Domain:** Mathematical
-**Related:** C-047, C-048, AV-001, F-007, F-029
+**Related:** THEOREMS.md Proposition 15, C-047, C-048, AV-001, F-007, F-029
 
 **Statement.** In base b ≥ 3, every bracketing of n ones gives the same total when n < b² − 1, and n = b² − 1 is the first n with more than one total. In base 2 the first is n = 4.
 
 **Falsification conditions.** A base b ≥ 3 where the first n with two totals is not b² − 1.
 
-**Current evidence.** The same runs as C-047. No failure. No proof.
+**Current evidence.** The same runs as C-047. No failure. Then proved by hand for every b ≥ 3, the same day (THEOREMS.md Proposition 15(c)), not yet refereed.
 
 **Reversal conditions.** Refuted if the falsification condition fires.
 

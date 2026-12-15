@@ -3,7 +3,7 @@
 > **Status:** Active
 > **Provenance:** Proofs written 2026-12-02; constructions machine-checked by `check_window.py`; revised the same day after an adversarial review
 > **Last reviewed:** 2026-12-15
-> **Why this status:** Two theorems, eight propositions and four corollaries proved (Propositions 8, 10 and 11 and Corollary 9 computer-assisted; Proposition 12 by hand, refereed 2026-12-12, and in substance known: Huang and Lehtonen 2023; Proposition 13 by hand, part (e) using a published theorem, refereed 2026-12-15; Proposition 14 by hand, refereed 2026-12-15), with the base cases 9 ≤ n ≤ 64 and the sets S(1) to S(8) by computation; Theorems 1–2 and Corollaries 3–4 reviewed adversarially on 2026-12-02, Proposition 5 and Corollary 6, Proposition 7, and Proposition 8, and Corollary 9, on 2026-12-03, and Proposition 10, on 2026-12-03, and Proposition 11 on 2026-12-12; no outside review
+> **Why this status:** Two theorems, nine propositions and four corollaries proved (Propositions 8, 10 and 11 and Corollary 9 computer-assisted; Proposition 12 by hand, refereed 2026-12-12, and in substance known: Huang and Lehtonen 2023; Proposition 13 by hand, part (e) using a published theorem, refereed 2026-12-15; Proposition 14 by hand, refereed 2026-12-15; Proposition 15, for every base b ≥ 3, by hand, not yet refereed), with the base cases 9 ≤ n ≤ 64 and the sets S(1) to S(8) by computation; Theorems 1–2 and Corollaries 3–4 reviewed adversarially on 2026-12-02, Proposition 5 and Corollary 6, Proposition 7, and Proposition 8, and Corollary 9, on 2026-12-03, and Proposition 10, on 2026-12-03, and Proposition 11 on 2026-12-12; no outside review
 
 ## Definitions
 
@@ -384,6 +384,88 @@ Part (b) is not used in (c) and (d). It is the general rule for a drop of 1 in e
 **What is proved and what is computed (AV-003).** The proposition is proved by hand. Parts (c) and (d) give the exact total the move reaches, and a condition that must hold if it beats the maxima; the condition is necessary, not sufficient, because whether the move wins also depends on P(n), which is computed. That *every* exception up to n = 100,000 comes from this move, with small piece 1 or 3, is computed (C-044, `tools/dearest.py`); that it is always so is only conjectured (C-045). Not explained: why the small piece is never larger than 3, and whether there are infinitely many exceptions.
 
 In plain terms: you would expect the dearest total for n ones to come from joining two dearest pieces. Usually it does. But the tax pays for long runs of carries, and a number just *below* a round binary number, such as 279 = 100010111, ends in a run of 1s, so adding 1 to it sets off a chain of carries. For n = 88: M(87) = 280 = 100011000 is the dearest total for 87 ones, and 1 ⊕ 280 = 281. Take the slightly cheaper 279 instead: you lose 1 at the start, but adding 1 now carries three times, giving 283. The best you can do with two maxima is 282. Giving up more than 1 is worth it only if it reaches a much rounder number, which is why it is so rare: a drop of 2 happens only twice in the first 100,000.
+
+## Proposition 15 (C-047, C-048, C-049, sums of ones in any base b ≥ 3)
+
+In this section b ≥ 2 is a fixed base, carries are counted in base b, a ⊕ c = a + c + (number of carries), and S(n) is the set of totals of n ones under this ⊕. Digits are base-b digits. Write φ(v) = v − ⌊v/b⌋, the number of integers from 1 to v that are not divisible by b, and g(n) = n + ⌊(n − 1)/(b − 1)⌋, the n-th positive integer not divisible by b. So φ(g(n)) = n, and φ(v) ≥ n exactly when v ≥ g(n).
+
+(a) For every b ≥ 2, every element of S(n) is at least g(n).
+
+Now let b ≥ 3.
+
+(b) min S(n) = g(n), except that min S(n) = g(n) + 1 for b² − b + 1 ≤ n ≤ b² − 1.
+
+(c) S(n) has exactly one element for n < b² − 1, and S(b² − 1) = {b² + b, b² + b + 1}.
+
+(d) The positive integers in no S(n) are exactly b, 2b, …, b² and b² + 1.
+
+**Lemma 15.1 (one unit carry pays for itself).** For every b ≥ 2 and a, c ≥ 1, φ(a ⊕ c) ≥ φ(a) + φ(c). More exactly, let k be the number of carries. If the units column does not carry, φ(a + c) = φ(a) + φ(c). If it does, φ(a + c + 1) = φ(a) + φ(c), and a + c + 1 is not divisible by b.
+
+*Proof.* Let r and s be the units digits of a and c. If r + s < b, then ⌊(a + c)/b⌋ = ⌊a/b⌋ + ⌊c/b⌋, so φ(a + c) = φ(a) + φ(c). If r + s ≥ b, then ⌊(a + c)/b⌋ is 1 larger, so φ(a + c) = φ(a) + φ(c) − 1. Since b < r + s + 1 ≤ 2b − 1, a + c + 1 is not divisible by b, so φ(a + c + 1) = φ(a + c) + 1 = φ(a) + φ(c). Now φ never decreases, and in the second case k ≥ 1. ∎
+
+**Proof of (a).** φ(1) = 1. By Lemma 15.1 and induction, every v in S(n) has φ(v) ≥ n, so v ≥ g(n). ∎ (For b = 2, g(n) = 2n − 1, and this is another proof of Theorem 1.)
+
+From here on b ≥ 3.
+
+**Proof of (c).** We show three things by strong induction on n: S(n) = {g(n)} for n ≤ b² − b, where g(n) < b² (*); S(n) = {g(n) + 1} = {b² + s + 1} for n = b² − b + s with 1 ≤ s ≤ b − 2; and S(b² − 1) is as stated. S(1) = {1}. Let v = a ⊕ c with a in S(i), c in S(j), i + j = n ≥ 2.
+
+(*) Indeed g(b² − b) = b² − b + (b − 1) = b² − 1, and g(b² − b + s) = b² + s for 1 ≤ s ≤ b − 1.
+
+*Both i, j ≤ b² − b.* Then a = g(i) and c = g(j) are not divisible by b, and φ(a) + φ(c) = n. If the units do not carry, put u = a + c: its units digit is r + s ≥ 2, so it is not 0. If they do, put u = a + c + 1. Either way Lemma 15.1 gives φ(u) = n with u not divisible by b, so u = g(n).
+
+- If n ≤ b² − b, then a + c ≤ u < b², so the b column does not carry. The tax is exactly the units carry, if any, and v = u = g(n).
+- If n = b² − b + s with 1 ≤ s ≤ b − 1, then u = b² + s and a + c ≥ b² while a, c < b². So the b column carries, once, and nothing carries above it. So v = u + 1 = b² + s + 1.
+
+*One of them, say i, above b² − b.* Then i = b² − b + s′ and n = b² − b + s with 1 ≤ s′ < s ≤ b − 1, so j = s − s′ ≤ b − 2 and c = j, while a = b² + s′ + 1 by induction (s′ ≤ b − 2). Here a + c = b² + s + 1. If s ≤ b − 2 nothing carries and v = b² + s + 1. If s = b − 1 the units carry once and v = b² + b + 1.
+
+The first case always occurs (take j = 1 if s = 1, or any split of n with both parts at most b² − b; for example i = b² − b and j = s). The second occurs with s = b − 1 because b ≥ 3: take s′ = 1. So S(b² − 1) = {b² + b, b² + b + 1}. ∎
+
+**Tight numbers.** Call x *tight* if x is in S(φ(x)). By Lemma 15.1, if a and c are tight and x = a ⊕ c has φ(x) = φ(a) + φ(c), then x is tight. This holds in each of these situations:
+
+- (T0) nothing carries;
+- (T1) the units carry and nothing else does: x = a + c + 1;
+- (T2) the units and exactly one other column carry, and x = a + c + 2 is divisible by b, so that φ(x) = φ(x − 1);
+- (T3) exactly one column carries, not the units, and x = a + c + 1 is divisible by b.
+
+If x is tight and not divisible by b, then x = g(φ(x)), so S(φ(x)) contains the bound in (a).
+
+**Lemma 15.2.** Every x ≥ 1 that is not divisible by b is tight, unless b² < x < b² + b.
+
+*Proof.* Write x = Hb² + L with 0 ≤ L < b², and L = tb + r with 1 ≤ r ≤ b − 1.
+
+*H = 0.* The digits 1, …, b − 1 are sums of ones with no carry, so they are tight (T0). For t ≥ 1 use induction on t: x = ((t − 1)b + b − 1) ⊕ r, where b − 1 + r ≥ b, so the units carry, and the b column then holds t ≤ b − 1 and does not (T1).
+
+*b² + b is tight.* It is (b² − 1) ⊕ (b − 1). The units hold 2b − 2 ≥ b and carry, the b column holds b − 1 + 1 and carries, and the total is b² + b − 2 + 2 (T2).
+
+*H = 1 and t ≥ 1.* x = (b² + b) ⊕ ((t − 1)b + r), with no carry (T0).
+
+For H ≥ 2 use strong induction on H, over all L not divisible by b.
+
+*H ≥ 2 and H not ≡ 1 (mod b).* First, Hb² is tight: it is ((H − 1)b² − 1) ⊕ (b² − 1). To see this, (H − 1)b² − 1 = (H − 2)b² + (b² − 1). It is tight by induction, or by the cases H = 0 and H = 1 (b² − 1 has b digit b − 1 ≥ 1). The units hold 2b − 2 and carry; the b column holds 2(b − 1) + 1 and carries; the b² column holds the last digit of H − 2 plus 1, which is below b because H ≢ 1. So there are two carries, and the total is Hb² − 2 + 2 (T2). Then x = Hb² ⊕ L with no carry (T0).
+
+*H = bm + 1, m ≥ 1, t ≥ 1.* x = (b² + b) ⊕ (mb³ + (t − 1)b + r) with no carry (T0). The second number has bm in place of H, and bm ≥ 2 is smaller.
+
+*H = bm + 1, m ≥ 1, t = 0, so x = mb³ + b² + r.*
+
+- If m is a power of b, put y = b^e + b² with e ≥ 3, so that x = y ⊕ r with no carry. Then y is tight: it is a ⊕ c with a = (b − 1)b^(e−1) + (b − 2)b + (b − 2) and c = b^(e−1) + b + 1. The units and the b column each hold b − 1 and do not carry. Column e − 1 holds b and carries into the empty column e. Any columns between are empty. The total is b^e + (b² − 1) + 1 = y (T3). Neither a nor c is divisible by b, since 1 ≤ b − 2. For a, the number in place of H is (b − 1)b^(e−3) ≥ 2; for c it is b^(e−3), which is 1 with t = 1 if e = 3, and at least 2 otherwise. Both are smaller than H = b^(e−2) + 1, so a and c are tight by induction or by the case H = 1.
+- Otherwise the digits of m sum to at least 2. Split m = m₁ + m₂ with m₁ a power of b, m₂ ≥ 1 and no carry. Then x = (m₁b³ + b² + r) ⊕ m₂b³ with no carry (T0). The first number is tight by induction. The second is bm₂ · b², and bm₂ ≥ 2 is not ≡ 1 (mod b), so it is tight by the first case for H ≥ 2 (bm₂ < H). ∎
+
+**Proof of (b).** Let x = g(n), so φ(x) = n and b does not divide x. If n is not in the range b² − b + 1 to b² − 1, then x is not between b² and b² + b, by (*) and because g increases. So x is tight and in S(n), and by (a) it is the minimum. In the exceptional range, (c) gives min S(n) = g(n) + 1. ∎
+
+**Proof of (d).** *Not reached.* By (c), for n ≤ b² − 1 the elements of S(n) are numbers below b² not divisible by b, or numbers from b² + 2 to b² + b + 1. By (a), for n ≥ b² they are at least g(b²) = b² + b + 1. So b, 2b, …, b² and b² + 1 are never reached.
+
+*Reached: x not divisible by b, x ≠ b² + 1.* By Lemma 15.2, or, for x = b² + r with 2 ≤ r ≤ b − 1, by (c).
+
+*Reached: x = Kb with K ≥ b + 1.* Put q = K − 1 ≥ b. Let p ≥ 1 be the lowest position, other than the units, where q has a non-zero digit, let j = p − 1, and let q₀ be the units digit of q. We write x = (Ab + u) ⊕ (Cb + w) with u, w digits from 1 to b − 1. Neither number is then divisible by b, so both are reached as long as neither is b² + 1.
+
+- *j = 0 or q₀ ≥ 1.* Take u = w = b − 1. The units carry, and we need A + C + 1 = q with exactly one carry when the 1 is fed into the last column of A and C; then the total is qb + (b − 2) + 2 = x. If j = 0, the last digits of A and C are b − 1 and q₀, which with the 1 hold b + q₀ and carry once. If j ≥ 1, the last digits are q₀ − 1 and 0, which absorb the 1, and the digits in column j are 1 and b − 1, which carry once. In both cases digit p of q is at least 1, so give A that digit less 1 and all the higher digits of q; with the carry they come to q, and nothing else carries. Neither number is b² + 1, as b − 1 ≠ 1.
+- *j ≥ 1 and q₀ = 0.* Take u = b − 2 and w = 1, so the units hold b − 1 and do not carry. We need A + C = q with exactly one carry; then the total is qb + (b − 1) + 1 = x. Let the digits in column j be 1 for A and b − 1 for C, and give A the higher digits as before. C = (b − 1)b^j ≠ b, so the second number is not b² + 1. The first is b² + 1 only if b = 3 and A = 3, that is j = 1 and q = 9, so x = 30; and in base 3, 30 = 12 ⊕ 16 (110 + 121 = 1001, with two carries), where 12 = b² + b and 16 = b² + 2b + 1 are reached. ∎
+
+**Computed parts (AV-003).** None: the proof is by hand. As checks against slips, `tools/base_proof.py` builds every pair used above and verifies it with a column-by-column carry count, for 592,817 numbers in bases 3 to 20, and `tools/base_rules.py` compares (b), (c) and (d) with the sets S(n) themselves; they agree in every base from 3 to 40. Not yet refereed.
+
+**Remark (why base 2 is different).** The proof uses b ≥ 3 in three places: b − 2 is a non-zero digit (Lemma 15.2 and (d)), 1 and b − 1 are different digits (d), and s′ = 1 ≤ b − 2 (c). In base 2, part (a) still holds, but 10 and 12 are unreachable as well, and n = 7 is an extra exception to the minimum (Corollaries 3 and 4).
+
+In plain terms: in base 10, adding ones normally gives the numbers 1, 2, …, 9, 11, 12, …, skipping every multiple of 10, because reaching a multiple of 10 always costs a carry, which pushes the total one further. The lemma says this is the best possible: each carry out of the units adds 1 to the total and skips one multiple of 10, and the two cancel exactly. The only trouble is at 100, where a carry runs through two columns and pushes the total two further, so 100 and 101 are both jumped over. After that there is always some way round. Whether the base is prime makes no difference.
 
 ## The sets S(1) to S(8)
 
