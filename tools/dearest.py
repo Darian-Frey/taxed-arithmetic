@@ -87,7 +87,9 @@ def main():
         assert ways, n
         for x, d, e in ways:
             assert x in (1, 2) and d == 0 and e >= 1, (n, ways)
-            assert v2(int(M[n - x]) - e + 1) >= e + 1, (n, ways)
+            # Proposition 14(c) for the piece 1, (d) for the piece 3
+            need = e + 1 + (v2(e) if x == 1 else 0)
+            assert v2(int(M[n - x]) - e + 1) >= need, (n, ways)
         kinds[tuple((x, e) for x, _, e in ways)] += 1
         found.append([n, m, best, " ".join(f"{int(M[x])}:{e}" for x, _, e in ways)])
 
@@ -105,7 +107,8 @@ def main():
         print(f"wrote {out.name}")
     saved = [[int(r["n"]), int(r["max"]), int(r["best_from_maxima"]), r["ways"]]
              for r in csv.DictReader(open(out))]
-    assert [s for s in saved if s[0] <= N] == found[:len(saved)], "exceptions.csv differs"
+    # exceptions.csv is complete to n = 100,000; a longer run must use --write
+    assert [s for s in saved if s[0] <= N] == found, "exceptions.csv differs"
     print("every way uses 1 or 3 and a number just below the other maximum: confirmed")
 
 

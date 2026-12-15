@@ -345,7 +345,7 @@ Notation is defined in SPEC.md. Unless an entry says otherwise, Authors is: Shan
 
 **Falsification conditions.** A recomputation that finds a different list, or another way of reaching M(n) at one of these n.
 
-**Current evidence.** Exhaustive computation of S(n) to n = 100,000 with `taxed-rs`, 2026-12-15 (7.6 min; its first 30,000 rows are identical to `results.csv`), then all ways listed by `tools/dearest.py`; the list is `data/exceptions.csv`. Of the 374, 261 use only the piece 1 and a drop of 1, 31 only the piece 3, and 80 either. Why the move works is proved (Proposition 14). Author's code only (AV-002). Extends C-035.
+**Current evidence.** Exhaustive computation of S(n) to n = 100,000 with `taxed-rs`, 2026-12-15 (7.6 min; its first 30,000 rows are identical to `results.csv`), then all ways listed by `tools/dearest.py`; the list is `data/exceptions.csv`. Of the 374, 261 use only the piece 1 and a drop of 1, 31 only the piece 3, and 80 either. The total each move reaches, and a necessary condition for it to win, are proved for both pieces (Proposition 14(c), (d)). Refereed 2026-12-15 (twelfth review): list, excesses and ways confirmed with independent code (`review/check_prop14.py`), but starting from the `taxed-rs` output, so the sets S(n) themselves are not independently computed beyond n = 700 (AV-002). The results for 30,000 < n ≤ 100,000 are not in the repository and take about 8 min to regenerate. Extends C-035.
 
 **Reversal conditions.** Refuted if a falsification condition fires.
 
@@ -523,13 +523,13 @@ Notation is defined in SPEC.md. Unless an entry says otherwise, Authors is: Shan
 **Domain:** Mathematical
 **Related:** C-044, C-045, THEOREMS.md Proposition 14, AV-001, F-027
 
-**Statement.** M(n) can be computed exactly by a recursion that remembers, for each smaller size, only the maximum M and whether M − 1 is also a total. Equivalently, no dearest tree needs a piece more than 1 below its own maximum.
+**Statement.** M(n) can be computed exactly by a recursion that remembers, for each smaller size, only the maximum M and whether M − 1 is also a total (as found by the same recursion).
 
 **Falsification conditions.** An n where this recursion gives less than M(n).
 
 **Current evidence.** Exact for every n ≤ 30,000. Suggested by that data on 2026-12-15 and then tested on an exhaustive run to n = 100,000, with the prediction made before the run finished.
 
-**Refutation.** The same day: it fails at n = 39,314 (M = 131,109, predicted 131,108) and at n = 98,257, and is right for every other n ≤ 100,000. In both cases the maximum for n − 1 is 1 above a multiple of 16 or more, so the best move drops by 2 (Proposition 14(c) with d = 2). Remembering the values down to M − 2 reproduces every M(n) to 100,000 (`topk`), but Proposition 14(c) allows any drop in principle, so this is not claimed for all n.
+**Refutation.** The same day: it fails at n = 39,314 (M = 131,109, predicted 131,108) and at n = 98,257, and is right for every other n ≤ 100,000. In both cases the maximum for n − 1 is 1 above a multiple of 16, as Proposition 14(c) requires for a drop of 2, and the best move drops by 2. Using the true answer to "is M − 1 a total?" instead of the recursion's own fails at the same two n (twelfth review). Remembering the values down to M − 2 reproduces every M(n) to 100,000 (`topk`), but Proposition 14(c) allows any drop in principle, so this is not claimed for all n.
 
 ### C-026 Exact chain constants
 **Status:** Refuted (2026-12-12)

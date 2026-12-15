@@ -3,7 +3,7 @@
 > **Status:** Active
 > **Provenance:** Proofs written 2026-12-02; constructions machine-checked by `check_window.py`; revised the same day after an adversarial review
 > **Last reviewed:** 2026-12-15
-> **Why this status:** Two theorems, eight propositions and four corollaries proved (Propositions 8, 10 and 11 and Corollary 9 computer-assisted; Proposition 12 by hand, refereed 2026-12-12, and in substance known: Huang and Lehtonen 2023; Proposition 13 by hand, part (e) using a published theorem, refereed 2026-12-15; Proposition 14 by hand, not yet refereed), with the base cases 9 ≤ n ≤ 64 and the sets S(1) to S(8) by computation; Theorems 1–2 and Corollaries 3–4 reviewed adversarially on 2026-12-02, Proposition 5 and Corollary 6, Proposition 7, and Proposition 8, and Corollary 9, on 2026-12-03, and Proposition 10, on 2026-12-03, and Proposition 11 on 2026-12-12; no outside review
+> **Why this status:** Two theorems, eight propositions and four corollaries proved (Propositions 8, 10 and 11 and Corollary 9 computer-assisted; Proposition 12 by hand, refereed 2026-12-12, and in substance known: Huang and Lehtonen 2023; Proposition 13 by hand, part (e) using a published theorem, refereed 2026-12-15; Proposition 14 by hand, refereed 2026-12-15), with the base cases 9 ≤ n ≤ 64 and the sets S(1) to S(8) by computation; Theorems 1–2 and Corollaries 3–4 reviewed adversarially on 2026-12-02, Proposition 5 and Corollary 6, Proposition 7, and Proposition 8, and Corollary 9, on 2026-12-03, and Proposition 10, on 2026-12-03, and Proposition 11 on 2026-12-12; no outside review
 
 ## Definitions
 
@@ -363,7 +363,9 @@ Write M(n) = max S(n), P(n) for the maximum over i of M(i) ⊕ M(n − i), and v
 
 (b) For x ≥ 2 and y ≥ 1, (x − 1) ⊕ y = (x ⊕ y) + v(x) − v(x + y) − 1. So lowering one piece by 1 raises the total exactly when v(x) ≥ v(x + y) + 2, and then v(y) = v(x + y): the lowered piece must end in at least two more zeros than the other.
 
-(c) Let n ≥ 2 and d ≥ 1, and suppose M(n − 1) − d is in S(n − 1). Then M(n) ≥ M(n − 1) + 1 − d + v(M(n − 1) − d + 1). If the right-hand side exceeds P(n), then n is an exception, and v(M(n − 1) − d + 1) ≥ d + 1; that is, M(n − 1) is exactly d − 1 above a multiple of 2^(d + 1).
+(c) Let n ≥ 2 and d ≥ 1, and suppose M(n − 1) − d is in S(n − 1). Then M(n) ≥ M(n − 1) + 1 − d + v(M(n − 1) − d + 1). If the right-hand side exceeds P(n), then n is an exception, and v(M(n − 1) − d + 1) ≥ d + 1 + v(d); that is, M(n − 1) is exactly d − 1 above a multiple of 2^(d + 1 + v(d)): of 4 for d = 1, of 16 for d = 2.
+
+(d) The same for the piece 3. Let n ≥ 3 and d ≥ 1, and suppose w = M(n − 2) − d is in S(n − 2) and w ≡ 3 (mod 4). Then M(n) ≥ M(n − 2) + 3 − d + v(w + 1). If the right-hand side exceeds P(n), then n is an exception, and v(w + 1) ≥ d + 1.
 
 **Proof.** Adding 1 to w turns its v(w + 1) trailing 1s into 0s and the 0 above them into a 1, so
 
@@ -373,11 +375,15 @@ Write M(n) = max S(n), P(n) for the maximum over i of M(i) ⊕ M(n − i), and v
 
 (b) By (*), s(x − 1) = s(x) − 1 + v(x) and s(x + y − 1) = s(x + y) − 1 + v(x + y). Put these in F3: going from x to x − 1 changes the carries by v(x) − v(x + y), and the plain sum by −1. The change is positive exactly when v(x) ≥ v(x + y) + 2. In that case y = (x + y) − x, where x is divisible by a higher power of 2 than x + y, so v(y) = v(x + y).
 
-(c) The total 1 ⊕ (M(n − 1) − d) is in S(n), and by (a) it equals the right-hand side; this is the bound. If it exceeds P(n), then M(n) > P(n). Also P(n) ≥ 1 ⊕ M(n − 1) ≥ M(n − 1) + 1, so v(M(n − 1) − d + 1) − d > 0. ∎
+(c) Write M for M(n − 1) and w = M − d. The total 1 ⊕ w is in S(n), and by (a) it equals the right-hand side; this is the bound. If it exceeds P(n), then M(n) > P(n). Also P(n) ≥ 1 ⊕ M = M + 1 + v(M + 1), so v(w + 1) − d > v(M + 1), that is, v(w + 1) ≥ d + 1 + v(M + 1). In particular 2^(d + 1) divides w + 1 = (M + 1) − d. Since 0 < d < 2^(d + 1), M + 1 and d end in the same number of zeros, so v(M + 1) = v(d).
 
-**What is proved and what is computed (AV-003).** The proposition is proved by hand and says when the move works. That *every* exception up to n = 100,000 comes from this move, with small piece 1 or 3, is computed (C-044, `tools/dearest.py`); that it is always so is only conjectured (C-045). Not explained: why the small piece is never larger than 3, and whether there are infinitely many exceptions.
+(d) The total 3 ⊕ w is in S(n), since 3 = M(2), and by (a) it equals the right-hand side. If it exceeds P(n), then M(n) > P(n). Also P(n) ≥ 3 ⊕ M(n − 2) ≥ M(n − 2) + 3, so v(w + 1) − d > 0. ∎
 
-In plain terms: you would expect the dearest total for n ones to come from joining two dearest pieces. Usually it does. But the tax pays for long runs of carries, and a number just *below* a round binary number, such as 279 = 100010111, ends in a run of 1s, so adding 1 to it sets off a chain of carries. For n = 88: M(87) = 280 = 100011000 is the dearest total for 87 ones, and 1 ⊕ 280 = 281. Take the slightly cheaper 279 instead: you lose 1 at the start, but adding 1 now carries three times, giving 283. The best you can do with two maxima is 282. Giving up more than 1 is worth it only if it reaches a much rounder number, which is why it is so rare: it happens twice in the first 100,000.
+Part (b) is not used in (c) and (d). It is the general rule for a drop of 1 in either piece of any split, and shows why such a drop rarely helps: the piece must end in more zeros than its partner, by at least two.
+
+**What is proved and what is computed (AV-003).** The proposition is proved by hand. Parts (c) and (d) give the exact total the move reaches, and a condition that must hold if it beats the maxima; the condition is necessary, not sufficient, because whether the move wins also depends on P(n), which is computed. That *every* exception up to n = 100,000 comes from this move, with small piece 1 or 3, is computed (C-044, `tools/dearest.py`); that it is always so is only conjectured (C-045). Not explained: why the small piece is never larger than 3, and whether there are infinitely many exceptions.
+
+In plain terms: you would expect the dearest total for n ones to come from joining two dearest pieces. Usually it does. But the tax pays for long runs of carries, and a number just *below* a round binary number, such as 279 = 100010111, ends in a run of 1s, so adding 1 to it sets off a chain of carries. For n = 88: M(87) = 280 = 100011000 is the dearest total for 87 ones, and 1 ⊕ 280 = 281. Take the slightly cheaper 279 instead: you lose 1 at the start, but adding 1 now carries three times, giving 283. The best you can do with two maxima is 282. Giving up more than 1 is worth it only if it reaches a much rounder number, which is why it is so rare: a drop of 2 happens only twice in the first 100,000.
 
 ## The sets S(1) to S(8)
 
@@ -503,6 +509,17 @@ A separate agent running Claude Sonnet refereed Section 4 of the short note (the
 - One major issue, of presentation: the conditions of Duverney and Nishioka's criterion were not stated or visibly checked. Now stated in full, with the data that meet them.
 - Other issues, minor or cosmetic, all repaired in the note: the irrationality paragraph, the values of η_odd, the bound Δ(i) ≤ 2^i and the chain from 0 spelt out; "nine decimal places" corrected to eight, here too (BUG-009); the list of hand-proved lemmas completed and the direct count's program named; symbols that clashed with other sections renamed; the date updated.
 - Literature: web searches for the chain, its step rule, its density and the series found no earlier source. A failed search does not show that the result is new (AV-005). The OEIS entries A010062 and A233271 are still to be compared by hand.
+
+### Twelfth review, 2026-12-15
+
+A separate agent running Claude Sonnet refereed Proposition 14 and claims C-044 to C-046. Its code is `review/check_prop14.py`.
+
+- Verdict: correct with repairs of scope and wording; no error in any step.
+- Six issues, five minor and one cosmetic, all repaired. Only the piece 1 was treated, although 31 exceptions use only the piece 3: part (d) added. The condition in (c) was described as saying when the move works; it is only necessary. C-046 credited (c) with "a multiple of 16", which it did not then give: (c) is now sharpened to 2^(d + 1 + v(d)), which does. C-046's "Equivalently" was not justified. An assertion in `tools/dearest.py` could not see extra exceptions in a longer run. One ambiguous "it".
+- Part (d) and the sharper form of (c) were written in answer to the review, so the reviewer has not seen them. Both agree with all the data to n = 100,000 (343 wins by the piece 1 and 111 by the piece 3, no violations).
+- Confirmed without the author's data: (a) and (b) over wide ranges; S(n) from the definition for n ≤ 700, which covers n = 88 and 583; the bound in (c) for n ≤ 200. Confirmed from the data of `taxed-rs`: the 374 exceptions, their excesses and every way of reaching them, and the two failures of C-046, with the reviewer's own recursion.
+- Not checked: the maxima for n > 700 by anything that does not start from `taxed-rs` output (AV-002). The reviewer's recursion gives the same maxima to n = 100,000, but it yields only lower bounds.
+- Literature: two web searches found no earlier source for the mechanism. A failed search does not show that the result is new (AV-005).
 
 ## Not yet done
 

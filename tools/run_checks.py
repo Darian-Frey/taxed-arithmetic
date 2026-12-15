@@ -42,6 +42,7 @@ CHECKS = [
     ("review/check_prop11.py", r"VERDICT: PASS", "quick", False),
     ("review/check_prop12.py", r"VERDICT: PASS", "quick", False),
     ("review/check_prop13.py", r"VERDICT: PASS", "quick", False),
+    ("review/check_prop14.py", r"VERDICT: PASS", "quick", False),
     ("review/check_note.py quick", r"ALL OK", "quick", False),
     ("review/check_prop8.py", r"violations 0,", "full", False),
     ("review/compare.py 300 data/results.csv", r"mismatches 0", "full", False),
