@@ -168,7 +168,7 @@ The canonical list of failure modes is [ATTACK_VECTORS.md](ATTACK_VECTORS.md). T
 Updated 2026-12-15. Phase 2's main question is answered as far as current methods reach: 3.3352798 ≤ λ < 3.33914 (Propositions 5 to 10 and Corollary 9, all refereed); narrowing it further needs a new kind of argument (THEOREMS.md Proposition 10, "What did not help"). The short note is written and refereed (F-023, eighth review).
 
 1. ~~Total non-associativity (C-017, C-025; Phase 3).~~ Proved 2026-12-12 (Proposition 12, C-025, C-041; `tools/spectrum.py`). Added to the note (Section 5) and refereed (ninth review), which found it is in substance a known theorem (Huang and Lehtonen 2023, Theorem 4.3.1); credited.
-2. A mechanical check of quoted bounds (IMP-011): bounds have been rounded the unsafe way five times (AV-012).
+2. ~~A mechanical check of quoted bounds (IMP-011).~~ Done 2026-12-15: `tools/check_bounds.py` (F-026), in `run_checks.py`.
 3. By hand, by the author: put `note/taxed.pdf` in front of a person for review (AV-004; all eleven reviews so far are by Claude models); read Etherington on commutative non-associative arithmetic; submit the max, chain and size sequences to the OEIS (automated searches and submissions are blocked).
 
 Later, from Phase 2: the shapes of the dearest trees, the count of bracketings per value, holes near the top (C-027), why the dearest-tree exceptions occur, and narrowing λ once there is a new idea.

@@ -101,7 +101,7 @@ def compare(name, lo, hi, claim):
     ok &= side != "NOT SEPARATED from"
     gap = min(abs(lo - claim), abs(hi - claim))
     print(f"{name}: limit lies in [{digits(lo)}, {digits(hi)}] (width {sci_down(hi - lo)})")
-    print(f"           C-026 claimed {claim} = {digits(claim)}; the limit is {side} it, by at least {sci_down(gap)}")
+    print(f"           C-026 claimed {claim} = {digits(claim)}...; the limit is {side} it, by at least {sci_down(gap)}")
 
 
 for name, w, direct, claim in (("all terms", lambda t: 1, cnt, F(86, 255)),

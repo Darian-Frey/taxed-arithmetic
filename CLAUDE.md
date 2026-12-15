@@ -74,7 +74,7 @@ Python 3.10 or later, numpy. `run_checks.py` lists every check, the text each mu
 ## Pitfalls
 
 - See ATTACK_VECTORS.md for the canonical list.
-- Round lower bounds down and upper bounds up, in every document and printout (AV-012).
+- Round lower bounds down and upper bounds up, in every document and printout, and mark truncated decimals with "…" (AV-012). `tools/check_bounds.py` enforces this in the quick tier; text that cites a past mistake goes in double quotes or in its ALLOWED list.
 - Figures for M(n) beyond n = 30,000 are lower bounds, not values (AV-011). Lower bounds still prove things: any real bracketing bounds λ from below (Proposition 5).
 - The OEIS blocks automated searches; sequence lookups have to be done by hand by the author.
 - `taxed.py` time grows as n^4 (n = 1,000: 11 minutes). `taxed-rs` grows as about n^1.8 (n = 8,000: 30 s), but `witnesses.csv` grows as n^2: 0.9 GB at n = 8,000.

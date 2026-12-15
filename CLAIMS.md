@@ -431,7 +431,7 @@ Notation is defined in SPEC.md. Unless an entry says otherwise, Authors is: Shan
 
 **Falsification conditions.** Longer runs in which either quantity fails to settle, or settles away from the stated value. For 9/13: more digits that disagree with 0.692307….
 
-**Current evidence.** `chain.py` to 10^9 (337,254,909 terms), 2026-12-03: density 0.3372549, odd fraction 0.6918605, both unchanged in the 7th digit from 10^7 to 10^9. The two approximate values stand. The 9/13 guess is ruled out: 9/13 = 0.6923077 disagrees in the 4th digit. The exact values conjectured in C-026 (86/255 and 119/172) were refuted on 2026-12-12; the true values are given to more than 100 places in C-040, and both limits exist (proved there). Supported from 2026-12-12 for the two limits only: the aside "The second may be 9/13" in the Statement is refuted (the odd share is 0.6918604646…, not 9/13 = 0.6923076…), and is kept only because statements are not edited.
+**Current evidence.** `chain.py` to 10^9 (337,254,909 terms), 2026-12-03: density 0.3372549, odd fraction 0.6918605, both unchanged in the 7th digit from 10^7 to 10^9. The two approximate values stand. The 9/13 guess is ruled out: 9/13 = 0.692307… disagrees in the 4th digit. The exact values conjectured in C-026 (86/255 and 119/172) were refuted on 2026-12-12; the true values are given to more than 100 places in C-040, and both limits exist (proved there). Supported from 2026-12-12 for the two limits only: the aside "The second may be 9/13" in the Statement is refuted (the odd share is 0.6918604646…, not 9/13 = 0.6923076…), and is kept only because statements are not edited.
 
 **Reversal conditions.** Refuted if a falsification condition fires.
 
@@ -503,7 +503,7 @@ Notation is defined in SPEC.md. Unless an entry says otherwise, Authors is: Shan
 
 **Current evidence.** `chain.py` to 10^9, 2026-12-03, and a check of the differences at checkpoints up to 10^8: both stay below 10 throughout, while x grows by a factor of 10^5. The denominator 255 = 2^8 − 1 suggests a cycle in the low 8 binary digits, which would give a proof (ROADMAP Phase 3, "Explain the two chain constants"). Pattern only, so Proposed (AV-001).
 
-**Refutation.** Proved false, 2026-12-12 (THEOREMS.md Proposition 11): the chain repeats itself, shifted by 2^L, above each 2^L − 1, which gives an exact recursion for the counts. The density is D = 0.33725490219361…, larger than 86/255 by 2.328… × 10⁻¹⁰ (about 2⁻³²), and the odd density is larger than 7/30 by 5.42 × 10⁻²⁰ (about 2⁻⁶⁴); so terms − 86x/255 grows in proportion to x. It stays near 10 up to x = 2^32 and becomes clear only from about 2^36, which is why the runs to 10^9 matched to eight decimal places; a direct count shows it reaching 270 at x = 2^40. Why it came so close (computed, not proved): D = 86/255 + 1/(2^32 − 1) + ε with ε about 2⁻¹²⁸, so in binary D is the 8-digit repeating pattern of 86/255 with one extra 1 in every 32 digits; and D_odd = 7/30 + 1/(2^64 − 1) + ε′ with ε′ much smaller. Proved and explained 2026-12-15 (C-042, Proposition 13): 86/255 and 7/30 are the sums of the first terms of rapidly converging series. Replaced by C-040.
+**Refutation.** Proved false, 2026-12-12 (THEOREMS.md Proposition 11): the chain repeats itself, shifted by 2^L, above each 2^L − 1, which gives an exact recursion for the counts. The density is D = 0.33725490219361…, larger than 86/255 by 2.328… × 10⁻¹⁰ (about 2⁻³²), and the odd density is larger than 7/30 by 5.42… × 10⁻²⁰ (about 2⁻⁶⁴); so terms − 86x/255 grows in proportion to x. It stays near 10 up to x = 2^32 and becomes clear only from about 2^36, which is why the runs to 10^9 matched to eight decimal places; a direct count shows it reaching 270 at x = 2^40. Why it came so close (computed, not proved): D = 86/255 + 1/(2^32 − 1) + ε with ε about 2⁻¹²⁸, so in binary D is the 8-digit repeating pattern of 86/255 with one extra 1 in every 32 digits; and D_odd = 7/30 + 1/(2^64 − 1) + ε′ with ε′ much smaller. Proved and explained 2026-12-15 (C-042, Proposition 13): 86/255 and 7/30 are the sums of the first terms of rapidly converging series. Replaced by C-040.
 
 ### C-006 S(n) is a full interval for n ≥ 24
 **Status:** Refuted (2026-12-02)
@@ -558,7 +558,7 @@ Notation is defined in SPEC.md. Unless an entry says otherwise, Authors is: Shan
 
 **Falsification conditions.** Exact values of max S(n) whose ratio to n settles away from 10/3, or a proof of a different limit, or of no limit.
 
-**Current evidence.** Exact values to n = 1,000 (2026-12-03): the ratio rises slowly, 3.29 at n = 300, 3.306 at 500, 3.316 at 700, 3.319 at 1,000, and lies between 3.315 and 3.322 for 901 ≤ n ≤ 1,000. Consistent with 10/3 = 3.3333 but not yet close. Iterating M(i) ⊕ M(n − i) beyond the computed range gives a lower bound with ratio 3.3339 at n = 10,000 and 3.3344 at n = 20,000. This is lower-bound evidence only, and the last figure is already above 10/3 = 3.3333, so the limit, if it exists, may be slightly larger.
+**Current evidence.** Exact values to n = 1,000 (2026-12-03): the ratio rises slowly, 3.29 at n = 300, 3.306 at 500, 3.316 at 700, 3.319 at 1,000, and lies between 3.315 and 3.322 for 901 ≤ n ≤ 1,000. Consistent with 10/3 = 3.3333… but not yet close. Iterating M(i) ⊕ M(n − i) beyond the computed range gives a lower bound with ratio 3.3339 at n = 10,000 and 3.3344 at n = 20,000. This is lower-bound evidence only, and the last figure is already above 10/3 = 3.3333…, so the limit, if it exists, may be slightly larger.
 
 **Refutation.** Proved false, 2026-12-03 (THEOREMS.md Proposition 5 and Corollary 6): M is superadditive, so the limit is the supremum of M(n)/n, and an explicit bracketing of 6,800 ones totals 22,667 > 10 × 6,800 / 3. The lower bound quoted above (3.3339 at n = 10,000) already implied this, because lower bounds come from real bracketings; the connection was not seen until the n = 30,000 run. Replaced by C-031 and C-032.
 
@@ -571,7 +571,7 @@ Notation is defined in SPEC.md. Unless an entry says otherwise, Authors is: Shan
 
 **Falsification conditions.** Failure of C-013 or C-014, or sizes that diverge from 4n/3.
 
-**Current evidence.** Size divided by n: 1.297 at n = 300, 1.310 at 500, 1.319 at 700, 1.321 at 1,000, against 4/3 = 1.3333; rising slowly, like C-014. C-013 has failed, but only in its constant. The argument needs only that the number of holes stays small compared with n, and no S(n) with n ≤ 1,000 has more than 5. So C-027 can replace C-013 in the derivation, and this claim stands.
+**Current evidence.** Size divided by n: 1.297 at n = 300, 1.310 at 500, 1.319 at 700, 1.321 at 1,000, against 4/3 = 1.3333…; rising slowly, like C-014. C-013 has failed, but only in its constant. The argument needs only that the number of holes stays small compared with n, and no S(n) with n ≤ 1,000 has more than 5. So C-027 can replace C-013 in the derivation, and this claim stands.
 
 **Refutation.** 2026-12-03: one of its falsification conditions, failure of C-014, has fired. The data agree: size/n is 1.33320 at n = 5,000 and 1.33483 at n = 30,000, above 4/3 and rising. Replaced by C-033.
 

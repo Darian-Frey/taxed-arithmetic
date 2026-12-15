@@ -32,6 +32,15 @@ Severity vocabulary: low | medium | high.
 
 ## Fixed
 
+### BUG-010: `verify_potential.py` printed its upper bound rounded down
+**Status:** fixed (2026-12-15)
+**Found:** 2026-12-15 (first run of `tools/check_bounds.py`)
+**Location:** tools/verify_potential.py, step 1 output
+**Severity:** low
+**Description.** It printed "64/19 = 3.368421", which is below 64/19 = 3.3684210…, so as a bound for λ the decimal was rounded the unsafe way (AV-012). The exact fraction beside it, and the check itself, were right.
+**Reproduction.** Run the version at commit 038abc7.
+**Notes.** Now truncated and marked "...". `tools/chain_density.py` printed unmarked truncations of 86/255, 7/30 and 119/172, also marked now.
+
 ### BUG-009: Agreement with 86/255 overstated by one decimal place
 **Status:** fixed (2026-12-15)
 **Found:** 2026-12-15 (eleventh review, issue 6)

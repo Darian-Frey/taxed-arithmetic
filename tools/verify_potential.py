@@ -63,7 +63,7 @@ assert (An - D) * (1 << J0) > An, "tail not decreasing at J0"
 assert tail(J0) <= Kn, f"tail bound {Fraction(tail(J0), D)} > K; raise J0"
 bound = 1 + A + h[1] + K
 print(f"step 1: E <= K = {K} for all a, b (max E over checked range = {Fraction(worst, D)}; tail from c = 2^{J0}).")
-print(f"        Hence lambda <= 1 + A + h(1) + K = {bound} = {float(bound):.6f}")
+print(f"        Hence lambda <= 1 + A + h(1) + K = {bound} = {bound.numerator * 10**6 // bound.denominator / 10**6:.6f}... (truncated)")
 assert str(bound) == cert["bound"]
 
 

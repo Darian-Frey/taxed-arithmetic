@@ -115,6 +115,14 @@ The author and any AI partner working on the project; later, anyone who wants to
 **Status:** Complete (2026-12-12)
 **Notes:** THEOREMS.md Proposition 11, C-040; in the quick tier of `run_checks.py`.
 
+### F-026 Check of quoted bounds
+**Priority:** Should
+**Acceptance:**
+- `python3 tools/check_bounds.py` recomputes the proved constants exactly and fails if any decimal of them quoted in the Markdown documents, the note or the output of four scripts is rounded the unsafe way, is not a truncation, or makes a false inequality; it also checks listed key figures against `data/` and CLAIMS.md; in about 7 s
+- It first plants 26 errors of the kinds made in the past and fails if any is missed
+**Status:** Complete (2026-12-15)
+**Notes:** IMP-011, AV-012. Deliberate exceptions, mostly history, are listed in the script with reasons. When a listed figure's wording changes, its pattern must be updated; the script says so.
+
 ### F-025 Series for the chain densities
 **Priority:** Should
 **Acceptance:**
