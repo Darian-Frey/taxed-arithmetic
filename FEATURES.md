@@ -115,6 +115,13 @@ The author and any AI partner working on the project; later, anyone who wants to
 **Status:** Complete (2026-12-12)
 **Notes:** THEOREMS.md Proposition 11, C-040; in the quick tier of `run_checks.py`.
 
+### F-025 Series for the chain densities
+**Priority:** Should
+**Acceptance:**
+- `python3 tools/chain_series.py` checks the formulas of Proposition 13 in exact arithmetic, for all terms and for odd terms: Δ against a direct run of the chain, the digit rule for P(x) for x < 4,096, Δ(L) and e(L) for L < 1,200, and the series against the interval for each density, including the sign at i = 7; in about 2 s
+**Status:** Complete (2026-12-15)
+**Notes:** THEOREMS.md Proposition 13, C-042. In the quick tier of `run_checks.py`.
+
 ### F-024 Associative spectrum check
 **Priority:** Should
 **Acceptance:**
@@ -126,7 +133,7 @@ The author and any AI partner working on the project; later, anyone who wants to
 **Priority:** Should
 **Acceptance:**
 - `note/taxed.tex` states and proves everything in THEOREMS.md (Theorems 1–2, Corollaries, Propositions 5–11 and Corollary 9) for a reader outside the project, lists the open problems, and says which steps are computed and which script checks each
-- `pdflatex taxed.tex`, run twice in `note/`, builds `note/taxed.pdf` (10 pages since Proposition 12 was added) without warnings
+- `pdflatex taxed.tex`, run twice in `note/`, builds `note/taxed.pdf` (11 pages since Proposition 13 was added) without warnings
 **Status:** Complete (2026-12-12)
 **Notes:** ROADMAP Phase 5. Byline "Shane Hartley, with Claude". Its numbering differs from THEOREMS.md. Not yet reviewed outside the project (AV-004).
 

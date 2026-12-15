@@ -1,6 +1,6 @@
 > **Status:** Active
 > **Provenance:** Shane Hartley (direction, review, repository); Claude (definitions, proofs, code and documents, from 2026-11-30); Claude subagent (adversarial review of THEOREMS.md, 2026-12-02)
-> **Last reviewed:** 2026-12-12
+> **Last reviewed:** 2026-12-15
 > **Why this status:** Definition fixed, first theorems proved and refereed once, computed to n = 30,000. Phase 2 (the dearest totals) in progress; the 10/3 conjecture refuted.
 
 # Taxed Arithmetic
@@ -19,9 +19,10 @@ Headline results so far (see [CLAIMS.md](CLAIMS.md) and [THEOREMS.md](THEOREMS.m
 - Exactly five positive integers cannot be built from 1s: 2, 4, 5, 10 and 12.
 - Different bracketings of x1 ⊕ … ⊕ xn always give different functions, for every n, so ⊕ is as non-associative as an operation can be; the only identity between bracketings is commutativity. This is in substance a known theorem (Huang and Lehtonen 2023) about commutative operations with a neutral element, adapted to the positive integers.
 - The dearest total of n ones, divided by n, tends to a limit λ with 3.33527 < λ < 3.33914 (λ ≤ 384/115). It was conjectured to be exactly 10/3, which is now ruled out. Every total of n ones is at most 4n − 3.
+- The chain 1, 1 ⊕ 1, (1 ⊕ 1) ⊕ 1, … hits a proportion D = 1/3 + 1/255 + 1/(2^32 − 1) + … of the integers. It looks like 86/255, which is the sum of the first terms of that series, but D is transcendental.
 - None of the associated integer sequences was in the OEIS on 2026-12-02.
 
-A self-contained 8-page write-up of every proved result is in [note/taxed.pdf](note/taxed.pdf) (source `note/taxed.tex`).
+A self-contained 11-page write-up of every proved result is in [note/taxed.pdf](note/taxed.pdf) (source `note/taxed.tex`).
 
 ## Quick start
 

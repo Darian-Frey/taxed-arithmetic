@@ -2,8 +2,8 @@
 
 > **Status:** Active
 > **Provenance:** Proofs written 2026-12-02; constructions machine-checked by `check_window.py`; revised the same day after an adversarial review
-> **Last reviewed:** 2026-12-12
-> **Why this status:** Two theorems, six propositions and four corollaries proved (Propositions 8, 10 and 11 and Corollary 9 computer-assisted; Proposition 12 by hand, refereed 2026-12-12, and in substance known: Huang and Lehtonen 2023), with the base cases 9 ≤ n ≤ 64 and the sets S(1) to S(8) by computation; Theorems 1–2 and Corollaries 3–4 reviewed adversarially on 2026-12-02, Proposition 5 and Corollary 6, Proposition 7, and Proposition 8, and Corollary 9, on 2026-12-03, and Proposition 10, on 2026-12-03, and Proposition 11 on 2026-12-12; no outside review
+> **Last reviewed:** 2026-12-15
+> **Why this status:** Two theorems, seven propositions and four corollaries proved (Propositions 8, 10 and 11 and Corollary 9 computer-assisted; Proposition 12 by hand, refereed 2026-12-12, and in substance known: Huang and Lehtonen 2023; Proposition 13 by hand, part (e) using a published theorem, refereed 2026-12-15), with the base cases 9 ≤ n ≤ 64 and the sets S(1) to S(8) by computation; Theorems 1–2 and Corollaries 3–4 reviewed adversarially on 2026-12-02, Proposition 5 and Corollary 6, Proposition 7, and Proposition 8, and Corollary 9, on 2026-12-03, and Proposition 10, on 2026-12-03, and Proposition 11 on 2026-12-12; no outside review
 
 ## Definitions
 
@@ -251,13 +251,13 @@ and the tail from L = L₀ on is at most Σ_{L≥L₀} L/2^L = (L₀ + 1)/2^(L�
 
 **The computation.** `tools/chain_density.py` computes c(L) exactly for every L < 400, with exact fractions, and so places D and D_odd in intervals of width below 6.3 × 10⁻¹¹⁸. These lie strictly above 86/255 and 7/30, and the interval they give for D_odd/D lies strictly below 119/172. This proves (b) and (c). ∎
 
-**Remark (a closed form; the proof is only sketched).** Let T(L) = N(2^L − 1), the position of 2^L − 1 in the chain, with T(0) = 0, and Δ(i) = T(i + 1) − T(i) (so Δ = 1, 1, 2, 3, 6, 11, 22, 43, …). A refinement of Lemma 11.2 shows that the position at which the chain from x joins, counted back, is additive over the binary digits of x, and summing the recursion then gives
+**Remark (a closed form; sketched here, proved as Proposition 13(c)).** Let T(L) = N(2^L − 1), the position of 2^L − 1 in the chain, with T(0) = 0, and Δ(i) = T(i + 1) − T(i) (so Δ = 1, 1, 2, 3, 6, 11, 22, 43, …). A refinement of Lemma 11.2 shows that the position at which the chain from x joins, counted back, is additive over the binary digits of x, and summing the recursion then gives
 
     D = 1 − Σ_{i≥0} Δ(i)/(2^(2^i) + 1) = 1 − 1/3 − 1/5 − 2/17 − 3/257 − 6/65537 − 11/4294967297 − …,
 
 a series over the Fermat numbers 3, 5, 17, 257, 65537, … . The script checks that the closed form agrees with the interval; the proof of (b) and (c) does not use it. Its partial sums are 2/3, 7/15, 89/255, 22108/65535, …, so it does not by itself explain why 86/255 came so close. (An earlier version of this Remark said it did; that was wrong, as the seventh review pointed out.)
 
-**Remark (the near miss; computed, not proved).** Running `tools/chain_density.py 1200` (c(L) for L < 1200) places D and D_odd within 2⁻¹¹⁸⁸ and gives D = 86/255 + 1/(2^32 − 1) + ε with ε = 2⁻¹²⁸(1 + δ), |δ| < 10⁻³. (An earlier version said "to within 2⁻¹¹⁸⁹", which rounded the wrong way, and credited `review/check_prop11.py`, which stops at L < 400; eighth review.) In binary 86/255 = 0.01010110 01010110 … repeats the 8 digits 01010110, while D = 0.01010110 01010110 01010110 01010111 …: the same pattern, with one extra 1 in every block of 32 digits, for the first 124 digits, after which ε shows. So the chain follows 86/255 extremely closely, and the extra 1/(2^32 − 1) per unit of x is what separates the counts, by about x/2^32. Likewise D_odd = 7/30 + 1/(2^64 − 1) + ε′ with ε′ = 2⁻¹⁰²⁴(1 + δ′), |δ′| < 10⁻³; this needs the computation to L < 1200, since at L < 400 the sign of ε′ is not settled. Why these patterns appear is not explained, and whether D is rational is not known.
+**Remark (the near miss; computed, not proved).** Running `tools/chain_density.py 1200` (c(L) for L < 1200) places D and D_odd within 2⁻¹¹⁸⁸ and gives D = 86/255 + 1/(2^32 − 1) + ε with ε = 2⁻¹²⁸(1 + δ), |δ| < 10⁻³. (An earlier version said "to within 2⁻¹¹⁸⁹", which rounded the wrong way, and credited `review/check_prop11.py`, which stops at L < 400; eighth review.) In binary 86/255 = 0.01010110 01010110 … repeats the 8 digits 01010110, while D = 0.01010110 01010110 01010110 01010111 …: the same pattern, with one extra 1 in every block of 32 digits, for the first 124 digits, after which ε shows. So the chain follows 86/255 extremely closely, and the extra 1/(2^32 − 1) per unit of x is what separates the counts, by about x/2^32. Likewise D_odd = 7/30 + 1/(2^64 − 1) + ε′ with ε′ = 2⁻¹⁰²⁴(1 + δ′), |δ′| < 10⁻³; this needs the computation to L < 1200, since at L < 400 the sign of ε′ is not settled. Proposition 13 proves these patterns, explains them as the first terms of rapidly converging series, and shows that D and D_odd are transcendental.
 
 **Computed parts (AV-003).** The values c(L) for L < 400 and the resulting intervals. Lemmas 11.1 and 11.2 and the recursion are proved by hand. As checks against slips, not part of the proof: the recursion's values T(L) agree with a direct run of the chain for L ≤ 23 (in the script), and with a separate direct count in Rust for L ≤ 40, which also shows N(2^L − 1) − 86(2^L − 1)/255 growing from about 12 at L = 32 to 270 at L = 40, as the recursion predicts.
 
@@ -295,6 +295,66 @@ all below 2⁴ and all different. By Lemma 12.1 the totals of T and T′ are two
 
 In plain terms: there are many ways to bracket a long taxed sum, and the question is whether any two of them always give the same answer whatever numbers are put in. They never do, unless one is just the other with the two sides of some ⊕ swapped. The trick is to switch off all but three of the variables, by setting them to huge, different powers of 2, which pass through the sum without causing any carries. Three variables can be bracketed in only three ways, and with 1, 2 and 3 these give 8, 10 and 7. Any two different bracketings of the long sum disagree on how they group some three variables, and so they give different totals.
 
+## Proposition 13 (C-042, C-043, the series for the chain densities; D is transcendental)
+
+This explains the near misses of Proposition 11 and settles whether D is rational. Notation is that of Proposition 11: the weight w is 1 on every number (which gives D) or 1 on odd numbers and 0 on even ones (which gives D_odd), and w-sum means the sum of w over the terms named. Let T(L) be the w-sum over chain terms ≤ 2^L − 1 (called W(L) there), with T(0) = 0, and Δ(i) = T(i + 1) − T(i). Put a(0) = 1 and a(L) = w(L) for L ≥ 1. Define
+
+    P(x) = the sum of Δ(i) over the positions i of the 1 bits of x,   P(0) = 0.
+
+(a) For every L ≥ 0, Δ(L) = a(L) + T(L) − P(L). This gives every Δ from the earlier ones, with no need to run the chain.
+
+(b) Let e(L) = 2Δ(L) − Δ(L + 1) and let t = τ(L) be the number of trailing 1 bits of L. Then e(L) = a(L) − a(L + 1) + a(t) − P(t). So for w = 1
+
+    e(L) = 1 − P(τ(L)),
+
+and for odd w: e_odd(0) = 1; e_odd(L) = 0 for even L ≥ 2; and e_odd(L) = 1 + [t odd] − P_odd(t) for odd L, where [t odd] is 1 if t is odd and 0 if not.
+
+(c) The densities are
+
+    D     = 1 − Σ_{i≥0} Δ(i)/(2^(2^i) + 1)          =        Σ_{i≥0} e(i)/(2^(2^(i+1)) − 1),
+    D_odd = 5/6 − Σ_{i≥0} Δ_odd(i)/(2^(2^i) + 1)    = −1/6 + Σ_{i≥0} e_odd(i)/(2^(2^(i+1)) − 1).
+
+(d) If α and β are rational and not both 0, then αD + βD_odd is irrational. In particular D, D_odd and D_odd/D are irrational.
+
+(e) If α and β are algebraic and not both 0, then αD + βD_odd is transcendental. In particular D, D_odd and D_odd/D are transcendental. (This part uses a published theorem of Duverney and Nishioka, quoted below.)
+
+**The near misses explained.** The numbers e(i) are 1, 0, 1, 0, 1, 0, 1, −1, 1, 0, 1, 0, 1, 0, 1, −1, … and e_odd(i) are 1, 1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0, 1, … . So
+
+    D     = 1/3 + 1/255 + 1/(2^32 − 1) + 1/(2^128 − 1) − 1/(2^256 − 1) + 1/(2^512 − 1) + …,
+    D_odd = −1/6 + 1/3 + 1/15 + 1/(2^64 − 1) + 1/(2^1024 − 1) + … .
+
+The first two terms of D are 1/3 + 1/255 = 86/255, and the start of D_odd is 1/6 + 1/15 = 7/30. Those fractions are the beginnings of series whose next terms are about 2⁻³² and 2⁻⁶⁴. In binary, 1/(2^m − 1) is a single 1 at the end of every block of m digits, which is the pattern of digits noted in Proposition 11.
+
+**Lemma 13.1 (positions add over binary digits).** For x ≥ 0 and any b with x ≤ 2^b − 1, let R_b(x) be the w-sum of the terms strictly after x, up to and including 2^b − 1, on the chain from x. Then P(x) = T(b) − R_b(x).
+
+*Proof.* The chain from x reaches 2^b − 1 by Lemma 11.1 (which allows x = 0), so R_b(x) makes sense. Write P*(x) = T(b) − R_b(x). It does not depend on b: from 2^b − 1 the chain from x and the chain from 1 agree (for b = 0, where 2^b − 1 = 0, both go to 1), so raising b by 1 adds Δ(b) to both T(b) and R_b(x). For x = 0, take b = 0: P*(0) = 0. For x = 1, take b = 1: P*(1) = T(1) = Δ(0). Now let x = 2^i + y with i ≥ 1 and 0 ≤ y < 2^i. By the proof of Lemma 11.2, step(2^i + z) = 2^i + step(z) for z < 2^i − 1, so the terms after x up to 2^(i+1) − 1 are 2^i plus the terms after y up to 2^i − 1. Since i ≥ 1, adding 2^i does not change w, so R_(i+1)(x) = R_i(y). Hence P*(x) = T(i + 1) − R_i(y) = Δ(i) + T(i) − R_i(y) = Δ(i) + P*(y). Removing the 1 bits of x one at a time gives P* = P. ∎
+
+If x is on the chain, P(x) is the w-sum of chain terms ≤ x: for w = 1, its position. For other x, P(x) is the position x would have, counted back from where its chain joins the main one.
+
+*Proof of (a).* For L = 0, Δ(0) = 1. For L ≥ 1, Lemma 11.2 says that the terms counted by Δ(L) are 2^L + y, for y on the chain from L up to 2^L − 1. Their w-sum is w(L) + R_L(L), which is a(L) + T(L) − P(L) by Lemma 13.1. ∎
+
+*Proof of (b).* By (a) for L + 1, and T(L + 1) = T(L) + Δ(L), Δ(L + 1) = a(L + 1) + T(L) + Δ(L) − P(L + 1). So e(L) = Δ(L) − T(L) − a(L + 1) + P(L + 1) = a(L) − a(L + 1) + P(L + 1) − P(L), by (a) again. Adding 1 to L turns its t trailing 1s into 0s and the 0 at position t into a 1. So P(L + 1) − P(L) = Δ(t) − (Δ(0) + … + Δ(t − 1)) = Δ(t) − T(t) = a(t) − P(t), by (a). For w = 1 every a is 1. For odd w: a(0) − a(1) + a(0) − P(0) = 1 at L = 0; for even L ≥ 2, 0 − 1 + a(0) − P(0) = 0; for odd L, t ≥ 1, so 1 − 0 + [t odd] − P_odd(t). ∎
+
+*Bounds.* Δ(i) is at most 2^i, the number of integers in (2^i − 1, 2^(i+1) − 1], so 0 ≤ P(x) ≤ x. By (b), |e(L)| ≤ t + 2 ≤ L + 2 for both weights; for w = 1 the sharper 1 − t ≤ e(L) ≤ 1 holds.
+
+*Proof of (c).* By (a), T(L + 1) = 2T(L) + a(L) − P(L). Dividing by 2^(L+1) and summing from T(0) = 0, D_w = Σ_{L≥0} (a(L) − P(L))/2^(L+1). The sum Σ a(L)/2^(L+1) is 1 for w = 1, and 1/2 + (1/4 + 1/16 + …) = 1/2 + 1/3 = 5/6 for odd w. Next, Σ_L P(L)/2^(L+1) = Σ_i Δ(i)·S_i, where S_i is the sum of 1/2^(L+1) over the L whose bit i is 1 (the terms are all ≥ 0, so the order of summation may be changed). Put X = 2^(2^i). Adding 2^i pairs each L whose bit i is 0 with one whose bit i is 1, and divides the term by X. So S_i is 1/X times the rest of the sum, 1 − S_i, which gives S_i = 1/(X + 1). That is the first form. For the second, write X_i = 2^(2^i), so X_(i+1) = X_i², and use 1/(X + 1) = 1/(X − 1) − 2/(X² − 1):
+
+    Δ(i)/(X_i + 1) = Δ(i)/(X_i − 1) − Δ(i + 1)/(X_(i+1) − 1) − e(i)/(X_(i+1) − 1).
+
+Summing, the first two terms on the right telescope to Δ(0)/(X_0 − 1) = 1, because Δ(i)/(X_i − 1) ≤ 2^i/(2^(2^i) − 1) → 0. So Σ Δ(i)/(X_i + 1) = 1 − Σ e(i)/(X_(i+1) − 1), and the last series converges absolutely, since |e(i)| ≤ i + 2. Hence D = 1 − 1 + Σ e(i)/(X_(i+1) − 1) and D_odd = 5/6 − 1 + Σ e_odd(i)/(X_(i+1) − 1). ∎
+
+*Proof of (d).* Let f(i) = αe(i) + βe_odd(i). It is non-zero for infinitely many i: if α ≠ 0, at every even i ≥ 2, where f(i) = α; if α = 0, at every i ≡ 1 (mod 4), where t = 1 and e_odd(i) = 1 + 1 − Δ_odd(0) = 1, so f(i) = β. Suppose αD + βD_odd is rational; then so is Z = Σ f(i)/(X_(i+1) − 1). Choose a positive integer q such that qZ and all the qf(i) are integers (the f(i) have bounded denominators). For I ≥ 1 let Q = 2^(2^I) − 1 = X_I − 1. For i < I, 2^(i+1) divides 2^I, so X_(i+1) − 1 divides Q. Hence qQ·Z_I is an integer, where Z_I is the sum of the terms with i < I, and so is the number qQ(Z − Z_I). Now take I with f(I) ≠ 0. The remainder Z − Z_I is f(I)/(X_I² − 1) plus terms with i > I, whose sum is at most a constant times I/X_I⁴ in size, because |f(i)| is at most a constant times i + 2. As |f(I)| ≥ 1/q, the first term is larger than the rest for large I, so qQ(Z − Z_I) ≠ 0; but its size is at most a constant times I/X_I, which tends to 0. A non-zero integer cannot be smaller than 1 in size, so this is a contradiction. For the ratio: if D_odd/D = γ were rational, γD − D_odd = 0 would be rational. ∎
+
+*Proof of (e).* The theorem used is the Transcendence Criterion of D. Duverney and K. Nishioka, "An inductive method for proving the transcendence of certain series", Acta Arith. 110 (2003) 305–330. It allows series Σ E_i(x^(r^i))/F_i(x^(r^i)) with polynomials of degree at most some fixed L; the case needed is r = 2 and L = 2. Let K be a number field, E_i(x) = f_i·x² with f_i in K (f_i = 0 is allowed, with ‖0‖ = 1) and F_i(x) = 1 − x², where the logarithm of the size ‖f_i‖ is o(2^i); here ‖f‖ is the larger of the greatest absolute value of a conjugate of f and the least positive integer that makes f an algebraic integer. Let Φ(x) = Σ_{i≥0} E_i(x^(2^i))/F_i(x^(2^i)), a power series with coefficients in K. Then, for α₀ in K with 0 < |α₀| < 1 and F_i(α₀^(2^i)) ≠ 0 for all i, Φ(α₀) is algebraic if and only if Φ(x) is a rational function, that is, a quotient of two polynomials with coefficients in K.
+
+Take K = Q(α, β), f_i = f(i) as in (d), and α₀ = 1/2. Each f(i) is αe(i) + βe_odd(i) with integers of size at most i + 2, so ‖f(i)‖ is at most a constant times i + 2, and its logarithm is o(2^i). Then Φ(1/2) = Σ f(i)/(2^(2^(i+1)) − 1) = Z, which is αD + βD_odd plus β/6. It remains to show that Φ is not a rational function. Expanding, x^m/(1 − x^m) = x^m + x^(2m) + …, so the coefficient of x^n in Φ is g(v), where v is the exponent of 2 in n and g(v) = f(0) + … + f(v − 1). If Φ were rational, its coefficients would satisfy, from some point on, a linear recurrence of some order r with constant coefficients, so any r consecutive coefficients would fix all later ones. For large k, the exponent of 2 in 2^k + j is that in j for 1 ≤ j < 2^k. So the r coefficients just after n = 2^k are the same as the r just after n = 2^(k+1), and then all later ones agree as well: the coefficients at 2^k + j and 2^(k+1) + j are equal for every j ≥ 1. At j = 2^k these are the coefficients at 2^(k+1) and 3·2^k, which are g(k + 1) and g(k). So f(k) = g(k + 1) − g(k) = 0 for every large k. But f(k) ≠ 0 for infinitely many k: at every even k ≥ 2 if α ≠ 0, and at every k ≡ 1 (mod 4) if α = 0, as shown at the start of the proof of (d), which did not use that α and β are rational. This is a contradiction, so Φ is not a rational function. Hence Z, and so αD + βD_odd, is transcendental. If D_odd/D = γ were algebraic, γD − D_odd = 0 would be transcendental, which is absurd. ∎
+
+**Remark (the pattern in e(i) is not periodic).** Up to i = 30 the values for D look periodic with period 8: 1, 0, 1, 0, 1, 0, 1, −1. They are not: e(31) = −2, because τ(31) = 5 and P(5) = Δ(2) + Δ(0) = 3. The value depends only on the number of trailing 1 bits of i, and at i = 2^t − 1 it is 1 − P(t) = 1, 0, 0, −1, −1, −2, −2, −3, −2, −3, −3 for t = 0 to 10. It is unbounded below: e(2^t − 1) = 1 − P(t), and P(2^k) = Δ(k) tends to infinity, because e ≤ 1 gives Δ(k + 1) = 2Δ(k) − e(k) ≥ 2Δ(k) − 1, and Δ(2) = 2. But it grows at most like log i, since |e(i)| ≤ τ(i) + 2. (The brief that led to this proposition suggested the period from the values to i = 22, and warned against assuming it; AV-001.)
+
+**Computed parts (AV-003).** None. Parts (a) to (d) are proved by hand from Lemmas 11.1 and 11.2; part (e) also uses the theorem of Duverney and Nishioka, read in the paper. As checks against slips, `tools/chain_series.py` confirms in exact arithmetic, for both weights: Δ(i) on a direct run of the chain for i < 22; Lemma 13.1 from its definition for every x < 4,096; Δ(L) from the merge points and the formula for e(L) for every L < 1,200; and that the series lies within the interval for each density given by L = 1,200, where changing the sign of the term at i = 7 would take D outside it.
+
+In plain terms: the chain repeats itself, so every number x can be given a "position" on the chain even when it is not a term of it. That position turns out to be very simple: each binary digit of x contributes a fixed amount, whatever the other digits are. Going from L to L + 1 changes only the digits at the end of L, so the correction e(L) depends only on how many 1s L ends with. Putting this together gives the density as a sum of simple fractions 1/3 + 1/255 + 1/(2^32 − 1) + …, with denominators that grow at enormous speed. The fraction 86/255 was never a coincidence: it is the first two terms, and the third is about 2.3 × 10⁻¹⁰. Many of the e(L) are 0, but infinitely many are not, and that is why D is not a fraction. Suppose it were. Stop the sum after some terms: what has been added so far is a fraction whose denominator divides Q = 2^(2^I) − 1. So multiplying everything by Q, and by the denominator of D, would turn the part left over into a whole number. But the part left over is so small, about 1/Q², that after multiplying it is still nearly 0, and it is not exactly 0. A whole number cannot be nearly 0 without being 0. A deeper published theorem says more: D is not the solution of any polynomial equation with whole-number coefficients, so, like π, it is transcendental.
+
 ## The sets S(1) to S(8)
 
 Corollaries 3 and 4 need these sets to be complete, not just each listed value to be attainable. They are small enough to enumerate by hand from the definition.
@@ -319,7 +379,7 @@ Corollaries 3 and 4 need these sets to be complete, not just each listed value t
 
 `tools/lower_bound.py` builds the bracketing behind Corollary 6 and evaluates it with a column-by-column carry counter shared with no other script. `review/check_prop5.py` checks the same bracketing, and the bound in C-031, with the reviewer's own code.
 
-The certificates of Propositions 8 and 10 are checked exactly by `tools/verify_potential.py` and `tools/verify_potential_flag.py`, and Corollary 9's by `tools/lambda_lower.py`. For Propositions 8 and 10 these checks are part of the proof (AV-003), as is `tools/chain_density.py` for Proposition 11. `tools/spectrum.py` checks Proposition 12 against slips; that proof does not depend on it.
+The certificates of Propositions 8 and 10 are checked exactly by `tools/verify_potential.py` and `tools/verify_potential_flag.py`, and Corollary 9's by `tools/lambda_lower.py`. For Propositions 8 and 10 these checks are part of the proof (AV-003), as is `tools/chain_density.py` for Proposition 11. `tools/spectrum.py` and `tools/chain_series.py` check Propositions 12 and 13 against slips; those proofs do not depend on them.
 
 The checks above for Theorem 2 and Corollary 6 guard against slips in the algebra; those proofs do not depend on them, except for the base cases 9 ≤ n ≤ 64 of Theorem 2, which are computed. The computer-assisted results (Propositions 8, 10 and 11, Corollary 9) do depend on their scripts, as each one's "Computed parts" says.
 
@@ -402,10 +462,19 @@ A separate agent running Claude Sonnet, given Proposition 12, the definitions, C
 - Minor issues: the "exactly 1" claim needs the triple renamed into index order (with the lemma's roles taken literally the difference can be 2 or 3); (a) overclaimed "the only identity" (only full linear terms are covered); the general neutral-element claim is stated in print only for commutative operations; two citations not checked against the papers (the 2024 journal reference was later confirmed from the arXiv abstract page; Aho et al. was not). All repaired.
 - Independent confirmations: the values 8, 10 and 7 by hand; Lemma 12.1 on 6,000 random trials including K just large enough, and shown to fail in 720 of 2,000 trials with K one too small (so the test can detect errors); every pair of bracketings in order separated, by exactly 1, for n ≤ 7 (9,609 pairs); every labelled pair for n ≤ 5, random pairs for n ≤ 8, and all 945 classes at n = 6; the counts (2n − 3)!! and C(n − 1).
 
+### Tenth review, 2026-12-15
+
+A separate agent running Claude Sonnet refereed Proposition 13 and C-042 and C-043, with the text of Duverney and Nishioka's paper to hand. Its code is `review/check_prop13.py`; it shares nothing with `tools/` or `taxed-rs/`, and was written without reading `tools/chain_series.py`.
+
+- Verdicts: Lemma 13.1 and parts (a) to (d) correct; (e) correct with gaps in the exposition. Every hypothesis of the cited criterion (Theorem 6 in the paper) checked and met. No fatal or major issues.
+- Eight minor or cosmetic issues: the quoted theorem left r = 2, L = 2 and the case f_i = 0 implicit; the contradiction in (e) did not repeat why f(k) ≠ 0 infinitely often; "unbounded below" was not justified; the plain-terms account of irrationality was unclear; C-042 did not give e_odd explicitly; and three points of wording. All repaired.
+- Independent confirmations, in exact arithmetic for both weights: Lemma 13.1 from its definition for every x < 4,096; (a) against a direct run of the chain for L ≤ 20; (b) for L < 1,500; finite forms of each step of (c); and the coefficient argument of (e) by brute force.
+- The reviewer recognised no part as already known, beyond the standard use of the cited criterion. That is not a literature search (AV-005).
+
 ## Not yet done
 
 - The value of λ. Proposition 10 shows λ ≤ 384/115 = 3.33913…, against the computed lower bound 3.3352798 (Corollary 9). Potentials of the same kind using the last 8 bits gave no improvement in an uncertified floating-point search, and the same held for Proposition 8's kind, which stopped at 64/19 = 3.36842…. Before that, Proposition 7 gave λ ≤ 4: M(n)/n is 3.33477 at n = 30,000 and rising only slowly (C-032). The best ratio of the dearest-halves recursion for n ≤ 30,000 is 98,443/29,519 = 3.33490…, at n = 29,519 (C-031).
 
-- No review by a person or by an outside mathematician. The first seven reviewers above are the same model as the author; the eighth and ninth are a different Claude model, which is still not an outside check.
+- No review by a person or by an outside mathematician. The first seven reviewers above are the same model as the author; the eighth to tenth are a different Claude model, which is still not an outside check.
 - An earlier version of this document said the base cases had been cross-checked "with separate code". That was wrong: the cross-check reused the same carry routine. The independent check is the one in `review/`.
 - `results.csv` for n > 300 and `witnesses.csv` have not been independently checked. Neither is used by the proofs.

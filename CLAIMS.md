@@ -235,13 +235,39 @@ Notation is defined in SPEC.md. Unless an entry says otherwise, Authors is: Shan
 ### C-040 The chain densities
 **Status:** Supported
 **Domain:** Mathematical
-**Related:** C-024, C-026, THEOREMS.md Proposition 11, AV-003
+**Related:** C-024, C-026, C-042, C-043, THEOREMS.md Proposition 11, AV-003
 
 **Statement.** The chain contains 2^L − 1 for every L ≥ 1. The number of chain terms ≤ x is D·x + O((log x)²) and the number of odd ones is D_odd·x + O((log x)²), where D = 0.33725490219361495743356993362… and D_odd = 0.23333333333333333338754344195…, each known to more than 100 decimal places. In particular D ≠ 86/255, D_odd ≠ 7/30 and D_odd/D ≠ 119/172.
 
 **Falsification conditions.** An error in Lemma 11.1, Lemma 11.2 or the recursion; `tools/chain_density.py` failing; a direct count of the chain disagreeing with the recursion.
 
-**Current evidence.** Proved 2026-12-12 with a finite exact computation (THEOREMS.md Proposition 11). The recursion agrees with a direct run of the chain for L ≤ 23 in the script, and with a separate direct count in Rust (`taxed-rs/src/bin/chaincount.rs`) for L ≤ 40. A closed form, D = 1 − Σ Δ(i)/(2^(2^i) + 1) over the Fermat numbers, agrees with the interval; its proof is only sketched. Computed, not proved: D = 86/255 + 1/(2^32 − 1) + ε with ε about 2⁻¹²⁸, and D_odd = 7/30 + 1/(2^64 − 1) + a much smaller ε′. Whether D is rational is not known. Refereed 2026-12-12 (THEOREMS.md, Seventh review): correct after repairs, with an independent exact checker, `review/check_prop11.py`.
+**Current evidence.** Proved 2026-12-12 with a finite exact computation (THEOREMS.md Proposition 11). The recursion agrees with a direct run of the chain for L ≤ 23 in the script, and with a separate direct count in Rust (`taxed-rs/src/bin/chaincount.rs`) for L ≤ 40. A closed form, D = 1 − Σ Δ(i)/(2^(2^i) + 1) over the Fermat numbers, agrees with the interval; its proof was only sketched then. Computed then, not proved: D = 86/255 + 1/(2^32 − 1) + ε with ε about 2⁻¹²⁸, and D_odd = 7/30 + 1/(2^64 − 1) + a much smaller ε′. All of this was proved and explained on 2026-12-15, and D, D_odd and D_odd/D shown to be transcendental (C-042, C-043, Proposition 13). Refereed 2026-12-12 (THEOREMS.md, Seventh review): correct after repairs, with an independent exact checker, `review/check_prop11.py`.
+
+**Reversal conditions.** Refuted if a falsification condition fires.
+
+### C-042 The series for the chain densities
+**Status:** Supported
+**Domain:** Mathematical
+**Related:** C-024, C-026, C-040, C-043, THEOREMS.md Proposition 13, F-025
+
+**Statement.** Let Δ(i) be the number of chain terms in (2^i − 1, 2^(i+1) − 1] and P(x) the sum of Δ(i) over the positions i of the 1 bits of x. Then D = Σ_{i≥0} e(i)/(2^(2^(i+1)) − 1) with e(i) = 1 − P(τ(i)), and D_odd = −1/6 + Σ_{i≥0} e_odd(i)/(2^(2^(i+1)) − 1), where e_odd(0) = 1, e_odd(L) = 0 for even L ≥ 2, and e_odd(L) = 1 + [t odd] − P_odd(t) for odd L, with t = τ(L) and P_odd defined like P but counting only odd chain terms. Equivalently D = 1 − Σ Δ(i)/(2^(2^i) + 1) and D_odd = 5/6 − Σ Δ_odd(i)/(2^(2^i) + 1). The near misses 86/255 = 1/3 + 1/255 and 7/30 = −1/6 + 1/3 + 1/15 are the first terms of these series.
+
+**Falsification conditions.** An error in the proof of Proposition 13(a)–(c), or `tools/chain_series.py` failing.
+
+**Current evidence.** Proved by hand 2026-12-15 (THEOREMS.md Proposition 13(a)–(c)); refereed the same day (tenth review, `review/check_prop13.py`). Checked against slips for L < 1,200 by `tools/chain_series.py`. e(i) looks periodic with period 8 up to i = 30, and is not: e(31) = −2.
+
+**Reversal conditions.** Refuted if a falsification condition fires.
+
+### C-043 The chain densities are transcendental
+**Status:** Supported
+**Domain:** Mathematical
+**Related:** C-040, C-042, THEOREMS.md Proposition 13
+
+**Statement.** D, D_odd and D_odd/D are irrational, and in fact transcendental; more generally αD + βD_odd is transcendental for all algebraic α, β not both 0.
+
+**Falsification conditions.** An error in the proof of Proposition 13(d) or (e), or a hypothesis of the cited theorem that is not met.
+
+**Current evidence.** Proved 2026-12-15 (THEOREMS.md Proposition 13(d), (e)); refereed the same day (tenth review). Irrationality is proved by hand. Transcendence also uses the Transcendence Criterion of Duverney and Nishioka, Acta Arith. 110 (2003) 305–330.
 
 **Reversal conditions.** Refuted if a falsification condition fires.
 
@@ -469,7 +495,7 @@ Notation is defined in SPEC.md. Unless an entry says otherwise, Authors is: Shan
 ### C-026 Exact chain constants
 **Status:** Refuted (2026-12-12)
 **Domain:** Mathematical
-**Related:** C-024, C-040, F-009, AV-001
+**Related:** C-024, C-040, C-042, F-009, AV-001
 
 **Statement.** The number of chain terms up to x is 86x/255 + O(log x), and the number of odd chain terms up to x is 7x/30 + O(log x). So the chain has density exactly 86/255 = 0.337254…, chain(n) grows like (255/86)n = 2.9651…n, and the proportion of odd terms tends to exactly 119/172 = 0.691860….
 
@@ -477,7 +503,7 @@ Notation is defined in SPEC.md. Unless an entry says otherwise, Authors is: Shan
 
 **Current evidence.** `chain.py` to 10^9, 2026-12-03, and a check of the differences at checkpoints up to 10^8: both stay below 10 throughout, while x grows by a factor of 10^5. The denominator 255 = 2^8 − 1 suggests a cycle in the low 8 binary digits, which would give a proof (ROADMAP Phase 3, "Explain the two chain constants"). Pattern only, so Proposed (AV-001).
 
-**Refutation.** Proved false, 2026-12-12 (THEOREMS.md Proposition 11): the chain repeats itself, shifted by 2^L, above each 2^L − 1, which gives an exact recursion for the counts. The density is D = 0.33725490219361…, larger than 86/255 by 2.328… × 10⁻¹⁰ (about 2⁻³²), and the odd density is larger than 7/30 by 5.42 × 10⁻²⁰ (about 2⁻⁶⁴); so terms − 86x/255 grows in proportion to x. It stays near 10 up to x = 2^32 and becomes clear only from about 2^36, which is why the runs to 10^9 matched to nine decimal places; a direct count shows it reaching 270 at x = 2^40. Why it came so close (computed, not proved): D = 86/255 + 1/(2^32 − 1) + ε with ε about 2⁻¹²⁸, so in binary D is the 8-digit repeating pattern of 86/255 with one extra 1 in every 32 digits; and D_odd = 7/30 + 1/(2^64 − 1) + ε′ with ε′ much smaller. Replaced by C-040.
+**Refutation.** Proved false, 2026-12-12 (THEOREMS.md Proposition 11): the chain repeats itself, shifted by 2^L, above each 2^L − 1, which gives an exact recursion for the counts. The density is D = 0.33725490219361…, larger than 86/255 by 2.328… × 10⁻¹⁰ (about 2⁻³²), and the odd density is larger than 7/30 by 5.42 × 10⁻²⁰ (about 2⁻⁶⁴); so terms − 86x/255 grows in proportion to x. It stays near 10 up to x = 2^32 and becomes clear only from about 2^36, which is why the runs to 10^9 matched to nine decimal places; a direct count shows it reaching 270 at x = 2^40. Why it came so close (computed, not proved): D = 86/255 + 1/(2^32 − 1) + ε with ε about 2⁻¹²⁸, so in binary D is the 8-digit repeating pattern of 86/255 with one extra 1 in every 32 digits; and D_odd = 7/30 + 1/(2^64 − 1) + ε′ with ε′ much smaller. Proved and explained 2026-12-15 (C-042, Proposition 13): 86/255 and 7/30 are the sums of the first terms of rapidly converging series. Replaced by C-040.
 
 ### C-006 S(n) is a full interval for n ≥ 24
 **Status:** Refuted (2026-12-02)

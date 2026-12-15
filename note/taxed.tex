@@ -38,7 +38,7 @@ Define $a \tx b = a + b + c(a,b)$, where $c(a,b)$ is the number of carries made 
 \[
 3.3352798 \le \lambda \le \tfrac{384}{115} < 3.33914,
 \]
-refuting an earlier conjecture that $\lambda = 10/3$. Different bracketings of $x_1 \tx \cdots \tx x_n$ always give different functions, so the associative spectrum of $\tx$ is the Catalan sequence; this follows a known theorem on operations with a neutral element. Finally we determine the density of the left-leaning chain $1, 1\tx 1, (1\tx 1)\tx 1, \dots$ to over 100 decimal places. It lies within $2.33 \times 10^{-10}$ of $86/255$, but is not equal to it. Several steps are computer-assisted: the base cases of the window theorem, the evaluation of two explicit bracketings, the two upper bounds on $\lambda$, and the chain densities. The certificates and checking programs are public.
+refuting an earlier conjecture that $\lambda = 10/3$. Different bracketings of $x_1 \tx \cdots \tx x_n$ always give different functions, so the associative spectrum of $\tx$ is the Catalan sequence; this follows a known theorem on operations with a neutral element. Finally we determine the density of the left-leaning chain $1, 1\tx 1, (1\tx 1)\tx 1, \dots$ to over 100 decimal places. It lies within $2.33 \times 10^{-10}$ of $86/255$, but is not equal to it: $86/255$ is the sum of the first terms of a rapidly converging series for the density, which we show is transcendental. Several steps are computer-assisted: the base cases of the window theorem, the evaluation of two explicit bracketings, the two upper bounds on $\lambda$, and the chain densities. The certificates and checking programs are public.
 \end{abstract}
 
 \section{Introduction}
@@ -337,17 +337,70 @@ Compute $\gamma(L)$ exactly for every $L < 400$ and bound the tail. This places 
 
 The excess of $N(x)$ over $86x/255$ is about $x/2^{32}$, a quarter of a term at $x = 10^9$. This is far below the count's natural fluctuation of about ten, so no direct count to $10^9$ could have shown it. A direct count to $2^{40}$ confirms the recursion exactly: $N(2^{40} - 1) = 370{,}815{,}686{,}500$, which is $270$ more than $86(2^{40}-1)/255$.
 
-\begin{remark}[computed, not proved]
-The same computation taken to $L < 1200$ places $D$ and $D_{\mathrm{odd}}$ within $2^{-1188}$, and gives
+\subsection{Why the densities are so close to simple fractions}
+
+Let $T(L) = N_w(2^L - 1)$, so $T(0) = 0$, and $\Delta(i) = T(i+1) - T(i)$. Put $a(0) = 1$ and $a(L) = w(L)$ for $L \ge 1$. For $x \ge 0$ let $P(x)$ be the sum of $\Delta(i)$ over the positions $i$ of the $1$ bits of $x$. We write $\Delta_{\mathrm{odd}}$ and $P_{\mathrm{odd}}$ when $w$ is the indicator of odd numbers.
+
+\begin{lemma}[positions add over binary digits]\label{lem:digits}
+If $x \le 2^b - 1$, then $P(x) = T(b) - R_b(x)$, where $R_b(x)$ is the $w$-sum of the terms after $x$, up to and including $2^b - 1$, on the chain from $x$.
+\end{lemma}
+
+\begin{proof}
+Let $P^*(x) = T(b) - R_b(x)$. Raising $b$ by $1$ adds $\Delta(b)$ to both terms, so $P^*(x)$ does not depend on $b$. Taking $b = 0$ and $b = 1$ gives $P^*(0) = 0$ and $P^*(1) = \Delta(0)$. Let $x = 2^i + y$ with $i \ge 1$ and $0 \le y < 2^i$. As in Lemma~\ref{lem:selfsim}, the terms after $x$ up to $2^{i+1} - 1$ are $2^i$ plus the terms after $y$ up to $2^i - 1$, and adding $2^i$ does not change $w$. So $P^*(x) = T(i+1) - R_i(y) = \Delta(i) + P^*(y)$. Now remove the $1$ bits of $x$ one at a time.
+\end{proof}
+
+So every $x$ has a position relative to the chain, even when it is not a term, and each binary digit contributes to it independently of the others.
+
+\begin{proposition}\label{prop:series}
+Let $\eta(L) = 2\Delta(L) - \Delta(L+1)$ and $t = \tau(L)$.
+\begin{enumerate}
+\item For every $L \ge 0$,
 \[
-D = \frac{86}{255} + \frac{1}{2^{32} - 1} + \varepsilon, \qquad D_{\mathrm{odd}} = \frac{7}{30} + \frac{1}{2^{64} - 1} + \varepsilon',
+\Delta(L) = a(L) + T(L) - P(L) \qquad\text{and}\qquad \eta(L) = a(L) - a(L+1) + a(t) - P(t).
 \]
-with $\varepsilon = 2^{-128}(1 + \delta)$ and $\varepsilon' = 2^{-1024}(1 + \delta')$, where $|\delta|$ and $|\delta'|$ are below $10^{-3}$. In binary, $86/255$ repeats $01010110$, and $D$ repeats the same pattern with one extra $1$ in every block of $32$ digits for the first $124$ digits, where $\varepsilon$ first shows. Summing the recursion also suggests a series over the Fermat numbers,
+In particular $\eta(L) = 1 - P(\tau(L))$ when $w = 1$.
+\item The densities are
+\begin{align*}
+D &= 1 - \sum_{i \ge 0} \frac{\Delta(i)}{2^{2^i} + 1} = \sum_{i \ge 0} \frac{\eta(i)}{2^{2^{i+1}} - 1},\\
+D_{\mathrm{odd}} &= \frac56 - \sum_{i \ge 0} \frac{\Delta_{\mathrm{odd}}(i)}{2^{2^i} + 1} = -\frac16 + \sum_{i \ge 0} \frac{\eta_{\mathrm{odd}}(i)}{2^{2^{i+1}} - 1}.
+\end{align*}
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(1) $\Delta(0) = 1$. For $L \ge 1$, Lemma~\ref{lem:selfsim} gives $\Delta(L) = w(L) + R_L(L)$, which is $a(L) + T(L) - P(L)$ by Lemma~\ref{lem:digits}. Using this for $L$ and $L + 1$, $\eta(L) = a(L) - a(L+1) + P(L+1) - P(L)$. Adding $1$ to $L$ clears its $t$ trailing $1$s and sets bit $t$, so $P(L+1) - P(L) = \Delta(t) - T(t) = a(t) - P(t)$.
+
+(2) By (1), $T(L+1) = 2T(L) + a(L) - P(L)$, so $D_w = \sum_{L \ge 0} (a(L) - P(L))/2^{L+1}$. The sum of $a(L)/2^{L+1}$ is $1$ for $w = 1$ and $\frac12 + \frac13 = \frac56$ for odd $w$. Let $S_i$ be the sum of $1/2^{L+1}$ over the $L$ whose bit $i$ is $1$. Adding $2^i$ to the $L$ whose bit $i$ is $0$ shows $S_i = (1 - S_i)/2^{2^i}$, so $S_i = 1/(2^{2^i} + 1)$, and $\sum_L P(L)/2^{L+1} = \sum_i \Delta(i) S_i$. This is the first form. For the second, put $X_i = 2^{2^i}$, so that $X_{i+1} = X_i^2$ and
 \[
-D = 1 - \sum_{i \ge 0} \frac{\Delta(i)}{2^{2^i} + 1} = 1 - \frac13 - \frac15 - \frac{2}{17} - \frac{3}{257} - \frac{6}{65537} - \cdots,
+\frac{\Delta(i)}{X_i + 1} = \frac{\Delta(i)}{X_i - 1} - \frac{\Delta(i+1)}{X_{i+1} - 1} - \frac{\eta(i)}{X_{i+1} - 1}.
 \]
-where $\Delta(i) = N(2^{i+1}-1) - N(2^i - 1)$, so $\Delta = 1, 1, 2, 3, 6, 11, 22, 43, 87, \dots$. The series agrees with the computed interval, but its proof is only sketched, and Proposition~\ref{prop:chain} does not use it.
-\end{remark}
+Summing, the first two terms telescope to $\Delta(0)/(X_0 - 1) = 1$, since $\Delta(i) \le 2^i$.
+\end{proof}
+
+For $i = 0, 1, 2, \dots$ the values are
+\[
+\eta(i) = 1, 0, 1, 0, 1, 0, 1, -1, 1, \dots \qquad\text{and}\qquad \eta_{\mathrm{odd}}(i) = 1, 1, 0, 0, 0, 1, 0, 0, 0, 1, \dots,
+\]
+so
+\begin{align*}
+D &= \frac13 + \frac1{255} + \frac1{2^{32} - 1} + \frac1{2^{128} - 1} - \frac1{2^{256} - 1} + \cdots,\\
+D_{\mathrm{odd}} &= -\frac16 + \frac13 + \frac1{15} + \frac1{2^{64} - 1} + \frac1{2^{1024} - 1} + \cdots.
+\end{align*}
+Here $\frac13 + \frac1{255} = \frac{86}{255}$ and $-\frac16 + \frac13 + \frac1{15} = \frac7{30}$: the fractions suggested by counting are the first terms of series that converge extremely fast. The values $\eta(i)$ look periodic with period $8$ up to $i = 30$, but $\eta(31) = -2$. Since $0 \le P(x) \le x$, $|\eta(i)| \le \tau(i) + 2$ for both weights.
+
+\begin{theorem}\label{thm:transcendental}
+If $\alpha$ and $\beta$ are algebraic and not both $0$, then $\alpha D + \beta D_{\mathrm{odd}}$ is transcendental. In particular $D$, $D_{\mathrm{odd}}$ and $D_{\mathrm{odd}}/D$ are transcendental.
+\end{theorem}
+
+\begin{proof}
+Let $f(i) = \alpha\eta(i) + \beta\eta_{\mathrm{odd}}(i)$. By Proposition~\ref{prop:series}, $f(i) = \alpha$ for even $i \ge 2$, and $f(i) = \beta$ for $i \equiv 1 \pmod 4$ if $\alpha = 0$. So $f(i) \ne 0$ infinitely often. Let
+\[
+\Phi(x) = \sum_{i \ge 0} \frac{f(i)\, x^{2^{i+1}}}{1 - x^{2^{i+1}}},
+\]
+so that $\Phi(1/2) = \alpha D + \beta D_{\mathrm{odd}} + \beta/6$. The $f(i)$ lie in a fixed number field, and their sizes and denominators are $O(i)$. So the transcendence criterion of Duverney and Nishioka~\cite{DN} applies: $\Phi(1/2)$ is algebraic if and only if $\Phi$ is a rational function. The coefficient of $x^n$ in $\Phi$ is $g(v) = f(0) + \dots + f(v-1)$, where $2^v$ is the largest power of $2$ dividing $n$. If $\Phi$ were rational, its coefficients would eventually satisfy a linear recurrence, of some order $r$. For large $k$ the $r$ coefficients after $n = 2^k$ equal the $r$ coefficients after $n = 2^{k+1}$, so all later ones agree too. Comparing those at $2^k + 2^k$ and $2^{k+1} + 2^k$ gives $g(k+1) = g(k)$, that is $f(k) = 0$, for all large $k$, a contradiction. If $D_{\mathrm{odd}}/D = \gamma$ were algebraic, then $\gamma D - D_{\mathrm{odd}} = 0$ would be transcendental.
+\end{proof}
+
+Irrationality alone needs no citation. If $\alpha, \beta$ are rational, the terms with $i < I$ have a common denominator dividing a constant times $Q = 2^{2^I} - 1$, and for infinitely many $I$ the rest of the sum is non-zero and of size $O(I/Q^2)$, which is impossible for a rational number.
 
 \section{Total non-associativity}\label{sec:spectrum}
 
@@ -401,10 +454,6 @@ For $n \ge 9$, $S(n)$ fills $[2n-1, M(n)]$ except for a few \emph{holes} near th
 Usually $M(n) = \max_i M(i) \tx M(n-i)$. For $2 \le n \le 30{,}000$ this fails at exactly $110$ values of $n$, the first two being $88$ and $583$. In $109$ of these the excess is $1$; at $n = 19{,}664$ it is $3$. Why do these exceptions occur, and how are they distributed?
 \end{problem}
 
-\begin{problem}[the chain]
-Is $D$ rational? Prove the Fermat-number series. Explain why $D$ is so close to $86/255 + 1/(2^{32}-1)$, and $D_{\mathrm{odd}}$ to $7/30 + 1/(2^{64}-1)$.
-\end{problem}
-
 \begin{problem}[taxed complexity]
 Let $\mathrm{cx}(m)$ be the least $n$ with $m \in S(n)$. Is $\mathrm{cx}(m)$ always within $1$ of the least $n$ with $M(n) \ge m$, and does $\mathrm{cx}(m)/m \to 1/\lambda$?
 \end{problem}
@@ -415,7 +464,7 @@ All programs, data and certificates are at
 \begin{center}\repo\end{center}
 under the MIT licence (code) and CC~BY~4.0 (text and data). The command
 \begin{center}\texttt{python3 tools/run\_checks.py}\end{center}
-runs every proof checker below in about $16$ seconds; \texttt{python3 tools/chain\_density.py 1200} gives the figures of the Remark on the chain.
+runs every proof checker below in about $16$ seconds. Proposition~\ref{prop:series} is proved by hand, and \file{tools/chain_series.py} and \file{review/check_prop13.py} check it against slips.
 
 \begin{center}
 \small
@@ -434,13 +483,14 @@ Proposition~\ref{prop:chain} & $\gamma(L)$ for $L < 400$, exactly & \file{tools/
 \end{tabular}
 \end{center}
 
-All the checks use exact integer or rational arithmetic. The repository's THEOREMS.md gives the same results with fuller proofs, under different numbers. Theorems~\ref{thm:lower} and~\ref{thm:window} (apart from the base cases), Propositions~\ref{prop:fekete} and~\ref{prop:four}, and Lemmas~\ref{lem:potential}--\ref{lem:selfsim}, and Section~\ref{sec:spectrum} entire, are proved by hand. The certificates themselves were found by linear programming (with constraint generation) and by heuristic search. Their correctness depends only on the exact checks, not on how they were found.
+All the checks use exact integer or rational arithmetic. The repository's THEOREMS.md gives the same results with fuller proofs, under different numbers. Theorems~\ref{thm:lower} and~\ref{thm:window} (apart from the base cases), Propositions~\ref{prop:fekete} and~\ref{prop:four}, and Lemmas~\ref{lem:potential}--\ref{lem:selfsim}, Proposition~\ref{prop:series} and Section~\ref{sec:spectrum} entire, are proved by hand; so is Theorem~\ref{thm:transcendental}, given the criterion of~\cite{DN}. The certificates themselves were found by linear programming (with constraint generation) and by heuristic search. Their correctness depends only on the exact checks, not on how they were found.
 
 The programs under \file{review/} were written separately, from the statements alone, and share no code with the rest. They count carries column by column, where the main tools use F3. The data $S(n)$ for $n \le 30{,}000$ come from an exhaustive computation by the author's code (a Rust program, checked against the Python reference and a brute-force search). Only the range $n \le 300$ has been checked by independent code. Nothing in the proofs depends on the data beyond $n = 64$.
 
 \begin{thebibliography}{9}
 \bibitem{ASSU} A.~V. Aho, Y.~Sagiv, T.~G. Szymanski and J.~D. Ullman, Inferring a tree from lowest common ancestors with an application to the optimization of relational expressions, \emph{SIAM J. Comput.} 10 (1981) 405--421.
 \bibitem{CW} B.~Cs\'ak\'any and T.~Waldhauser, Associative spectra of binary operations, \emph{Mult.-Valued Log.} 5 (2000) 175--200.
+\bibitem{DN} D.~Duverney and K.~Nishioka, An inductive method for proving the transcendence of certain series, \emph{Acta Arith.} 110 (2003) 305--330.
 \bibitem{HL23} J.~Huang and E.~Lehtonen, The associative-commutative spectrum of a binary operation, \emph{Discrete Math.} 346(10) (2023) 113535, arXiv:2202.11826.
 \end{thebibliography}
 

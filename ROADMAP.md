@@ -2,7 +2,7 @@
 
 > **Status:** Active
 > **Provenance:** Shane Hartley with Claude; invented in conversation 2026-11-30; extended 2026-12-02; restructured 2026-12-03 when the claims register moved to CLAIMS.md (D-010)
-> **Last reviewed:** 2026-12-12
+> **Last reviewed:** 2026-12-15
 > **Why this status:** Phases 0 and 1 essentially done; Phase 2 has its main result (3.3352798 ≤ λ < 3.33914, refereed) with some items open; Phase 3 started in places; Phase 4 not started; Phase 5 started (the short note)
 
 ## 1. What it is
@@ -90,7 +90,7 @@ Goal: understand ⊕ as an algebraic object, beyond sums of ones.
   - Does the chain 1, 3, 6, 7, 11, 14, 15, … hit primes more or less often than a random sequence of the same density would? First look done (C-022): no, once parity is allowed for.
   - Does a ⊕ b land on primes more or less often than a + b does? First look done (C-023): no.
   - **Prime distribution.** Added 2026-12-02. Remaining tests: primes in residue classes mod 3, 4, 8 and 16 along the chain, since tax depends on low binary digits and a bias mod 8 would not show up in a parity check; gaps between consecutive primes on the chain; and the count of primes in S(n), expected to be dull because S(n) is nearly a full interval.
-  - Explain the two chain constants in C-024. Done 2026-12-12 (Proposition 11, C-040), but not by a finite cycle on the low bits: the chain is self-similar above each 2^L − 1, which gives an exact recursion for the counts. C-026's exact values were refuted; computed, D = 86/255 + 1/(2^32 − 1) + (about 2⁻¹²⁸). Open: is D rational, and why that pattern?
+  - Explain the two chain constants in C-024. Done 2026-12-12 (Proposition 11, C-040), but not by a finite cycle on the low bits: the chain is self-similar above each 2^L − 1, which gives an exact recursion for the counts. C-026's exact values were refuted; computed, D = 86/255 + 1/(2^32 − 1) + (about 2⁻¹²⁸). Both questions this left open, whether D is rational and why that pattern appears, were answered 2026-12-15 (Proposition 13, C-042, C-043): the fractions are the first terms of rapidly converging series, and D and D_odd are transcendental.
   - Two of the five unreachables (2 and 5) are prime. Presumed chance; note it and move on unless the base-p versions show a pattern.
 - **Other number sets.** Added 2026-12-02. Run the same three tests as for primes (cost to build from 1s, hit rate of the chain, hit rate of a ⊕ b against a + b) on each of these, and report them side by side with the primes so that anything unusual stands out against a baseline:
   - Squares and cubes, and perfect powers generally.
@@ -165,12 +165,12 @@ The canonical list of failure modes is [ATTACK_VECTORS.md](ATTACK_VECTORS.md). T
 
 ## 5. Next three actions
 
-Updated 2026-12-12. Phase 2's main question is answered as far as current methods reach: 3.3352798 ≤ λ < 3.33914 (Propositions 5 to 10 and Corollary 9, all refereed); narrowing it further needs a new kind of argument (THEOREMS.md Proposition 10, "What did not help"). The short note is written and refereed (F-023, eighth review).
+Updated 2026-12-15. Phase 2's main question is answered as far as current methods reach: 3.3352798 ≤ λ < 3.33914 (Propositions 5 to 10 and Corollary 9, all refereed); narrowing it further needs a new kind of argument (THEOREMS.md Proposition 10, "What did not help"). The short note is written and refereed (F-023, eighth review).
 
 1. ~~Total non-associativity (C-017, C-025; Phase 3).~~ Proved 2026-12-12 (Proposition 12, C-025, C-041; `tools/spectrum.py`). Added to the note (Section 5) and refereed (ninth review), which found it is in substance a known theorem (Huang and Lehtonen 2023, Theorem 4.3.1); credited.
 2. A mechanical check of quoted bounds (IMP-011): bounds have been rounded the unsafe way five times (AV-012).
-3. By hand, by the author: put `note/taxed.pdf` in front of a person for review (AV-004; all eight reviews so far are by Claude models); read Etherington on commutative non-associative arithmetic; submit the max, chain and size sequences to the OEIS (automated searches and submissions are blocked).
+3. By hand, by the author: put `note/taxed.pdf` in front of a person for review (AV-004; all ten reviews so far are by Claude models); read Etherington on commutative non-associative arithmetic; submit the max, chain and size sequences to the OEIS (automated searches and submissions are blocked).
 
 Later, from Phase 2: the shapes of the dearest trees, the count of bracketings per value, holes near the top (C-027), why the dearest-tree exceptions occur, and narrowing λ once there is a new idea.
 
-Done from the previous list (2026-12-03 to 2026-12-12): the chain constants of C-026 refuted (Proposition 11, C-040, seventh review); the short note written (F-023) and refereed by a different model (eighth review).
+Done from the previous list (2026-12-03 to 2026-12-12): the chain constants of C-026 refuted (Proposition 11, C-040, seventh review); the short note written (F-023) and refereed by a different model (eighth review). 2026-12-15: the near misses explained and D shown to be transcendental (Proposition 13, C-042, C-043, tenth review).
