@@ -28,7 +28,7 @@
 \pdfstringdefDisableCommands{\def\oplus{+}}
 \title{Taxed arithmetic: adding with a charge for every carry}
 \author{Shane Hartley, with Claude}
-\date{12 December 2026}
+\date{15 December 2026}
 
 \begin{document}
 \maketitle
@@ -286,14 +286,14 @@ Let $\step(x) = x \tx 1 = x + 1 + \tau(x)$: adding $1$ to $x$, the carry runs th
 \[
 1, 3, 6, 7, 11, 14, 15, 20, 21, 23, 27, 30, 31, \dots
 \]
-These are the values of the left-leaning bracketings $((1 \tx 1) \tx 1) \tx \cdots$. Let $N(x)$ be the number of chain terms $\le x$, and $N_{\mathrm{odd}}(x)$ the number of odd ones. Counting to $10^9$ gives $N(x)/x$ matching $86/255$ to nine decimal places, and the odd terms matching $7/30$. We show that neither is the exact density.
+These are the values of the left-leaning bracketings $((1 \tx 1) \tx 1) \tx \cdots$. Let $N(x)$ be the number of chain terms $\le x$, and $N_{\mathrm{odd}}(x)$ the number of odd ones. Counting to $10^9$ gives $N(x)/x$ matching $86/255$ to eight decimal places, and the odd terms matching $7/30$ equally well. We show that neither is the exact density.
 
 \begin{lemma}[no skipping]\label{lem:noskip}
 If $0 \le y < 2^L - 1$ then $\step(y) \le 2^L - 1$. Hence every chain from $s \le 2^L - 1$ passes through $2^L - 1$.
 \end{lemma}
 
 \begin{proof}
-With $t = \tau(y)$, $2^t$ divides $y + 1 < 2^L$, so $y + 1 \le 2^L - 2^t$. Then $\step(y) \le 2^L - 2^t + t \le 2^L - 1$.
+With $t = \tau(y)$, $2^t$ divides $y + 1 < 2^L$, so $y + 1 \le 2^L - 2^t$. Then $\step(y) \le 2^L - 2^t + t \le 2^L - 1$. A chain increases by at least $1$ at each step and cannot jump over $2^L - 1$, so it lands on it.
 \end{proof}
 
 \begin{lemma}[self-similarity]\label{lem:selfsim}
@@ -306,7 +306,7 @@ $\step(2^L - 1) = 2^L + L$. For $y < 2^L - 1$ the low $L$ bits of $2^L + y$ are 
 
 Since $\step$ is a function, two chains that share a term share every later term. Let $b$ be the bit length of $L$; by Lemma~\ref{lem:noskip} the chain from $L$ reaches $2^b - 1$, which is on the chain from $1$. So the chain from $L$ joins the chain from $1$ at its first term $m(L)$ that lies on it, and $L \le m(L) \le 2^b - 1 \le 2L - 1$.
 
-Let $w$ be either $1$ on all numbers or the indicator of odd numbers; in both cases $w(2^L + y) = w(y)$. Let $N_w(x)$ be the sum of $w$ over chain terms $\le x$ (so $N_1 = N$), with $N_w(-1) = 0$. By Lemma~\ref{lem:selfsim}, the terms in $(2^L - 1, 2^{L+1} - 1]$ contribute the $w$-sum of the chain from $L$ up to $2^L - 1$. That chain consists of its own terms below $m(L)$, then the terms of the chain from $1$ from $m(L)$ to $2^L - 1$. Hence
+Let $w$ be either $1$ on all numbers or the indicator of odd numbers; in both cases $w(2^L + y) = w(y)$ for $L \ge 1$. Let $N_w(x)$ be the sum of $w$ over chain terms $\le x$ (so $N_1 = N$), with $N_w(-1) = 0$. By Lemma~\ref{lem:selfsim}, the terms in $(2^L - 1, 2^{L+1} - 1]$ contribute the $w$-sum of the chain from $L$ up to $2^L - 1$. That chain consists of its own terms below $m(L)$, then the terms of the chain from $1$ from $m(L)$ to $2^L - 1$. Hence
 \[
 N_w(2^{L+1} - 1) = 2N_w(2^L - 1) + \gamma(L),
 \]
@@ -316,11 +316,11 @@ where $\gamma(L)$ is the $w$-sum of the chain from $L$ below $m(L)$ minus $N_w(m
 \]
 and the tail of the sum from $L_0$ on is at most $\sum_{L \ge L_0} L/2^L = (L_0 + 1)/2^{L_0 - 1}$ in absolute value. Taking $L_0 = L$ gives $|N_w(2^L - 1) - D_w 2^L| \le 2(L+1)$.
 
-\emph{All $x$.} Let $e(x) = N_w(x) - D_w x$. Take $2^L - 1 \le x < 2^{L+1} - 1$ and write $x = 2^L + u$ with $-1 \le u < 2^L - 1$. By Lemma~\ref{lem:selfsim}, $N_w(x) = N_w(2^L - 1) + {}$($w$-sum of the terms $\le u$ of the chain from $L$). By the same counting as for $\gamma(L)$, that $w$-sum differs from $N_w(u)$ by at most $2L$. (This includes the case $u < m(L)$, where both are at most $2L - 2$.) Since $D_w x = D_w(2^L - 1) + D_w(u + 1)$, $|e(2^L - 1)| \le 2(L+1) + D_w$ and $D_w \le 1$,
+\emph{All $x$.} Let $\epsilon(x) = N_w(x) - D_w x$. Take $2^L - 1 \le x < 2^{L+1} - 1$ and write $x = 2^L + u$ with $-1 \le u < 2^L - 1$. By Lemma~\ref{lem:selfsim}, $N_w(x) = N_w(2^L - 1) + {}$($w$-sum of the terms $\le u$ of the chain from $L$). By the same counting as for $\gamma(L)$, that $w$-sum differs from $N_w(u)$ by at most $2L$. (This includes the case $u < m(L)$, where both are at most $2L - 2$.) Since $D_w x = D_w(2^L - 1) + D_w(u + 1)$, $|\epsilon(2^L - 1)| \le 2(L+1) + D_w$ and $D_w \le 1$,
 \[
-|e(x)| \le |e(u)| + 2L + 2(L+1) + 2 .
+|\epsilon(x)| \le |\epsilon(u)| + 2L + 2(L+1) + 2 .
 \]
-Here $u$ has fewer binary digits than $x$, so repeating at most $L + 1$ times gives $|e(x)| = O(L^2) = O((\log x)^2)$. So $N_w(x)/x \to D_w$ for all $x$, not only along $x = 2^L - 1$.
+Here $u$ has fewer binary digits than $x$, so repeating at most $L + 1$ times gives $|\epsilon(x)| = O(L^2) = O((\log x)^2)$. So $N_w(x)/x \to D_w$ for all $x$, not only along $x = 2^L - 1$.
 
 \begin{proposition}\label{prop:chain}
 The chain has density $D$ and odd density $D_{\mathrm{odd}}$, with
@@ -335,18 +335,18 @@ In particular $D \ne 86/255$ (larger by $2.328\ldots \times 10^{-10}$) and $D_{\
 Compute $\gamma(L)$ exactly for every $L < 400$ and bound the tail. This places $D$ and $D_{\mathrm{odd}}$ in intervals of width below $6.3 \times 10^{-118}$, which exclude $86/255$ and $7/30$; their quotient excludes $119/172$.
 \end{proof}
 
-The excess of $N(x)$ over $86x/255$ is about $x/2^{32}$, a quarter of a term at $x = 10^9$. This is far below the count's natural fluctuation of about ten, so no direct count to $10^9$ could have shown it. A direct count to $2^{40}$ confirms the recursion exactly: $N(2^{40} - 1) = 370{,}815{,}686{,}500$, which is $270$ more than $86(2^{40}-1)/255$.
+The excess of $N(x)$ over $86x/255$ is about $x/2^{32}$, a quarter of a term at $x = 10^9$. This is far below the fluctuation of the difference, which is about ten in that range, so no direct count to $10^9$ could have shown it. A direct count to $2^{40}$ (\file{taxed-rs/src/bin/chaincount.rs}) confirms the recursion exactly: $N(2^{40} - 1) = 370{,}815{,}686{,}500$, which is $270$ more than $86(2^{40}-1)/255$.
 
 \subsection{Why the densities are so close to simple fractions}
 
-Let $T(L) = N_w(2^L - 1)$, so $T(0) = 0$, and $\Delta(i) = T(i+1) - T(i)$. Put $a(0) = 1$ and $a(L) = w(L)$ for $L \ge 1$. For $x \ge 0$ let $P(x)$ be the sum of $\Delta(i)$ over the positions $i$ of the $1$ bits of $x$. We write $\Delta_{\mathrm{odd}}$ and $P_{\mathrm{odd}}$ when $w$ is the indicator of odd numbers.
+Let $U(L) = N_w(2^L - 1)$, so $U(0) = 0$, and $\Delta(i) = U(i+1) - U(i)$. Since $\Delta(i)$ is a $w$-sum over some of the $2^i$ integers in $(2^i - 1, 2^{i+1} - 1]$, $0 \le \Delta(i) \le 2^i$. Put $\omega(L) = w(L)$ for $L \ge 1$, and $\omega(0) = 1$ for both weights, to match $\Delta(0) = U(1) = 1$. For $x \ge 0$ let $P(x)$ be the sum of $\Delta(i)$ over the positions $i$ of the $1$ bits of $x$, so that $0 \le P(x) \le x$. We write $\Delta_{\mathrm{odd}}$ and $P_{\mathrm{odd}}$ when $w$ is the indicator of odd numbers.
 
 \begin{lemma}[positions add over binary digits]\label{lem:digits}
-If $x \le 2^b - 1$, then $P(x) = T(b) - R_b(x)$, where $R_b(x)$ is the $w$-sum of the terms after $x$, up to and including $2^b - 1$, on the chain from $x$.
+If $x \le 2^b - 1$, then $P(x) = U(b) - R_b(x)$, where $R_b(x)$ is the $w$-sum of the terms after $x$, up to and including $2^b - 1$, on the chain from $x$.
 \end{lemma}
 
 \begin{proof}
-Let $P^*(x) = T(b) - R_b(x)$. Raising $b$ by $1$ adds $\Delta(b)$ to both terms, so $P^*(x)$ does not depend on $b$. Taking $b = 0$ and $b = 1$ gives $P^*(0) = 0$ and $P^*(1) = \Delta(0)$. Let $x = 2^i + y$ with $i \ge 1$ and $0 \le y < 2^i$. As in Lemma~\ref{lem:selfsim}, the terms after $x$ up to $2^{i+1} - 1$ are $2^i$ plus the terms after $y$ up to $2^i - 1$, and adding $2^i$ does not change $w$. So $P^*(x) = T(i+1) - R_i(y) = \Delta(i) + P^*(y)$. Now remove the $1$ bits of $x$ one at a time.
+By Lemma~\ref{lem:noskip}, which allows $x = 0$ (where $\step(0) = 1$), the chain from $x$ reaches $2^b - 1$, so $R_b(x)$ makes sense. Let $P^*(x) = U(b) - R_b(x)$. From $2^b - 1$ on, the chain from $x$ is the chain from $1$ (if $b = 0$, both go from $0$ to $1$). So raising $b$ by $1$ adds $\Delta(b)$ to both terms, and $P^*(x)$ does not depend on $b$. Taking $b = 0$ and $b = 1$ gives $P^*(0) = 0$ and $P^*(1) = \Delta(0)$. Let $x = 2^i + y$ with $i \ge 1$ and $0 \le y < 2^i$. As in Lemma~\ref{lem:selfsim}, the terms after $x$ up to $2^{i+1} - 1$ are $2^i$ plus the terms after $y$ up to $2^i - 1$, and adding $2^i$ does not change $w$. So $P^*(x) = U(i+1) - R_i(y) = \Delta(i) + P^*(y)$. Now remove the $1$ bits of $x$ one at a time.
 \end{proof}
 
 So every $x$ has a position relative to the chain, even when it is not a term, and each binary digit contributes to it independently of the others.
@@ -356,7 +356,7 @@ Let $\eta(L) = 2\Delta(L) - \Delta(L+1)$ and $t = \tau(L)$.
 \begin{enumerate}
 \item For every $L \ge 0$,
 \[
-\Delta(L) = a(L) + T(L) - P(L) \qquad\text{and}\qquad \eta(L) = a(L) - a(L+1) + a(t) - P(t).
+\Delta(L) = \omega(L) + U(L) - P(L) \qquad\text{and}\qquad \eta(L) = \omega(L) - \omega(L+1) + \omega(t) - P(t).
 \]
 In particular $\eta(L) = 1 - P(\tau(L))$ when $w = 1$.
 \item The densities are
@@ -368,13 +368,13 @@ D_{\mathrm{odd}} &= \frac56 - \sum_{i \ge 0} \frac{\Delta_{\mathrm{odd}}(i)}{2^{
 \end{proposition}
 
 \begin{proof}
-(1) $\Delta(0) = 1$. For $L \ge 1$, Lemma~\ref{lem:selfsim} gives $\Delta(L) = w(L) + R_L(L)$, which is $a(L) + T(L) - P(L)$ by Lemma~\ref{lem:digits}. Using this for $L$ and $L + 1$, $\eta(L) = a(L) - a(L+1) + P(L+1) - P(L)$. Adding $1$ to $L$ clears its $t$ trailing $1$s and sets bit $t$, so $P(L+1) - P(L) = \Delta(t) - T(t) = a(t) - P(t)$.
+(1) $\Delta(0) = 1$. For $L \ge 1$, Lemma~\ref{lem:selfsim} gives $\Delta(L) = w(L) + R_L(L)$, which is $\omega(L) + U(L) - P(L)$ by Lemma~\ref{lem:digits}. Using this for $L$ and $L + 1$, $\eta(L) = \omega(L) - \omega(L+1) + P(L+1) - P(L)$. Adding $1$ to $L$ clears its $t$ trailing $1$s and sets bit $t$, so $P(L+1) - P(L) = \Delta(t) - U(t) = \omega(t) - P(t)$.
 
-(2) By (1), $T(L+1) = 2T(L) + a(L) - P(L)$, so $D_w = \sum_{L \ge 0} (a(L) - P(L))/2^{L+1}$. The sum of $a(L)/2^{L+1}$ is $1$ for $w = 1$ and $\frac12 + \frac13 = \frac56$ for odd $w$. Let $S_i$ be the sum of $1/2^{L+1}$ over the $L$ whose bit $i$ is $1$. Adding $2^i$ to the $L$ whose bit $i$ is $0$ shows $S_i = (1 - S_i)/2^{2^i}$, so $S_i = 1/(2^{2^i} + 1)$, and $\sum_L P(L)/2^{L+1} = \sum_i \Delta(i) S_i$. This is the first form. For the second, put $X_i = 2^{2^i}$, so that $X_{i+1} = X_i^2$ and
+(2) By (1), $U(L+1) = 2U(L) + \omega(L) - P(L)$, so, dividing by $2^{L+1}$ and summing from $U(0) = 0$, $D_w = \sum_{L \ge 0} (\omega(L) - P(L))/2^{L+1}$, which converges since $P(L) \le L$. The sum of $\omega(L)/2^{L+1}$ is $1$ for $w = 1$ and $\frac12 + \frac13 = \frac56$ for odd $w$. Let $\theta_i$ be the sum of $1/2^{L+1}$ over the $L$ whose bit $i$ is $1$. Adding $2^i$ to the $L$ whose bit $i$ is $0$ shows $\theta_i = (1 - \theta_i)/2^{2^i}$, so $\theta_i = 1/(2^{2^i} + 1)$, and $\sum_L P(L)/2^{L+1} = \sum_i \Delta(i) \theta_i$, where the order of summation may be changed because all terms are $\ge 0$. This is the first form. For the second, put $X_i = 2^{2^i}$, so that $X_{i+1} = X_i^2$ and
 \[
 \frac{\Delta(i)}{X_i + 1} = \frac{\Delta(i)}{X_i - 1} - \frac{\Delta(i+1)}{X_{i+1} - 1} - \frac{\eta(i)}{X_{i+1} - 1}.
 \]
-Summing, the first two terms telescope to $\Delta(0)/(X_0 - 1) = 1$, since $\Delta(i) \le 2^i$.
+Summing, the first two terms telescope to $\Delta(0)/(X_0 - 1) = 1$, since $\Delta(i)/(X_i - 1) \le 2^i/(2^{2^i} - 1) \to 0$.
 \end{proof}
 
 For $i = 0, 1, 2, \dots$ the values are
@@ -393,14 +393,16 @@ If $\alpha$ and $\beta$ are algebraic and not both $0$, then $\alpha D + \beta D
 \end{theorem}
 
 \begin{proof}
-Let $f(i) = \alpha\eta(i) + \beta\eta_{\mathrm{odd}}(i)$. By Proposition~\ref{prop:series}, $f(i) = \alpha$ for even $i \ge 2$, and $f(i) = \beta$ for $i \equiv 1 \pmod 4$ if $\alpha = 0$. So $f(i) \ne 0$ infinitely often. Let
+Let $f(i) = \alpha\eta(i) + \beta\eta_{\mathrm{odd}}(i)$. We use Proposition~\ref{prop:series}(1). For even $i \ge 2$, $\tau(i) = 0$ and $P(0) = 0$, so $\eta(i) = 1$ and $\eta_{\mathrm{odd}}(i) = 0 - 1 + 1 - 0 = 0$, and $f(i) = \alpha$. For $i \equiv 1 \pmod 4$, $\tau(i) = 1$ and $P_{\mathrm{odd}}(1) = \Delta_{\mathrm{odd}}(0) = 1$, so $\eta_{\mathrm{odd}}(i) = 1 - 0 + 1 - 1 = 1$, and $f(i) = \beta$ if $\alpha = 0$. So $f(i) \ne 0$ infinitely often. Let
 \[
-\Phi(x) = \sum_{i \ge 0} \frac{f(i)\, x^{2^{i+1}}}{1 - x^{2^{i+1}}},
+\Psi(x) = \sum_{i \ge 0} \frac{f(i)\, x^{2^{i+1}}}{1 - x^{2^{i+1}}},
 \]
-so that $\Phi(1/2) = \alpha D + \beta D_{\mathrm{odd}} + \beta/6$. The $f(i)$ lie in a fixed number field, and their sizes and denominators are $O(i)$. So the transcendence criterion of Duverney and Nishioka~\cite{DN} applies: $\Phi(1/2)$ is algebraic if and only if $\Phi$ is a rational function. The coefficient of $x^n$ in $\Phi$ is $g(v) = f(0) + \dots + f(v-1)$, where $2^v$ is the largest power of $2$ dividing $n$. If $\Phi$ were rational, its coefficients would eventually satisfy a linear recurrence, of some order $r$. For large $k$ the $r$ coefficients after $n = 2^k$ equal the $r$ coefficients after $n = 2^{k+1}$, so all later ones agree too. Comparing those at $2^k + 2^k$ and $2^{k+1} + 2^k$ gives $g(k+1) = g(k)$, that is $f(k) = 0$, for all large $k$, a contradiction. If $D_{\mathrm{odd}}/D = \gamma$ were algebraic, then $\gamma D - D_{\mathrm{odd}} = 0$ would be transcendental.
+so that $\Psi(1/2) = \alpha D + \beta D_{\mathrm{odd}} + \beta/6$. The transcendence criterion of Duverney and Nishioka~\cite{DN} concerns series $G(x) = \sum_i E_i(x^{r^i})/F_i(x^{r^i})$, where the $E_i$ and $F_i$ are polynomials of bounded degree over a number field $\mathbb{K}$, $E_i(0) = 0$, $F_i(0) = 1$, and the $F_i$ have algebraic integer coefficients. For a coefficient $z$ let $\|z\|$ be the larger of the greatest absolute value of a conjugate of $z$ and the least positive integer $d$ with $dz$ an algebraic integer. If $\log\|z\| = o(r^i)$ for the coefficients $z$ of $E_i$ and $F_i$, and if $x_0 \in \mathbb{K}$ has $0 < |x_0| < 1$ and no $F_i(x_0^{r^i})$ is $0$, then $G(x_0)$ is algebraic if and only if $G$ is a rational function. For $G = \Psi$, $r = 2$, $\mathbb{K} = \mathbb{Q}(\alpha, \beta)$, $E_i(x) = f(i)x^2$, $F_i(x) = 1 - x^2$ and $x_0 = \frac12$. The integers $\eta(i)$ and $\eta_{\mathrm{odd}}(i)$ are at most $i + 2$ in size, so $\|f(i)\| = O(i + 1)$ and its logarithm is $o(2^i)$. So the criterion applies, and it remains to show that $\Psi$ is not a rational function.
+
+The coefficient of $x^n$ in $\Psi$ is $g(v) = f(0) + \dots + f(v-1)$, where $2^v$ is the largest power of $2$ dividing $n$. If $\Psi$ were rational, its coefficients would eventually satisfy a linear recurrence, of some order $r$. For large $k$ the $r$ coefficients after $n = 2^k$ equal the $r$ coefficients after $n = 2^{k+1}$, so all later ones agree too. Comparing those at $2^k + 2^k$ and $2^{k+1} + 2^k$ gives $g(k+1) = g(k)$, that is $f(k) = 0$, for all large $k$, a contradiction. If $D_{\mathrm{odd}}/D = \rho$ were algebraic, then $\rho D - D_{\mathrm{odd}} = 0$ would be transcendental.
 \end{proof}
 
-Irrationality alone needs no citation. If $\alpha, \beta$ are rational, the terms with $i < I$ have a common denominator dividing a constant times $Q = 2^{2^I} - 1$, and for infinitely many $I$ the rest of the sum is non-zero and of size $O(I/Q^2)$, which is impossible for a rational number.
+Irrationality alone needs no citation. Let $\alpha, \beta$ be rational and not both $0$, and suppose that $Z = \alpha D + \beta D_{\mathrm{odd}} + \beta/6 = \sum_i f(i)/(2^{2^{i+1}} - 1)$ is rational. Choose a positive integer $q$ such that $qZ$ and every $qf(i)$ are integers. For $I \ge 1$ let $Q = 2^{2^I} - 1$. If $i < I$ then $2^{2^{i+1}} - 1$ divides $Q$, so $qQ$ times the sum of the terms with $i < I$ is an integer, and so is $qQ$ times the rest. Take $I$ with $f(I) \ne 0$, so that $|f(I)| \ge 1/q$. The rest is $f(I)/(2^{2^{I+1}} - 1)$ plus later terms that are together $O(I/Q^4)$. So for large $I$ it is non-zero and of size $O(I/Q^2)$, and $qQ$ times it is a non-zero integer of size $O(I/Q)$, which is impossible.
 
 \section{Total non-associativity}\label{sec:spectrum}
 
@@ -483,7 +485,7 @@ Proposition~\ref{prop:chain} & $\gamma(L)$ for $L < 400$, exactly & \file{tools/
 \end{tabular}
 \end{center}
 
-All the checks use exact integer or rational arithmetic. The repository's THEOREMS.md gives the same results with fuller proofs, under different numbers. Theorems~\ref{thm:lower} and~\ref{thm:window} (apart from the base cases), Propositions~\ref{prop:fekete} and~\ref{prop:four}, and Lemmas~\ref{lem:potential}--\ref{lem:selfsim}, Proposition~\ref{prop:series} and Section~\ref{sec:spectrum} entire, are proved by hand; so is Theorem~\ref{thm:transcendental}, given the criterion of~\cite{DN}. The certificates themselves were found by linear programming (with constraint generation) and by heuristic search. Their correctness depends only on the exact checks, not on how they were found.
+All the checks use exact integer or rational arithmetic. The repository's THEOREMS.md gives the same results with fuller proofs, under different numbers. Theorems~\ref{thm:lower} and~\ref{thm:window} (apart from the base cases), Propositions~\ref{prop:fekete} and~\ref{prop:four}, and Lemmas~\ref{lem:potential}--\ref{lem:digits}, Proposition~\ref{prop:series} and Section~\ref{sec:spectrum} entire, are proved by hand; so is Theorem~\ref{thm:transcendental}, given the criterion of~\cite{DN}. The certificates themselves were found by linear programming (with constraint generation) and by heuristic search. Their correctness depends only on the exact checks, not on how they were found.
 
 The programs under \file{review/} were written separately, from the statements alone, and share no code with the rest. They count carries column by column, where the main tools use F3. The data $S(n)$ for $n \le 30{,}000$ come from an exhaustive computation by the author's code (a Rust program, checked against the Python reference and a brute-force search). Only the range $n \le 300$ has been checked by independent code. Nothing in the proofs depends on the data beyond $n = 64$.
 

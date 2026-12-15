@@ -261,7 +261,7 @@ a series over the Fermat numbers 3, 5, 17, 257, 65537, … . The script checks t
 
 **Computed parts (AV-003).** The values c(L) for L < 400 and the resulting intervals. Lemmas 11.1 and 11.2 and the recursion are proved by hand. As checks against slips, not part of the proof: the recursion's values T(L) agree with a direct run of the chain for L ≤ 23 (in the script), and with a separate direct count in Rust for L ≤ 40, which also shows N(2^L − 1) − 86(2^L − 1)/255 growing from about 12 at L = 32 to 270 at L = 40, as the recursion predicts.
 
-In plain terms: the chain looked as if it hit exactly 86 numbers in every 255, and to 10^9 the count matched that to nine decimal places. But the chain has a self-similar structure: past each number of the form 2^L − 1 it repeats itself, shifted up by 2^L. That structure gives an exact recursion for the counts, and the density it gives differs from 86/255 in the tenth decimal place, by about 1 part in 2^32: written in binary, the true density is the repeating pattern of 86/255 with one extra 1 every 32 digits. At x = 10^9 that difference is worth about a quarter of a term, far smaller than the count's natural wobble of about 10, so no count alone could show it; it becomes clear only from about 2^36 ≈ 69 billion on. The odd terms do the same thing at 1 part in 2^64.
+In plain terms: the chain looked as if it hit exactly 86 numbers in every 255, and to 10^9 the count matched that to eight decimal places. But the chain has a self-similar structure: past each number of the form 2^L − 1 it repeats itself, shifted up by 2^L. That structure gives an exact recursion for the counts, and the density it gives differs from 86/255 in the tenth decimal place, by about 1 part in 2^32: written in binary, the true density is the repeating pattern of 86/255 with one extra 1 every 32 digits. At x = 10^9 that difference is worth about a quarter of a term, far smaller than the count's natural wobble of about 10, so no count alone could show it; it becomes clear only from about 2^36 ≈ 69 billion on. The odd terms do the same thing at 1 part in 2^64.
 
 ## Proposition 12 (C-025, C-041, total non-associativity)
 
@@ -471,10 +471,19 @@ A separate agent running Claude Sonnet refereed Proposition 13 and C-042 and C-0
 - Independent confirmations, in exact arithmetic for both weights: Lemma 13.1 from its definition for every x < 4,096; (a) against a direct run of the chain for L ≤ 20; (b) for L < 1,500; finite forms of each step of (c); and the coefficient argument of (e) by brute force.
 - The reviewer recognised no part as already known, beyond the standard use of the cited criterion. That is not a literature search (AV-005).
 
+### Eleventh review, 2026-12-15
+
+A separate agent running Claude Sonnet refereed Section 4 of the short note (the chain, with the note's version of Proposition 13), first from the note alone. It added no code to `review/`; its recomputations were throwaway scripts.
+
+- Verdicts: every result correct; the new subsection correct with gaps left by shortening the proofs. Nothing fatal.
+- One major issue, of presentation: the conditions of Duverney and Nishioka's criterion were not stated or visibly checked. Now stated in full, with the data that meet them.
+- Other issues, minor or cosmetic, all repaired in the note: the irrationality paragraph, the values of η_odd, the bound Δ(i) ≤ 2^i and the chain from 0 spelt out; "nine decimal places" corrected to eight, here too (BUG-009); the list of hand-proved lemmas completed and the direct count's program named; symbols that clashed with other sections renamed; the date updated.
+- Literature: web searches for the chain, its step rule, its density and the series found no earlier source. A failed search does not show that the result is new (AV-005). The OEIS entries A010062 and A233271 are still to be compared by hand.
+
 ## Not yet done
 
 - The value of λ. Proposition 10 shows λ ≤ 384/115 = 3.33913…, against the computed lower bound 3.3352798 (Corollary 9). Potentials of the same kind using the last 8 bits gave no improvement in an uncertified floating-point search, and the same held for Proposition 8's kind, which stopped at 64/19 = 3.36842…. Before that, Proposition 7 gave λ ≤ 4: M(n)/n is 3.33477 at n = 30,000 and rising only slowly (C-032). The best ratio of the dearest-halves recursion for n ≤ 30,000 is 98,443/29,519 = 3.33490…, at n = 29,519 (C-031).
 
-- No review by a person or by an outside mathematician. The first seven reviewers above are the same model as the author; the eighth to tenth are a different Claude model, which is still not an outside check.
+- No review by a person or by an outside mathematician. The first seven reviewers above are the same model as the author; the eighth to eleventh are a different Claude model, which is still not an outside check.
 - An earlier version of this document said the base cases had been cross-checked "with separate code". That was wrong: the cross-check reused the same carry routine. The independent check is the one in `review/`.
 - `results.csv` for n > 300 and `witnesses.csv` have not been independently checked. Neither is used by the proofs.

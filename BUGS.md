@@ -32,6 +32,15 @@ Severity vocabulary: low | medium | high.
 
 ## Fixed
 
+### BUG-009: Agreement with 86/255 overstated by one decimal place
+**Status:** fixed (2026-12-15)
+**Found:** 2026-12-15 (eleventh review, issue 6)
+**Location:** THEOREMS.md (Proposition 11, plain terms), CLAIMS.md (C-026), ATTACK_VECTORS.md (AV-001), note/taxed.tex, DECISIONS.md (D-015)
+**Severity:** low
+**Description.** The chain count to 10^9 was said to match 86/255 "to nine decimal places". It is 337,254,909, so the ratio is 0.337254909 against 0.337254901…, which agree to eight places. No proof or bound is affected.
+**Reproduction.** `python3 tools/chain.py 1e9`
+**Notes.** Corrected everywhere except D-015, which is append-only and still says nine.
+
 ### BUG-001: Minimum stated without the n = 7 exception
 **Status:** fixed (2026-12-02)
 **Found:** 2026-12-02 (n = 300 run)
