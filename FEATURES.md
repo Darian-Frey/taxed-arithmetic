@@ -132,6 +132,14 @@ The author and any AI partner working on the project; later, anyone who wants to
 **Status:** Complete (2026-12-15)
 **Notes:** C-044, C-045, C-046, THEOREMS.md Proposition 14; `dearest.py` is in the quick tier of `run_checks.py`. The results for n > 30,000 are not committed, only the list of exceptions.
 
+### F-028 Independent recomputation of S(n)
+**Priority:** Should
+**Acceptance:**
+- `review/recompute.c` computes the minimum, maximum, size and holes of every S(n), n <= N, from the definition, reading no data and sharing no code with `tools/` or `taxed-rs/`; about 12 minutes for N = 100,000 on 16 cores
+- `python3 review/recompute_compare.py --run N [RESULTS.csv]` builds it with gcc, runs it and compares row by row with `data/results.csv`, or with a longer file
+**Status:** Complete (2026-12-15)
+**Notes:** AV-002, C-027, C-035, C-044. No mismatch for n <= 100,000. Its fast method agrees with its own brute force for n <= 900, and two planted errors were caught. It uses Theorem 1 (nothing below 2n - 1), which is proved by hand. In the full tier of `run_checks.py` with N = 30,000; needs gcc with OpenMP.
+
 ### F-025 Series for the chain densities
 **Priority:** Should
 **Acceptance:**

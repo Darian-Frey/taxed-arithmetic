@@ -31,7 +31,7 @@ Build the fast core once (see below), then from the repository root:
 ```bash
 taxed-rs/target/release/taxed-rs 30000 --witnesses-to 1000   # data/results.csv to n = 30,000 and
                                                              # data/witnesses.csv to n = 1,000, in about 40 s
-python3 tools/run_checks.py         # run every proof checker in parallel, about 16 s (add "full" for all, ~3.5 min)
+python3 tools/run_checks.py         # run every proof checker in parallel, about 35 s (add "full" for all, ~6 min, needs gcc)
 python3 tools/taxed.py show 9 17    # print a bracketing of 9 ones that totals 17
 python3 tools/check_window.py       # machine-check the induction in THEOREMS.md
 python3 tools/lower_bound.py        # rebuild and check the certificate behind Corollary 6

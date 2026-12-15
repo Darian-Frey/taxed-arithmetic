@@ -13,7 +13,7 @@ Taxed arithmetic: the operation a ⊕ b = a + b + (binary carries), and the sets
 - `taxed-rs/`: Rust core, byte-identical output to `taxed.py`, n = 1,000 in 0.2 s (F-016, D-013). Use it for anything beyond n = 300; `taxed.py` stays as the reference and for `show`.
 - `tools/check_window.py`, `primes_test.py`, `chain.py`, `complexity.py`, `lower_bound.py`: work. `tools/taxed.py exceptions` lists dearest-tree exceptions (F-008) but is slow on 30,000 rows; `tools/dearest.py` (F-027) does it in 3 s and lists every way of reaching each one. `data/exceptions.csv` holds the 374 exceptions to n = 100,000; the full results beyond 30,000 are not committed (regenerate: `taxed-rs 100000 --out DIR`, 8 min).
 - `tools/experiments/`: uncertified searches that did not improve a bound, kept so they are not repeated. Not part of any proof, not in `run_checks.py`.
-- `review/`: independent code from the reviewer. Works. Do not couple it to `taxed.py`.
+- `review/`: independent code from the reviewers, and `recompute.c` (F-028, by the author's Claude, sharing no code). Works. Do not couple it to `taxed.py`.
 - Not kept: the scripts behind C-016 (n = 88) and C-017 (associative spectrum). See IMP-002, IMP-005.
 - Licence: MIT for code, CC BY 4.0 for documents and data (D-011, accepted 2026-12-03).
 
@@ -37,7 +37,7 @@ Then λ ≥ 3.3352798 (Corollary 9, C-038), so 3.3352798 ≤ λ ≤ 64/19 < 3.36
 
 Then λ ≤ 384/115 = 3.33913… (Proposition 10, C-039; refereed): the same kind of potential, also told whether x < 2^k, so small + small additions are exact. Found by constraint generation (`tools/potential_cut.py` with the Rust oracle `cutgen`), checked exactly by `tools/verify_potential_flag.py`. So 3.3352798 ≤ λ ≤ 384/115 < 3.33914.
 
-Open next: narrow 3.3352798 ≤ λ ≤ 384/115. Tried and failed to beat 384/115 (2026-12-03, floating point): k = 8, a bit-length term, exact prices below 2^15 from the data, a trailing-ones counter on the high part (`tools/experiments/`). The LP dual cheats on the timing of carries in the high part, which behaves as a counter; a further gain needs a new kind of argument (THEOREMS.md Proposition 10, "What did not help"). C-026 (chain density 86/255) refuted 2026-12-12 by Proposition 11 (C-040): the chain is self-similar above each 2^L − 1, the densities are Fermat-number series, and they differ from 86/255 and 7/30 by about 2⁻³² and 2⁻⁶⁴ (`tools/chain_density.py`, `taxed-rs/src/bin/chaincount.rs`; refereed). Why they come so close, and whether D is rational, settled 2026-12-15 by Proposition 13. The exceptions are explained by Proposition 14 and C-044 (2026-12-15); a two-value recursion for M(n) that was exact to 30,000 failed at 39,314 (C-046). Open: why the small piece is always 1 or 3 (C-045); hole depths (C-027; no new record to n = 100,000). Independent check of the data beyond n = 300 (AV-002).
+Open next: narrow 3.3352798 ≤ λ ≤ 384/115. Tried and failed to beat 384/115 (2026-12-03, floating point): k = 8, a bit-length term, exact prices below 2^15 from the data, a trailing-ones counter on the high part (`tools/experiments/`). The LP dual cheats on the timing of carries in the high part, which behaves as a counter; a further gain needs a new kind of argument (THEOREMS.md Proposition 10, "What did not help"). C-026 (chain density 86/255) refuted 2026-12-12 by Proposition 11 (C-040): the chain is self-similar above each 2^L − 1, the densities are Fermat-number series, and they differ from 86/255 and 7/30 by about 2⁻³² and 2⁻⁶⁴ (`tools/chain_density.py`, `taxed-rs/src/bin/chaincount.rs`; refereed). Why they come so close, and whether D is rational, settled 2026-12-15 by Proposition 13. The exceptions are explained by Proposition 14 and C-044 (2026-12-15); a two-value recursion for M(n) that was exact to 30,000 failed at 39,314 (C-046). Open: why the small piece is always 1 or 3 (C-045); hole depths (C-027; no new record to n = 100,000). The data were checked independently to n = 100,000 on 2026-12-15 (`review/recompute.c`, F-028; no mismatch, AV-002).
 
 ## Invariants
 
@@ -53,8 +53,8 @@ Open next: narrow 3.3352798 ≤ λ ≤ 384/115. Tried and failed to beat 384/115
 ```bash
 (cd taxed-rs && cargo build --release)
 taxed-rs/target/release/taxed-rs 30000 --witnesses-to 1000   # data/results.csv (n ≤ 30,000) and data/witnesses.csv (n ≤ 1,000), ~40 s; --brute for all-pairs
-python3 tools/run_checks.py       # all proof checkers and smoke tests in parallel, ~16 s; must print ALL PASS
-python3 tools/run_checks.py full  # adds review/compare.py 300, review/check_prop8.py, chain.py 1e9; ~3.5 min
+python3 tools/run_checks.py       # all proof checkers and smoke tests in parallel, ~35 s; must print ALL PASS
+python3 tools/run_checks.py full  # adds review/compare.py 300, review/check_prop8.py, review/recompute_compare.py (needs gcc), chain.py 1e9; ~6 min
 python3 tools/chain.py 1e9        # chain constants (a calculation; also in the full tier)
 python3 tools/complexity.py       # taxed complexity, needs data/witnesses.csv
 python3 tools/taxed.py show 9 17  # print a bracketing (Python core)

@@ -528,7 +528,7 @@ A separate agent running Claude Sonnet refereed Section 3.2 of the note, first f
 - Verdict: correct, including the two pieces written after the twelfth review. No mathematical error.
 - Nine issues, all minor or cosmetic and all repaired: the last step of (c) written out; the condition in (d) noted as empty for d = 1; the uncovered case w ≢ 3 (mod 4) stated; the remark here that (b) shows a drop "rarely helps" corrected; in the note, the table's introduction, two clashing symbols, a row in the table of checks, the acknowledgements, and which independent checks the repository can repeat.
 - Confirmed from the definition, without the project's data: S(n) for n ≤ 700, and (c) on all 318,606 pairs (n, d) there. From the `taxed-rs` data: every number in the section, and (c) and (d) for n ≤ 100,000 and d ≤ 3,000, with no violations.
-- Not checked: any S(n) beyond n = 700 independently (AV-002). The first exception to use the piece 3 is n = 2,467, so (d) has been tested at a win only on `taxed-rs` data; its proof does not depend on them.
+- Not checked: any S(n) beyond n = 700 independently (AV-002). The first exception to use the piece 3 is n = 2,467, so (d) has been tested at a win only on `taxed-rs` data; its proof does not depend on them. (Closed later the same day: `review/recompute.c` recomputed every S(n) to n = 100,000 independently, with no mismatch; F-028.)
 
 ## Not yet done
 

@@ -3,16 +3,16 @@
 
 Usage: python3 tools/run_checks.py [quick|full]
 
-  quick (default, about 15 s): every proof's checker, the author's and the reviewers', plus
-        smoke tests; leaves out the three slow ones below and runs chain.py only to 10^7.
-  full  (about 3.5 minutes, set by review/compare.py): everything, including
+  quick (default, about 35 s): every proof's checker, the author's and the reviewers', plus
+        smoke tests; leaves out the four slow ones below and runs chain.py only to 10^7.
+  full  (about 6 minutes): everything, including review/recompute_compare.py (needs gcc),
         review/compare.py 300 (about 200 s), review/check_prop8.py (about 95 s) and
         tools/chain.py 1e9 (about 65 s).
 
 A check passes if it exits with 0 and its output contains the text it must print (the value
 a proof depends on, such as 384/115). Checks that write files run first, one at a time, so
 that no other check reads a half-written file. Exit status is 0 only if every check passes.
-Needs only Python 3 and numpy; scipy and Rust are not needed (the search tools are not run).
+The quick tier needs only Python 3 and numpy; scipy and Rust are not needed (the search tools are not run).
 """
 import os, re, subprocess, sys, time
 from concurrent.futures import ThreadPoolExecutor
@@ -46,6 +46,7 @@ CHECKS = [
     ("review/check_note.py quick", r"ALL OK", "quick", False),
     ("review/check_prop8.py", r"violations 0,", "full", False),
     ("review/compare.py 300 data/results.csv", r"mismatches 0", "full", False),
+    ("review/recompute_compare.py --run 30000", r"compared n = 1 to 30000.*mismatches 0 ", "full", False),
     ("tools/chain.py 1e9", r"0\.3372549", "full", False),
 ]
 

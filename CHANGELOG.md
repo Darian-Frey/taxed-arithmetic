@@ -5,6 +5,7 @@ Format follows [Keep a Changelog](https://keepachangelog.com). No versions relea
 ## [Unreleased]
 
 ### Added
+- 2026-12-15: F-028 `review/recompute.c` and `review/recompute_compare.py`: every S(n) for n ≤ 100,000 recomputed by a second, independent method; no mismatch with `taxed-rs` (AV-002). In the full tier of `run_checks.py` to n = 30,000.
 - 2026-12-15: thirteenth adversarial review, of Section 3.2 of the note and the parts of Proposition 14 added after the twelfth (Claude Sonnet): correct; nine minor or cosmetic issues repaired.
 - 2026-12-15: Proposition 14 added to the note (Section 3.2, not yet refereed in that form), with the table of 374 exceptions; its open problem on exceptions now asks what is still unknown (C-045), and the data on holes run to n = 100,000. 13 pages.
 - 2026-12-15: twelfth adversarial review, of Proposition 14 (Claude Sonnet; `review/check_prop14.py`, in `run_checks.py`): correct; six minor or cosmetic issues repaired. Part (d), for the piece 3, added and the condition in (c) sharpened, both after the review.

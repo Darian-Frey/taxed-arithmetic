@@ -148,7 +148,7 @@ Notation is defined in SPEC.md. Unless an entry says otherwise, Authors is: Shan
 
 **Falsification conditions.** The greatest depth of a hole below the maximum keeps growing in longer runs: a proof that it is unbounded, or data in which it grows steadily (for example like log n).
 
-**Current evidence.** Computed to n = 30,000 with `taxed-rs` (2026-12-03). The record depth of a hole below the maximum rises 5, 6, 7, 8, 10, 12, 15 at n = 159, 313, 621, 1,235, 1,236, 4,921 and 9,834: roughly at doublings of n, about two more per doubling, which is the log-like growth the falsification conditions warn about. But no new record appears between n = 9,835 and 100,000, a factor of ten (extended from 30,000 on 2026-12-15 with `taxed-rs`): the depth 15 is reached again but not passed. Evidence still mixed, but now leaning towards the claim. 2,797 values of n up to 30,000 have holes; the most in one S(n) is 10, at n = 19,658, near the next doubling.
+**Current evidence.** Computed to n = 30,000 with `taxed-rs` (2026-12-03). The record depth of a hole below the maximum rises 5, 6, 7, 8, 10, 12, 15 at n = 159, 313, 621, 1,235, 1,236, 4,921 and 9,834: roughly at doublings of n, about two more per doubling, which is the log-like growth the falsification conditions warn about. But no new record appears between n = 9,835 and 100,000, a factor of ten (extended from 30,000 on 2026-12-15 with `taxed-rs`): the depth 15 is reached again but not passed. All holes to n = 100,000 confirmed by `review/recompute.c` (F-028, 2026-12-15). Evidence still mixed, but now leaning towards the claim. 2,797 values of n up to 30,000 have holes; the most in one S(n) is 10, at n = 19,658, near the next doubling.
 
 **Reversal conditions.** Refuted if a falsification condition fires; if the depth grows but slowly, restate as a new claim with the growth rate.
 
@@ -332,7 +332,7 @@ Notation is defined in SPEC.md. Unless an entry says otherwise, Authors is: Shan
 
 **Falsification conditions.** A recomputation giving a different list or different excesses.
 
-**Current evidence.** Exhaustive computation with `taxed-rs` (value-by-value algorithm), 2026-12-03, checked against brute force only to n = 2,000. The exceptions are spread evenly, 15 to 28 per 5,000 values of n. The list was produced by a throwaway check; `taxed.py exceptions` gives the same list but is slow at this size; `tools/dearest.py` takes 3 s (IMP-009). Extended to n = 100,000 and explained in C-044.
+**Current evidence.** Exhaustive computation with `taxed-rs` (value-by-value algorithm), 2026-12-03, checked against brute force to n = 2,000, and against `review/recompute.c` (F-028, 2026-12-15) over the whole range, with no mismatch. The exceptions are spread evenly, 15 to 28 per 5,000 values of n. The list was produced by a throwaway check; `taxed.py exceptions` gives the same list but is slow at this size; `tools/dearest.py` takes 3 s (IMP-009). Extended to n = 100,000 and explained in C-044.
 
 **Reversal conditions.** Refuted if the falsification condition fires.
 
@@ -345,7 +345,7 @@ Notation is defined in SPEC.md. Unless an entry says otherwise, Authors is: Shan
 
 **Falsification conditions.** A recomputation that finds a different list, or another way of reaching M(n) at one of these n.
 
-**Current evidence.** Exhaustive computation of S(n) to n = 100,000 with `taxed-rs`, 2026-12-15 (7.6 min; its first 30,000 rows are identical to `results.csv`), then all ways listed by `tools/dearest.py`; the list is `data/exceptions.csv`. Of the 374, 261 use only the piece 1 and a drop of 1, 31 only the piece 3, and 80 either. The total each move reaches, and a necessary condition for it to win, are proved for both pieces (Proposition 14(c), (d)). Refereed 2026-12-15 (twelfth review): list, excesses and ways confirmed with independent code (`review/check_prop14.py`), but starting from the `taxed-rs` output, so the sets S(n) themselves are not independently computed beyond n = 700 (AV-002). The results for 30,000 < n ≤ 100,000 are not in the repository and take about 8 min to regenerate. Extends C-035.
+**Current evidence.** Exhaustive computation of S(n) to n = 100,000 with `taxed-rs`, 2026-12-15 (7.6 min; its first 30,000 rows are identical to `results.csv`), then all ways listed by `tools/dearest.py`; the list is `data/exceptions.csv`. Of the 374, 261 use only the piece 1 and a drop of 1, 31 only the piece 3, and 80 either. The total each move reaches, and a necessary condition for it to win, are proved for both pieces (Proposition 14(c), (d)). Refereed 2026-12-15 (twelfth review): list, excesses and ways confirmed with independent code (`review/check_prop14.py`), but starting from the `taxed-rs` output. The sets S(n) themselves were then recomputed for every n ≤ 100,000 by `review/recompute.c` (F-028, 2026-12-15), with a different method and carry count, with no mismatch (AV-002). The results for 30,000 < n ≤ 100,000 are not in the repository and take about 8 min to regenerate. Extends C-035.
 
 **Reversal conditions.** Refuted if a falsification condition fires.
 
