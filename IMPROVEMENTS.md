@@ -23,16 +23,6 @@ Effort vocabulary: trivial | small | medium | large.
 **Trade-offs.** One more optional dependency besides scipy. Only worth doing if a new kind of potential needs large k; this kind seems to stop at k = 7.
 **Notes.** F-020.
 
-### IMP-001: Base as an option in `taxed.py`
-**Status:** suggested
-**Found:** 2026-12-02 (other-bases discussion)
-**Location:** taxed.py `carries`, `compute`
-**Effort:** small
-**Description.** The tool uses the digit-sum identity with a base-2 popcount table, so it cannot run in base 3, 8, 10, 12 or 27.
-**Proposal.** Replace the popcount table with a digit-sum table for the chosen base and divide by (base − 1): carries = (s(a) + s(b) − s(a + b)) / (base − 1). Default base 2.
-**Trade-offs.** One more parameter threaded through every function and into the output file names. Table sizes need rechecking, because other bases may have different growth of the maximum.
-**Notes.** Delivers F-007. Needed for C-010 and ROADMAP Phase 4.
-
 ### IMP-004: Lighter witness storage
 **Status:** suggested
 **Found:** 2026-12-02
@@ -63,6 +53,17 @@ Effort vocabulary: trivial | small | medium | large.
 **Notes.** D-005.
 
 ## Applied
+
+### IMP-001: Base as an option in `taxed.py`
+**Status:** applied (2026-12-15)
+**Found:** 2026-12-02 (other-bases discussion)
+**Location:** taxed.py `carries`, `compute`
+**Effort:** small
+**Description.** The tool uses the digit-sum identity with a base-2 popcount table, so it cannot run in base 3, 8, 10, 12 or 27.
+**Proposal.** Replace the popcount table with a digit-sum table for the chosen base and divide by (base − 1): carries = (s(a) + s(b) − s(a + b)) / (base − 1). Default base 2.
+**Trade-offs.** One more parameter threaded through every function and into the output file names. Table sizes need rechecking, because other bases may have different growth of the maximum.
+**Notes.** Delivers F-007. Needed for C-010 and ROADMAP Phase 4.
+**Outcome.** `--base B` in `taxed.py` (digit sums) and in `taxed-rs` (column addition), with the base in the file names. Base 2 output unchanged.
 
 ### IMP-009: Vectorise `taxed.py exceptions`
 **Status:** applied (2026-12-15)

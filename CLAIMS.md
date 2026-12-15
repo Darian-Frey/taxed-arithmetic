@@ -442,7 +442,46 @@ Notation is defined in SPEC.md. Unless an entry says otherwise, Authors is: Shan
 
 **Falsification conditions.** A base with wider spread than base 2 at comparable n, or base 10 showing spread at larger n (which would not refute the comparison but would change its reading).
 
-**Current evidence.** One run to n = 30 on 2026-11-30, not repeated.
+**Current evidence.** Runs to n = 2,000 in bases 2 to 13 (2026-12-15, F-007). The number of totals divided by n, at n = 2,000, falls steadily: 1.328, 0.470, 0.164, 0.083 and 0.050 in bases 2 to 6, and 0.014 in base 10. Base 10 does have a spread, from n = 99 on (C-049); the first run, to n = 30 on 2026-11-30, was too short to show it.
+
+**Reversal conditions.** Refuted if the falsification condition fires.
+
+### C-047 The minimum in any base
+**Status:** Proposed
+**Domain:** Mathematical
+**Related:** C-004, C-010, C-048, C-049, AV-001, F-007, F-029
+
+**Statement.** Count the carries in base b ≥ 3 instead of base 2. Then min S(n) = n + ⌊(n − 1)/(b − 1)⌋, which is the n-th positive integer not divisible by b, except for b² − b + 1 ≤ n ≤ b² − 1, where it is 1 more. For b = 2 the formula gives 2n − 1, which is C-004, whose exceptions are n = 3 and n = 7.
+
+**Falsification conditions.** A base b ≥ 3 and an n where the minimum is anything else.
+
+**Current evidence.** Found 2026-12-15 from bases 3, 5, 7, 8, 10, 12 and 27 (n ≤ 2,000), then tested unchanged on bases not used to find it, 4, 6, 9, 11, 13, 17 and 25 (n ≤ 3,000), and then on every base from 3 to 40 (n ≤ b² + 2,000; n ≤ 20,000 for 3, 5, 7 and 11). No failure. No proof.
+
+**Reversal conditions.** Refuted if the falsification condition fires.
+
+### C-048 The unreachable numbers in any base
+**Status:** Proposed
+**Domain:** Mathematical
+**Related:** C-005, C-047, AV-001, F-007, F-029
+
+**Statement.** In base b ≥ 3 the positive integers that no bracketing of ones can reach are exactly b, 2b, 3b, …, b² and b² + 1: b + 1 numbers. Base 2 is different: its five are 2, 4, 5, 10 and 12 (C-005), where the pattern would give only 2, 4 and 5.
+
+**Falsification conditions.** A base b ≥ 3 in which one of these is reached, or another number is not.
+
+**Current evidence.** The same runs as C-047, over every number up to the largest n of each run. No failure. No proof. Whether b is prime makes no difference.
+
+**Reversal conditions.** Refuted if the falsification condition fires.
+
+### C-049 Bracketing first matters at b² − 1 ones
+**Status:** Proposed
+**Domain:** Mathematical
+**Related:** C-047, C-048, AV-001, F-007, F-029
+
+**Statement.** In base b ≥ 3, every bracketing of n ones gives the same total when n < b² − 1, and n = b² − 1 is the first n with more than one total. In base 2 the first is n = 4.
+
+**Falsification conditions.** A base b ≥ 3 where the first n with two totals is not b² − 1.
+
+**Current evidence.** The same runs as C-047. No failure. No proof.
 
 **Reversal conditions.** Refuted if the falsification condition fires.
 
@@ -517,6 +556,19 @@ Notation is defined in SPEC.md. Unless an entry says otherwise, Authors is: Shan
 **Reversal conditions.** Withdrawn if prior art is found.
 
 ## Withdrawn / refuted claims
+
+### C-050 In base 5 and above the chain is the dearest bracketing
+**Status:** Refuted (2026-12-15)
+**Domain:** Mathematical
+**Related:** C-009, C-047, AV-001, F-007
+
+**Statement.** In every base b ≥ 5, always adding one more 1 on the right gives the largest total: max S(n) = chain(n) for every n.
+
+**Falsification conditions.** A base b ≥ 5 and an n with max S(n) > chain(n).
+
+**Current evidence.** True for n ≤ 2,000 in bases 5, 7, 8, 10, 12 and 27, the first data seen.
+
+**Refutation.** The same day, by a longer run: in base 5 it fails first at n = 2,352. The first failure moves out quickly with the base: n = 4, 19, 177 and 2,352 in bases 2, 3, 4 and 5. None was found in base 7 or 11 up to n = 20,000, nor in the other bases from 6 to 40 in shorter runs, which after base 5 says little. Whether it fails in every base is open.
 
 ### C-046 Two values of each S(n) determine the dearest totals
 **Status:** Refuted (2026-12-15)

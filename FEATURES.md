@@ -43,8 +43,16 @@ The author and any AI partner working on the project; later, anyone who wants to
 **Acceptance:**
 - `taxed.py` accepts a base and reproduces the base-2 results exactly when the base is 2
 - Bases 3, 8, 10, 12 and 27 run to at least n = 200
-**Status:** Not started
-**Notes:** IMP-001. Needed for ROADMAP Phase 4 and C-010.
+**Status:** Complete (2026-12-15)
+**Notes:** IMP-001, D-016. Also `taxed-rs N --base B`, which counts carries by columns where `taxed.py` uses digit sums. The two write identical files for n <= 200 in bases 3, 5, 7, 8, 10, 12 and 27, and base 2 is byte-identical to the committed `results.csv` to n = 30,000. Other bases write `results_baseB.csv`, which is not committed.
+
+### F-029 Rules for other bases
+**Priority:** Should
+**Acceptance:**
+- `python3 tools/base_rules.py` tests C-047, C-048 and C-049 in bases 3 to 12 for n <= b^2 + 60, in about 1 s
+- With files from `taxed-rs N --base B --out DIR` it tests longer runs
+**Status:** Complete (2026-12-15)
+**Notes:** C-047, C-048, C-049. In the quick tier of `run_checks.py`. A check of patterns, not a proof.
 
 ### F-008 Dearest-tree exception check
 **Priority:** Should

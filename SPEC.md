@@ -24,7 +24,7 @@ Not defined: negative numbers, and numbers whose binary expansion does not termi
 | Symbol | Meaning |
 |---|---|
 | ⊕ | taxed addition, base 2 unless a base is given |
-| ⊕_p | taxed addition counting carries in base p (not yet implemented) |
+| ⊕_p | taxed addition counting carries in base p (`--base p`, F-007) |
 | c(a, b) | the tax: number of carries |
 | s(x) | number of 1 bits in x |
 | τ(x) | number of trailing 1 bits in x |
@@ -72,7 +72,7 @@ A full bracketing is recovered by following witnesses recursively; `taxed.py sho
 
 | Variant | Definition | Status |
 |---|---|---|
-| Base p | count carries in base p | planned, F-007 |
+| Base p | count carries in base p | implemented, F-007; results in C-047 to C-050 |
 | Tax rate | carries per binary digit, for real numbers | proposed, D-007 |
 | Proportional tax | a carry out of a column costs a fixed fraction of that column's value | proposed, D-007 |
 | Negatives | three candidates in ROADMAP Phase 4 | undecided |

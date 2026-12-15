@@ -16,15 +16,32 @@
 //!           only the few absent values near the top need a full search. Exact,
 //!           with no unproved assumption about the shape of S(n).
 //!
-//! Usage: taxed-rs N [--brute] [--witnesses | --witnesses-to M] [--out DIR] [--threads T]
+//! Usage: taxed-rs N [--brute] [--witnesses | --witnesses-to M] [--out DIR] [--threads T] [--base B]
 //! --witnesses-to M writes witnesses only for n <= M (they grow as n^2).
 //! Output goes to the repository data/ folder unless --out is given.
+//! --base B taxes the carries made in base B instead (F-007) and writes results_baseB.csv.
 
 use std::env;
 use std::fs::{self, File};
 use std::io::{BufWriter, Write};
-use std::sync::atomic::{AtomicUsize, Ordering};
+use std::sync::atomic::{AtomicU64, AtomicUsize, Ordering};
 use std::time::Instant;
+
+/// The base whose carries are taxed (--base, default 2). Set once, at the start.
+static BASE: AtomicU64 = AtomicU64::new(2);
+
+/// Number of carries when adding a and b in the chosen base, by the usual column
+/// method. taxed.py uses the digit-sum identity instead, so the two check each other.
+fn carries_columns(mut a: u64, mut b: u64, base: u64) -> u64 {
+    let (mut carry, mut count) = (0, 0);
+    while a > 0 || b > 0 {
+        carry = (a % base + b % base + carry >= base) as u64;
+        count += carry;
+        a /= base;
+        b /= base;
+    }
+    count
+}
 
 /// Number of carries when adding a and b in binary.
 ///
@@ -39,12 +56,18 @@ fn carries(a: u64, b: u64) -> u64 {
 
 #[inline]
 fn tadd(a: u64, b: u64) -> u64 {
-    a + b + carries(a, b)
+    let base = BASE.load(Ordering::Relaxed);
+    a + b + if base == 2 { carries(a, b) } else { carries_columns(a, b, base) }
 }
 
-/// Number of binary digits of x.
-fn bitlen(x: u64) -> u64 {
-    64 - x.leading_zeros() as u64
+/// Number of digits of x in the chosen base.
+fn digits(mut x: u64) -> u64 {
+    let mut k = 0;
+    while x > 0 {
+        x /= BASE.load(Ordering::Relaxed);
+        k += 1;
+    }
+    k
 }
 
 /// A set of positive integers stored as sorted, disjoint runs [start, end].
@@ -202,7 +225,7 @@ fn step_brute(n: usize, s: &[Set], lo: u64, hi: u64, threads: usize) -> Vec<(u64
 
 fn main() {
     let args: Vec<String> = env::args().skip(1).collect();
-    let usage = "usage: taxed-rs N [--brute] [--witnesses | --witnesses-to M] [--out DIR] [--threads T]";
+    let usage = "usage: taxed-rs N [--brute] [--witnesses | --witnesses-to M] [--out DIR] [--threads T] [--base B]";
     let mut big_n: Option<usize> = None;
     let mut brute = false;
     let mut wit_to: Option<Option<usize>> = None; // Some(None): up to N
@@ -222,6 +245,12 @@ fn main() {
                 k += 1;
                 out = args.get(k).expect(usage).clone();
             }
+            "--base" => {
+                k += 1;
+                let b: u64 = args.get(k).and_then(|t| t.parse().ok()).expect(usage);
+                assert!(b >= 2, "the base must be at least 2");
+                BASE.store(b, Ordering::Relaxed);
+            }
             "--threads" => {
                 k += 1;
                 threads = args.get(k).and_then(|t| t.parse().ok()).expect(usage);
@@ -232,8 +261,11 @@ fn main() {
     }
     let big_n = big_n.expect(usage);
     let wit_to: Option<usize> = wit_to.map(|m| m.unwrap_or(big_n).min(big_n));
-    let res_path = format!("{out}/results.csv");
-    let wit_path = format!("{out}/witnesses.csv");
+    // other bases get their own files, so they can never overwrite the base-2 data
+    let base = BASE.load(Ordering::Relaxed);
+    let tag = if base == 2 { String::new() } else { format!("_base{base}") };
+    let res_path = format!("{out}/results{tag}.csv");
+    let wit_path = format!("{out}/witnesses{tag}.csv");
     // write to temporary files and rename at the end, so an interrupted run
     // never leaves a shortened results.csv behind
     let mut res = BufWriter::new(File::create(format!("{res_path}.tmp")).unwrap());
@@ -248,10 +280,10 @@ fn main() {
     let (mut chain, mut gmax) = (1u64, 1u64);
     let (t0, mut last) = (Instant::now(), Instant::now());
     let mode = if brute { "brute" } else { "smart" };
-    eprintln!("taxed-rs: {mode} algorithm, n <= {big_n}, {threads} threads");
+    eprintln!("taxed-rs: {mode} algorithm, base {base}, n <= {big_n}, {threads} threads");
     for n in 2..=big_n {
-        // carries(a, b) <= bitlen(max(a, b)): a column with two 0 digits cannot carry
-        let cmax = bitlen(gmax);
+        // carries(a, b) <= digits(max(a, b)): a column with two 0 digits cannot carry
+        let cmax = digits(gmax);
         let lo = (1..=n / 2).map(|i| s[i].min() + s[n - i].min()).min().unwrap();
         let hi = (1..=n / 2).map(|i| s[i].max() + s[n - i].max()).max().unwrap() + cmax;
         let vals = if brute {

@@ -7,9 +7,9 @@ Taxed arithmetic: the operation a ⊕ b = a + b + (binary carries), and the sets
 ## Current state
 
 - `THEOREMS.md`: Theorems 1 and 2, Corollaries 3 and 4 (refereed once by an AI reviewer); Proposition 5 and Corollary 6, added 2026-12-03, refereed once by an AI reviewer the same day (`review/check_prop5.py`); Proposition 7 (λ ≤ 4), added and refereed 2026-12-03 (`review/check_prop7.py`); Proposition 8 (λ ≤ 64/19, computer-assisted), added and refereed 2026-12-03 (`review/check_prop8.py`); Proposition 10 (λ ≤ 384/115, computer-assisted), added and refereed 2026-12-03 (`review/check_prop10.py`); Proposition 11 (the chain densities, refuting C-026), added and refereed 2026-12-12 (`review/check_prop11.py`). Proposition 12 (total non-associativity, C-025 and C-041), added and refereed 2026-12-12 (`review/check_prop12.py`), proved by hand; in substance Theorem 4.3.1 of Huang and Lehtonen (Discrete Math. 2023), adapted to the positive integers. The short note `note/taxed.tex` (F-023) was refereed 2026-12-12 by Claude Sonnet (`review/check_note.py`); Proposition 12 was added to it afterwards (Section 5) and refereed with the proposition. Proposition 13 (C-042, C-043: series for the chain densities, which are transcendental; uses a theorem of Duverney and Nishioka, Acta Arith. 2003), added and refereed 2026-12-15 (`review/check_prop13.py`, `tools/chain_series.py`); its version in the note (Section 4) was refereed the same day (eleventh review). Proposition 14 (the mechanism behind the dearest-tree exceptions), added and refereed 2026-12-15 (`review/check_prop14.py`; part (d) and the sharper (c) were added after it); its version in the note (Section 3.2) and those two additions were refereed the same day (thirteenth review). One open cosmetic bug (BUG-007).
-- `CLAIMS.md`: 46 claims: 29 Supported, 8 Proposed, 9 Refuted.
+- `CLAIMS.md`: 50 claims: 29 Supported, 11 Proposed, 10 Refuted.
 - Layout: Python scripts in `tools/`, data in `data/`, Rust core in `taxed-rs/`, documents at the top level. Scripts find `data/` from their own location.
-- `tools/taxed.py`: works, base 2 only. `data/results.csv` covers n ≤ 30,000 (from `taxed-rs`, 39 s) and is committed. `witnesses.csv` is not committed (D-012): regenerate it with the `taxed-rs` line below.
+- `tools/taxed.py`: works; `--base B` for other bases (F-007), also in `taxed-rs`. `data/results.csv` covers n ≤ 30,000 (from `taxed-rs`, 39 s) and is committed. `witnesses.csv` is not committed (D-012): regenerate it with the `taxed-rs` line below.
 - `taxed-rs/`: Rust core, byte-identical output to `taxed.py`, n = 1,000 in 0.2 s (F-016, D-013). Use it for anything beyond n = 300; `taxed.py` stays as the reference and for `show`.
 - `tools/check_window.py`, `primes_test.py`, `chain.py`, `complexity.py`, `lower_bound.py`: work. `tools/taxed.py exceptions` lists dearest-tree exceptions (F-008) but is slow on 30,000 rows; `tools/dearest.py` (F-027) does it in 3 s and lists every way of reaching each one. `data/exceptions.csv` holds the 374 exceptions to n = 100,000; the full results beyond 30,000 are not committed (regenerate: `taxed-rs 100000 --out DIR`, 8 min).
 - `tools/experiments/`: uncertified searches that did not improve a bound, kept so they are not repeated. Not part of any proof, not in `run_checks.py`.
@@ -19,7 +19,7 @@ Taxed arithmetic: the operation a ⊕ b = a + b + (binary carries), and the sets
 
 ## Active task
 
-ROADMAP Phase 4, prime bases (D-016, agreed 2026-12-15): first a tool for any base (F-007) that reproduces base 2 exactly, then p = 3, 5, 7, then the minimum and the unreachables as statements in p. Phase 2 stays open; its record follows.
+ROADMAP Phase 4, prime bases (D-016, agreed 2026-12-15): first a tool for any base (F-007) that reproduces base 2 exactly, then p = 3, 5, 7, then the minimum and the unreachables as statements in p. Done 2026-12-15: the tool, and the patterns C-047 to C-049 (they hold in every base 3 to 40, prime or not; `tools/base_rules.py`). Next: prove them. Phase 2 stays open; its record follows.
 
 ### Previous task: Phase 2, the dearest totals
 
