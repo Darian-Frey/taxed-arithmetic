@@ -3,7 +3,7 @@
 > **Status:** Active
 > **Provenance:** Proofs written 2026-12-02; constructions machine-checked by `check_window.py`; revised the same day after an adversarial review
 > **Last reviewed:** 2026-12-15
-> **Why this status:** Two theorems, nine propositions and four corollaries proved (Propositions 8, 10 and 11 and Corollary 9 computer-assisted; Proposition 12 by hand, refereed 2026-12-12, and in substance known: Huang and Lehtonen 2023; Proposition 13 by hand, part (e) using a published theorem, refereed 2026-12-15; Proposition 14 by hand, refereed 2026-12-15; Proposition 15, for every base b ≥ 3, by hand, not yet refereed), with the base cases 9 ≤ n ≤ 64 and the sets S(1) to S(8) by computation; Theorems 1–2 and Corollaries 3–4 reviewed adversarially on 2026-12-02, Proposition 5 and Corollary 6, Proposition 7, and Proposition 8, and Corollary 9, on 2026-12-03, and Proposition 10, on 2026-12-03, and Proposition 11 on 2026-12-12; no outside review
+> **Why this status:** Two theorems, nine propositions and four corollaries proved (Propositions 8, 10 and 11 and Corollary 9 computer-assisted; Proposition 12 by hand, refereed 2026-12-12, and in substance known: Huang and Lehtonen 2023; Proposition 13 by hand, part (e) using a published theorem, refereed 2026-12-15; Proposition 14 by hand, refereed 2026-12-15; Proposition 15, for every base b ≥ 3, by hand, refereed 2026-12-15), with the base cases 9 ≤ n ≤ 64 and the sets S(1) to S(8) by computation; Theorems 1–2 and Corollaries 3–4 reviewed adversarially on 2026-12-02, Proposition 5 and Corollary 6, Proposition 7, and Proposition 8, and Corollary 9, on 2026-12-03, and Proposition 10, on 2026-12-03, and Proposition 11 on 2026-12-12; no outside review
 
 ## Definitions
 
@@ -416,7 +416,7 @@ From here on b ≥ 3.
 - If n ≤ b² − b, then a + c ≤ u < b², so the b column does not carry. The tax is exactly the units carry, if any, and v = u = g(n).
 - If n = b² − b + s with 1 ≤ s ≤ b − 1, then u = b² + s and a + c ≥ b² while a, c < b². So the b column carries, once, and nothing carries above it. So v = u + 1 = b² + s + 1.
 
-*One of them, say i, above b² − b.* Then i = b² − b + s′ and n = b² − b + s with 1 ≤ s′ < s ≤ b − 1, so j = s − s′ ≤ b − 2 and c = j, while a = b² + s′ + 1 by induction (s′ ≤ b − 2). Here a + c = b² + s + 1. If s ≤ b − 2 nothing carries and v = b² + s + 1. If s = b − 1 the units carry once and v = b² + b + 1.
+*One of them, say i, above b² − b.* Not both can be, since 2(b² − b + 1) > b² − 1. Then i = b² − b + s′ and n = b² − b + s with 1 ≤ s′ < s ≤ b − 1, so j = s − s′ ≤ b − 2 and c = j, while a = b² + s′ + 1 by induction (s′ ≤ b − 2). Here a + c = b² + s + 1. If s ≤ b − 2 nothing carries and v = b² + s + 1. If s = b − 1 the units carry once and v = b² + b + 1.
 
 The first case always occurs (take j = 1 if s = 1, or any split of n with both parts at most b² − b; for example i = b² − b and j = s). The second occurs with s = b − 1 because b ≥ 3: take s′ = 1. So S(b² − 1) = {b² + b, b² + b + 1}. ∎
 
@@ -439,7 +439,7 @@ If x is tight and not divisible by b, then x = g(φ(x)), so S(φ(x)) contains th
 
 *H = 1 and t ≥ 1.* x = (b² + b) ⊕ ((t − 1)b + r), with no carry (T0).
 
-For H ≥ 2 use strong induction on H, over all L not divisible by b.
+For H ≥ 2 use strong induction on H, over all L not divisible by b. For each H, some multiples of b (Hb², or y below) are shown tight first; that uses only numbers with a smaller H, and the result for that H and every L follows from them, so nothing is circular.
 
 *H ≥ 2 and H not ≡ 1 (mod b).* First, Hb² is tight: it is ((H − 1)b² − 1) ⊕ (b² − 1). To see this, (H − 1)b² − 1 = (H − 2)b² + (b² − 1). It is tight by induction, or by the cases H = 0 and H = 1 (b² − 1 has b digit b − 1 ≥ 1). The units hold 2b − 2 and carry; the b column holds 2(b − 1) + 1 and carries; the b² column holds the last digit of H − 2 plus 1, which is below b because H ≢ 1. So there are two carries, and the total is Hb² − 2 + 2 (T2). Then x = Hb² ⊕ L with no carry (T0).
 
@@ -456,16 +456,16 @@ For H ≥ 2 use strong induction on H, over all L not divisible by b.
 
 *Reached: x not divisible by b, x ≠ b² + 1.* By Lemma 15.2, or, for x = b² + r with 2 ≤ r ≤ b − 1, by (c).
 
-*Reached: x = Kb with K ≥ b + 1.* Put q = K − 1 ≥ b. Let p ≥ 1 be the lowest position, other than the units, where q has a non-zero digit, let j = p − 1, and let q₀ be the units digit of q. We write x = (Ab + u) ⊕ (Cb + w) with u, w digits from 1 to b − 1. Neither number is then divisible by b, so both are reached as long as neither is b² + 1.
+*Reached: x = Kb with K ≥ b + 1.* Put q = K − 1 ≥ b. Let p ≥ 1 be the lowest position, other than the units, where q has a non-zero digit, let j = p − 1, and let q₀ be the units digit of q. We write x = (Ab + u) ⊕ (Cb + w) with u, w digits from 1 to b − 1. Neither number is then divisible by b, so both are reached as long as neither is b² + 1. Columns below are those of A, C and q; in the two numbers themselves each is one place further left, after the units digit.
 
 - *j = 0 or q₀ ≥ 1.* Take u = w = b − 1. The units carry, and we need A + C + 1 = q with exactly one carry when the 1 is fed into the last column of A and C; then the total is qb + (b − 2) + 2 = x. If j = 0, the last digits of A and C are b − 1 and q₀, which with the 1 hold b + q₀ and carry once. If j ≥ 1, the last digits are q₀ − 1 and 0, which absorb the 1, and the digits in column j are 1 and b − 1, which carry once. In both cases digit p of q is at least 1, so give A that digit less 1 and all the higher digits of q; with the carry they come to q, and nothing else carries. Neither number is b² + 1, as b − 1 ≠ 1.
 - *j ≥ 1 and q₀ = 0.* Take u = b − 2 and w = 1, so the units hold b − 1 and do not carry. We need A + C = q with exactly one carry; then the total is qb + (b − 1) + 1 = x. Let the digits in column j be 1 for A and b − 1 for C, and give A the higher digits as before. C = (b − 1)b^j ≠ b, so the second number is not b² + 1. The first is b² + 1 only if b = 3 and A = 3, that is j = 1 and q = 9, so x = 30; and in base 3, 30 = 12 ⊕ 16 (110 + 121 = 1001, with two carries), where 12 = b² + b and 16 = b² + 2b + 1 are reached. ∎
 
-**Computed parts (AV-003).** None: the proof is by hand. As checks against slips, `tools/base_proof.py` builds every pair used above and verifies it with a column-by-column carry count, for 592,817 numbers in bases 3 to 20, and `tools/base_rules.py` compares (b), (c) and (d) with the sets S(n) themselves; they agree in every base from 3 to 40. Not yet refereed.
+**Computed parts (AV-003).** None: the proof is by hand. As checks against slips, `tools/base_proof.py` builds every pair used above and verifies it with a column-by-column carry count, for 592,817 numbers in bases 3 to 20, and `tools/base_rules.py` compares (b), (d), the first split and S(b² − 1) with the sets S(n) themselves: in bases 3 to 12 for n ≤ b² + 60 in the quick checks, and in a separate run on files from `taxed-rs --base` in every base from 3 to 40 for n ≤ b² + 2,000. They agree. `review/check_prop15.py` is the reviewer's independent checker (fourteenth review).
 
-**Remark (why base 2 is different).** The proof uses b ≥ 3 in three places: b − 2 is a non-zero digit (Lemma 15.2 and (d)), 1 and b − 1 are different digits (d), and s′ = 1 ≤ b − 2 (c). In base 2, part (a) still holds, but 10 and 12 are unreachable as well, and n = 7 is an extra exception to the minimum (Corollaries 3 and 4).
+**Remark (why base 2 is different).** The proof uses b ≥ 3 in four places: b − 2 is a non-zero digit (Lemma 15.2 and (d)); (b − 1)b^(e−3) ≥ 2 when e = 3 (Lemma 15.2, the number a); 1 and b − 1 are different digits (d); and s′ = 1 ≤ b − 2 (c). In base 2, part (a) still holds, but 10 and 12 are unreachable as well, and n = 7 is an extra exception to the minimum (Corollaries 3 and 4).
 
-In plain terms: in base 10, adding ones normally gives the numbers 1, 2, …, 9, 11, 12, …, skipping every multiple of 10, because reaching a multiple of 10 always costs a carry, which pushes the total one further. The lemma says this is the best possible: each carry out of the units adds 1 to the total and skips one multiple of 10, and the two cancel exactly. The only trouble is at 100, where a carry runs through two columns and pushes the total two further, so 100 and 101 are both jumped over. After that there is always some way round. Whether the base is prime makes no difference.
+In plain terms, in base 10: up to 98 ones, every bracketing gives the same total, and the totals run 1, 2, …, 9, 11, 12, …, skipping every multiple of 10. A sum that would land on a multiple of 10 has a carry out of the units, and the tax pushes it one further. The lemma says this is the best possible: each carry out of the units adds 1 to the total and skips one multiple of 10, and the two cancel exactly. The only trouble is at 100, where a carry runs through two columns and pushes the total two further, so 100 and 101 are both jumped over. Above 101 every number can be reached by some bracketing, multiples of 10 included, though finding one takes most of the work in the proof. Whether the base is prime makes no difference.
 
 ## The sets S(1) to S(8)
 
@@ -611,6 +611,16 @@ A separate agent running Claude Sonnet refereed Section 3.2 of the note, first f
 - Nine issues, all minor or cosmetic and all repaired: the last step of (c) written out; the condition in (d) noted as empty for d = 1; the uncovered case w ≢ 3 (mod 4) stated; the remark here that (b) shows a drop "rarely helps" corrected; in the note, the table's introduction, two clashing symbols, a row in the table of checks, the acknowledgements, and which independent checks the repository can repeat.
 - Confirmed from the definition, without the project's data: S(n) for n ≤ 700, and (c) on all 318,606 pairs (n, d) there. From the `taxed-rs` data: every number in the section, and (c) and (d) for n ≤ 100,000 and d ≤ 3,000, with no violations.
 - Not checked: any S(n) beyond n = 700 independently (AV-002). The first exception to use the piece 3 is n = 2,467, so (d) has been tested at a win only on `taxed-rs` data; its proof does not depend on them. (Closed later the same day: `review/recompute.c` recomputed every S(n) to n = 100,000 independently, with no mismatch; F-028.)
+
+### Fourteenth review, 2026-12-15
+
+A separate agent running Claude Sonnet refereed Proposition 15 and claims C-047 to C-050 and C-010, by hand first. Its code is `review/check_prop15.py`.
+
+- Verdict: every part correct, with no mathematical error.
+- Nine remarks, all minor or cosmetic. Repaired: a fourth place where b ≥ 3 is used; the order of the induction in Lemma 15.2; two clarifications in (c) and (d); what the quick checks do and do not cover; loose phrases in the plain-terms paragraph; C-010's wording. One, on a terse line in Lemma 15.1, needed no change.
+- Confirmed independently: Lemma 15.1 in bases 2 to 16; (a) to (d) against S(n) computed from the definition in bases 2 to 8, 10, 11 and 13; every construction, with the exact columns that carry, on ranges and on numbers of up to 60 digits. Ten planted errors were all caught.
+- Not checked: the evidence behind C-050, and the `taxed-rs` files.
+- Literature: web searches found no earlier source, but the reviewer read only search summaries.
 
 ## Not yet done
 

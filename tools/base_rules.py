@@ -5,7 +5,8 @@ For each base b >= 3 and every n <= N:
   minimum      min S(n) = n + floor((n-1)/(b-1)), the n-th number not divisible by b, except
                that it is 1 more for b^2 - b + 1 <= n <= b^2 - 1
   unreachable  exactly b, 2b, ..., b^2 and b^2 + 1 (checked up to N)
-  first split  S(n) has one element for n < b^2 - 1 and more than one at n = b^2 - 1
+  first split  S(n) has one element for n < b^2 - 1 and more than one at n = b^2 - 1,
+               where it is {b^2 + b, b^2 + b + 1}
 Proved by hand in THEOREMS.md Proposition 15; this compares them with the sets S(n).
 
 Usage: base_rules.py                  bases 3 to 12, N = b^2 + 60, computed here with taxed.py
@@ -30,6 +31,8 @@ def rows_file(path):
 def test(b, rows):
     reached, errors, first, N = np.zeros(1, bool), [], None, 0
     for n, s in rows:
+        if n == b * b - 1 and s != {b * b + b, b * b + b + 1}:
+            errors.append(f"S({n}) = {sorted(s)}")
         N, lo, hi = n, min(s), max(s)
         want = n + (n - 1) // (b - 1) + (b * b - b + 1 <= n <= b * b - 1)
         if lo != want:

@@ -22,7 +22,7 @@ The register of claims, with status, evidence and falsification conditions, is i
 In brief, as of 2026-12-15 (50 claims: 32 Supported, 8 Proposed, 10 Refuted):
 
 - **Proved, sums of ones:** the minimum (C-004), the bottom window (C-012), the five unreachables (C-005).
-- **Proved, every base b ≥ 3:** the minimum, the unreachable numbers and the first n with two totals (C-047 to C-049, Proposition 15; not yet refereed).
+- **Proved, every base b ≥ 3:** the minimum, the unreachable numbers and the first n with two totals (C-047 to C-049, Proposition 15).
 - **Proved, the dearest totals:** the ratio M(n)/n has a limit λ (C-031), with 3.3352798 ≤ λ ≤ 384/115 = 3.33913… (C-036 to C-039); how a dearest tree can avoid the two maxima (Proposition 14).
 - **Proved, the chain:** its densities, to more than 100 places and as series (C-024, C-040, C-042), and that they are transcendental (C-043).
 - **Proved, structure:** commutativity is the only identity between bracketings (C-025, C-041); in substance a known theorem.
@@ -179,15 +179,15 @@ The canonical list of failure modes is [ATTACK_VECTORS.md](ATTACK_VECTORS.md). T
 
 Updated 2026-12-15.
 
-1. **Referee Proposition 15** (the rules for every base b ≥ 3), then add it to the note.
+1. **Add Proposition 15 to the note** (the rules for every base b ≥ 3; refereed, fourteenth review), after reading the closest literature.
 2. **The dearest totals in other bases.** Where the chain stops being the dearest (C-050), and whether max S(n)/n has a limit that can be found exactly for some b.
-3. **By hand, by the author.** Put `note/taxed.pdf` in front of a person for review (AV-004; all thirteen reviews so far are by Claude models); read Etherington on commutative non-associative arithmetic; compare OEIS A010062 and A233271 with the chain; submit the max, chain and size sequences to the OEIS (automated searches and submissions are blocked).
+3. **By hand, by the author.** Put `note/taxed.pdf` in front of a person for review (AV-004; all fourteen reviews so far are by Claude models); read Etherington on commutative non-associative arithmetic; compare OEIS A010062 and A233271 with the chain; submit the max, chain and size sequences to the OEIS (automated searches and submissions are blocked).
 
 Left open in Phase 2: narrowing λ, which needs a new kind of argument (THEOREMS.md Proposition 10, "What did not help"); a proof of C-045; holes near the top (C-027); the shapes of the dearest trees; the count of bracketings per value.
 
 Finished actions, newest first:
 
-- 2026-12-15: the minimum, the unreachables and the first split proved for every base b ≥ 3 (Proposition 15).
+- 2026-12-15: the minimum, the unreachables and the first split proved for every base b ≥ 3 (Proposition 15; fourteenth review).
 - 2026-12-15: a tool for any base (F-007), and rules for the minimum, the unreachables and the first split that hold in every base from 3 to 40 (C-047 to C-049, F-029).
 - 2026-12-15: every S(n) to n = 100,000 recomputed independently, no mismatch (F-028, AV-002).
 - 2026-12-15: why the dearest-tree exceptions occur (Proposition 14, C-044; twelfth and thirteenth reviews).
