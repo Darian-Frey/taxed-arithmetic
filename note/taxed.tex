@@ -38,7 +38,7 @@ Define $a \tx b = a + b + c(a,b)$, where $c(a,b)$ is the number of carries made 
 \[
 3.3352798 \le \lambda \le \tfrac{384}{115} < 3.33914,
 \]
-refuting an earlier conjecture that $\lambda = 10/3$. Different bracketings of $x_1 \tx \cdots \tx x_n$ always give different functions, so the associative spectrum of $\tx$ is the Catalan sequence; this follows a known theorem on operations with a neutral element. Finally we determine the density of the left-leaning chain $1, 1\tx 1, (1\tx 1)\tx 1, \dots$ to over 100 decimal places. It lies within $2.33 \times 10^{-10}$ of $86/255$, but is not equal to it: $86/255$ is the sum of the first terms of a rapidly converging series for the density, which we show is transcendental. Several steps are computer-assisted: the base cases of the window theorem, the evaluation of two explicit bracketings, the two upper bounds on $\lambda$, and the chain densities. The certificates and checking programs are public.
+refuting an earlier conjecture that $\lambda = 10/3$. Different bracketings of $x_1 \tx \cdots \tx x_n$ always give different functions, so the associative spectrum of $\tx$ is the Catalan sequence; this follows a known theorem on operations with a neutral element. Finally we determine the density of the left-leaning chain $1, 1\tx 1, (1\tx 1)\tx 1, \dots$ to over 100 decimal places. It lies within $2.33 \times 10^{-10}$ of $86/255$, but is not equal to it: $86/255$ is the sum of the first terms of a rapidly converging series for the density, which we show is transcendental. Several steps are computer-assisted: the base cases of the window theorem, the evaluation of two explicit bracketings, the two upper bounds on $\lambda$, and the chain densities. The certificates and checking programs are public. For carries counted in any base $b \ge 3$ we find, with no computation, the least value for every $n$ and the numbers that are never reached: $b, 2b, \dots, b^2$ and $b^2 + 1$.
 \end{abstract}
 
 \section{Introduction}
@@ -47,7 +47,7 @@ School addition carries digits from one column to the next. Suppose every carry 
 \[
 (1 \tx 1) \tx 1 = 3 \tx 1 = 6, \qquad (1\tx 1)\tx(1\tx 1) = 3 \tx 3 = 8, \qquad ((1\tx 1)\tx 1)\tx 1 = 6 \tx 1 = 7.
 \]
-So four ones can total $7$ or $8$. This note studies which totals $n$ ones can reach. It looks at the least and greatest totals, at the numbers no bracketing of ones can make, at whether two bracketings can ever agree on all inputs, and at the chain obtained by always adding one more $1$ on the right.
+So four ones can total $7$ or $8$. This note studies which totals $n$ ones can reach. It looks at the least and greatest totals, at the numbers no bracketing of ones can make, at whether two bracketings can ever agree on all inputs, at the chain obtained by always adding one more $1$ on the right, and at what changes in other bases.
 
 The note is written to be self-contained. Everything stated as a theorem, proposition, lemma or corollary is proved here. Where a proof depends on a finite computation, we say exactly what is computed and where to find the program; Section~\ref{sec:computed} collects these. Statements we believe but have not proved are listed as open problems in Section~\ref{sec:open}.
 
@@ -86,13 +86,29 @@ $n$ & $S(n)$ & $n$ & $S(n)$\\
 
 \section{The bottom of \texorpdfstring{$S(n)$}{S(n)} and the unreachable numbers}
 
+The lower bound holds in any base, with the same proof, so we state it that way. For $b \ge 2$ let $a \tx_b c = a + c + k$, where $k$ is the number of carries when $a$ and $c$ are added in base $b$, and let $S_b(n)$ be the set of values of $n$ ones bracketed under $\tx_b$. So $\tx_2 = \tx$ and $S_2(n) = S(n)$. Let
+\[
+\varphi_b(x) = x - \lfloor x/b \rfloor, \qquad g_b(n) = n + \Bigl\lfloor \frac{n-1}{b-1} \Bigr\rfloor .
+\]
+Here $\varphi_b(x)$ is the number of integers in $[1, x]$ not divisible by $b$, and $g_b(n)$ is the $n$-th positive integer not divisible by $b$. So $\varphi_b(x) \ge n$ exactly when $x \ge g_b(n)$.
+
+\begin{lemma}[a units carry pays for itself]\label{lem:units}
+Let $b \ge 2$ and $a, c \ge 1$, and add $a$ and $c$ in base $b$. If the units column does not carry, then $\varphi_b(a+c) = \varphi_b(a) + \varphi_b(c)$. If it does, then $\varphi_b(a+c+1) = \varphi_b(a) + \varphi_b(c)$, and $b$ does not divide $a+c+1$. In both cases $\varphi_b(a \tx_b c) \ge \varphi_b(a) + \varphi_b(c)$.
+\end{lemma}
+
+\begin{proof}
+Let $r$ and $r'$ be the units digits. If $r + r' < b$, then $\lfloor (a+c)/b \rfloor = \lfloor a/b \rfloor + \lfloor c/b \rfloor$. If $r + r' \ge b$, the left side is $1$ larger, so $\varphi_b(a+c) = \varphi_b(a) + \varphi_b(c) - 1$. Then $b < r + r' + 1 \le 2b - 1$, so $b$ does not divide $a+c+1$, and $\varphi_b(a+c+1) = \varphi_b(a+c) + 1$. The last claim follows because $\varphi_b$ never decreases, and a units carry adds at least $1$ to the value.
+\end{proof}
+
 \begin{theorem}\label{thm:lower}
-Every element of $S(n)$ is at least $2n-1$.
+For every $b \ge 2$, every element of $S_b(n)$ is at least $g_b(n)$. In particular every element of $S(n)$ is at least $2n-1$.
 \end{theorem}
 
 \begin{proof}
-Strong induction on $n$; $S(1) = \{1\}$. For $n \ge 2$ let $v = a \tx b$ with $a \in S(i)$, $b \in S(k)$, $i+k = n$. By induction $a + b \ge 2n-2$. If $a + b \ge 2n-1$ then $v \ge a+b \ge 2n-1$. Otherwise $a = 2i-1$ and $b = 2k-1$ are both odd, so $c(a,b) \ge 1$ by F2 and again $v \ge 2n-1$.
+Since $\varphi_b(1) = 1$, Lemma~\ref{lem:units} and induction give $\varphi_b(v) \ge n$ for every $v \in S_b(n)$.
 \end{proof}
+
+From here to the end of Section~\ref{sec:spectrum} the base is $2$. Section~\ref{sec:bases} returns to other bases.
 
 \begin{theorem}\label{thm:window}
 For every $n \ge 9$, $W(n) \subseteq S(n)$.
@@ -487,6 +503,81 @@ all below $2^4$ and all different. So, by Lemma~\ref{lem:markers}, $T$ and $T'$ 
 
 This is not new in substance. For a commutative operation with a neutral element, Huang and Lehtonen~\cite[Theorem~4.3.1]{HL23} prove exactly this dichotomy: such an operation is either associative, or its associative spectrum is $C_{n-1}$ and its associative-commutative spectrum is $(2n-3)!!$, the most a commutative operation allows. Their proof is the argument above, with the neutral element on all but three variables. On the non-negative integers $0$ is neutral for $\tx$, so their theorem applies there directly. Only Lemma~\ref{lem:markers} uses carries: on the positive integers, which lack a neutral element, distinct large powers of $2$ stand in for one. The same argument shows that every non-associative operation with a neutral element, commutative or not, has Catalan spectrum, but we have seen this stated only in the commutative case. The associative spectrum is due to Cs\'ak\'any and Waldhauser~\cite{CW}, and that a binary tree is determined by its triples is standard in phylogenetics~\cite{ASSU}. The proposition was checked by machine, against slips, on every pair of bracketings for $n \le 8$, and up to commutativity for $n \le 6$ (\file{tools/spectrum.py}).
 
+\section{Every other base}\label{sec:bases}
+
+Let $b \ge 3$. We write $\tx_b$, $S_b$, $\varphi = \varphi_b$ and $g = g_b$ as in Theorem~\ref{thm:lower}; digits, columns and carries are in base $b$. The base need not be prime.
+
+\begin{theorem}\label{thm:bases}
+Let $b \ge 3$.
+\begin{enumerate}
+\item $S_b(n)$ has exactly one element for $n < b^2 - 1$, and $S_b(b^2-1) = \{b^2 + b,\ b^2 + b + 1\}$.
+\item $\min S_b(n) = g(n)$, except that $\min S_b(n) = g(n) + 1$ for $b^2 - b + 1 \le n \le b^2 - 1$.
+\item Exactly $b + 1$ positive integers lie in no $S_b(n)$, namely $b, 2b, \dots, b^2$ and $b^2 + 1$.
+\end{enumerate}
+\end{theorem}
+
+In base ten, for example, up to $98$ ones have the same total however they are bracketed, and the unreachable numbers are $10, 20, \dots, 100$ and $101$. Base $2$ is different: its first choice comes at $n = 4$, and $10$ and $12$ are unreachable as well as $2, 4, 5$. The proof uses in several places that $b - 2$ is a non-zero digit.
+
+\begin{proof}[Proof of Theorem~\ref{thm:bases}(1)]
+Note that $g(b^2 - b) = b^2 - 1$, and $g(b^2 - b + t) = b^2 + t$ for $1 \le t \le b-1$. We show by strong induction on $n$ that $S_b(n) = \{g(n)\}$ for $n \le b^2 - b$, that $S_b(b^2 - b + t) = \{b^2 + t + 1\}$ for $1 \le t \le b - 2$, and that $S_b(b^2-1)$ is as stated. For $n = 1$ this is clear. Let $v = a \tx_b c$ with $a \in S_b(i)$, $c \in S_b(j)$ and $i + j = n$.
+
+\emph{Both $i, j \le b^2 - b$.} Then $a = g(i)$ and $c = g(j)$ are not divisible by $b$. Let $u = a + c$ if the units do not carry, and $u = a + c + 1$ if they do. In both cases $b \nmid u$, and $\varphi(u) = i + j = n$ by Lemma~\ref{lem:units}, so $u = g(n)$. If $n \le b^2 - b$, then $u < b^2$, so the $b$ column does not carry, and $v = u = g(n)$. If $n = b^2 - b + t$ with $1 \le t \le b-1$, then $u = b^2 + t$, so $a + c \ge b^2$ while $a, c < b^2$. So the $b$ column carries and no higher column does, and $v = u + 1 = b^2 + t + 1$.
+
+\emph{Otherwise} exactly one of $i, j$, say $i$, exceeds $b^2 - b$, since $2(b^2 - b + 1) > b^2 - 1$. Write $i = b^2 - b + t'$ and $n = b^2 - b + t$ with $1 \le t' < t \le b - 1$. Then $c = j = t - t'$, and $a = b^2 + t' + 1$ by induction, so $a + c = b^2 + t + 1$. If $t \le b - 2$, nothing carries and $v = b^2 + t + 1$. If $t = b - 1$, the units carry once and $v = b^2 + b + 1$.
+
+The first case occurs for every $n \ge 2$. The second occurs for $n = b^2 - 1$ with $t' = 1$, because $b \ge 3$. So both values stated for $S_b(b^2-1)$ arise.
+\end{proof}
+
+\paragraph{Tight numbers.} Call $x$ \emph{tight} if $x \in S_b(\varphi(x))$. If $a$ and $c$ are tight, $x = a \tx_b c$ and $\varphi(x) = \varphi(a) + \varphi(c)$, then $x$ is tight. By Lemma~\ref{lem:units}, and because $\varphi(x) = \varphi(x-1)$ when $b \mid x$, this applies in four situations:
+\begin{description}
+\item[T0] nothing carries, and $x = a + c$;
+\item[T1] only the units carry, and $x = a + c + 1$;
+\item[T2] the units and exactly one other column carry, and $x = a + c + 2$ is divisible by $b$;
+\item[T3] exactly one column carries, not the units, and $x = a + c + 1$ is divisible by $b$.
+\end{description}
+
+\begin{lemma}\label{lem:tight}
+Every $x \ge 1$ not divisible by $b$ is tight, unless $b^2 < x < b^2 + b$.
+\end{lemma}
+
+\begin{proof}
+Write $x = Hb^2 + tb + r$ with $0 \le t \le b-1$ and $1 \le r \le b-1$.
+
+\emph{$H = 0$.} The digits $1, \dots, b-1$ are sums of ones without carries (T0). For $t \ge 1$ use induction on $t$: $x = ((t-1)b + b - 1) \tx_b r$, where only the units carry (T1).
+
+\emph{$H = 1$, $t \ge 1$.} First, $b^2 + b = (b^2 - 1) \tx_b (b-1)$ is tight: the units hold $2b - 2$ and carry, the $b$ column holds $(b-1) + 1$ and carries, and $(b^2 + b - 2) + 2 = b^2 + b$ (T2). Then $x = (b^2 + b) \tx_b ((t-1)b + r)$ without carries (T0).
+
+For $H \ge 2$ use strong induction on $H$, for all $t$ and $r$ together.
+
+\emph{$H \ge 2$, $H \not\equiv 1 \pmod b$.} First, $Hb^2 = ((H-1)b^2 - 1) \tx_b (b^2 - 1)$ is tight. Indeed $(H-1)b^2 - 1 = (H-2)b^2 + (b^2 - 1)$ is tight by induction or by the cases above. The units hold $2b - 2$ and carry, and the $b$ column holds $2b - 1$ and carries. The $b^2$ column holds the last digit of $H - 2$, plus $1$, which is less than $b$ because $H \not\equiv 1$. So there are two carries, and $(Hb^2 - 2) + 2 = Hb^2$ (T2). Then $x = Hb^2 \tx_b (tb + r)$ without carries (T0).
+
+\emph{$H = bm + 1$, $m \ge 1$, $t \ge 1$.} Here $x = (b^2 + b) \tx_b (mb^3 + (t-1)b + r)$ without carries (T0), and the second number has $bm < H$ in place of $H$.
+
+\emph{$H = bm + 1$, $m \ge 1$, $t = 0$.} So $x = mb^3 + b^2 + r$. Suppose first that $m$ is a power of $b$, and write $mb^3 = b^e$ with $e \ge 3$. Let
+\[
+a = (b-1)b^{e-1} + (b-2)b + (b-2), \qquad c = b^{e-1} + b + 1 .
+\]
+The units and the $b$ column each hold $b - 1$ and do not carry. Column $e-1$ holds $b$ and carries into column $e$, which is empty, and any columns between are empty. So $a \tx_b c = b^e + (b^2 - 1) + 1 = b^e + b^2$. Both $a$ and $c$ are tight, by induction or by the case $H = 1$, $t \ge 1$: neither is divisible by $b$, and in place of $H = b^{e-2} + 1$ they have $(b-1)b^{e-3} \ge 2$ and $b^{e-3}$, where $b^{e-3} = 1$ only if $e = 3$. So $b^e + b^2$ is tight (T3), and $x = (b^e + b^2) \tx_b r$ is too (T0). If $m$ is not a power of $b$, its digits sum to at least $2$, so $m = m_1 + m_2$ without carries, with $m_1$ a power of $b$ and $m_2 \ge 1$. Then $x = (m_1 b^3 + b^2 + r) \tx_b m_2 b^3$ without carries (T0). The first number is tight by induction. The second is $(bm_2) b^2$ with $2 \le bm_2 < H$ and $bm_2 \not\equiv 1$, and was shown to be tight above.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:bases}(2)]
+Let $x = g(n)$, so that $b \nmid x$ and $\varphi(x) = n$. If $n$ is outside the exceptional range, then $x$ is not between $b^2$ and $b^2 + b$, so $x$ is tight and lies in $S_b(n)$. By Theorem~\ref{thm:lower} it is the minimum. In the exceptional range use part (1).
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:bases}(3)]
+By part (1) and its proof, for $n \le b^2 - 1$ the elements of $S_b(n)$ are numbers below $b^2$ not divisible by $b$, or lie between $b^2 + 2$ and $b^2 + b + 1$. For $n \ge b^2$ they are at least $g(b^2) = b^2 + b + 1$. So the $b+1$ numbers listed are not reached.
+
+Every other $x$ not divisible by $b$ is reached, by Lemma~\ref{lem:tight}, or by part (1) if $x = b^2 + r$ with $2 \le r \le b - 1$. It remains to reach $x = Kb$ with $K \ge b+1$. Let $q = K - 1 \ge b$. Let $q_0$ be the units digit of $q$, let $p \ge 1$ be the lowest position above the units where $q$ has a non-zero digit, and let $j = p - 1$. We look for $x = (Ab + u) \tx_b (Cb + w)$ with digits $u, w \ge 1$. These two numbers are not divisible by $b$, so they are reached unless one of them is $b^2 + 1$. Columns below are those of $A$, $C$ and $q$.
+
+\emph{$j = 0$ or $q_0 \ge 1$.} Take $u = w = b - 1$. The units carry, and it is enough that $A + C + 1 = q$ with exactly one carry when the $1$ is fed into the lowest column, since then the value is $qb + (b-2) + 2 = x$. If $j = 0$, let the lowest digits of $A$ and $C$ be $b - 1$ and $q_0$, which with the $1$ hold $b + q_0$. If $j \ge 1$, let them be $q_0 - 1$ and $0$, and let the digits in column $j$ be $1$ and $b - 1$. In both cases column $j$ carries once into column $p$. Give $A$ the higher digits of $q$, with the digit in column $p$ reduced by $1$. Then nothing else carries. As $b - 1 \ne 1$, neither number is $b^2 + 1$.
+
+\emph{$j \ge 1$ and $q_0 = 0$.} Take $u = b - 2$ and $w = 1$, so that the units do not carry. It is enough that $A + C = q$ with exactly one carry, since then the value is $qb + (b-1) + 1 = x$. Let the digits in column $j$ be $1$ for $A$ and $b-1$ for $C$, and give $A$ the higher digits as before. Since $C = (b-1)b^j \ne b$, the second number is not $b^2 + 1$. The first is $b^2 + 1$ only if $b = 3$ and $A = 3$, when $x = 30$. In base $3$, $30 = 12 \tx_3 16$, since $110_3 + 121_3 = 1001_3$ has two carries, and $12$ and $16$ are reached.
+\end{proof}
+
+We have not found the operation $\tx_b$, or Theorem~\ref{thm:bases}, in the literature. The nearest question we know is that of Kaprekar's self numbers, the numbers not of the form $x$ plus the sum of the digits of $x$; see Alekseyev and Sloane~\cite{AS}.
+
+The theorem was checked by machine, against slips: the pairs used in the proof for all $x < 30{,}000$ in bases $3$ to $20$ and for larger random $x$, and the sets $S_b(n)$ themselves for $3 \le b \le 40$ and $n \le b^2 + 2{,}000$.
+
 \section{Open problems}\label{sec:open}
 
 \begin{problem}
@@ -509,13 +600,17 @@ Does every exception $n$ in the sense of Section~\ref{sec:exceptions} have $M(n)
 Let $\mathrm{cx}(m)$ be the least $n$ with $m \in S(n)$. Is $\mathrm{cx}(m)$ always within $1$ of the least $n$ with $M(n) \ge m$, and does $\mathrm{cx}(m)/m \to 1/\lambda$?
 \end{problem}
 
+\begin{problem}[dearest totals in other bases]
+What is $\lim_n \max S_b(n)/n$ for $b \ge 3$? For $b \ge 5$ the left-leaning chain looks dearest at first, but in base $5$ it stops being so at $n = 2{,}352$. Does this happen in every base? Computations to $n = 20{,}000$ in bases $7$ and $11$ have not shown it. Is $|S_b(n)|$ always largest for $b = 2$, when $n \ge 4$?
+\end{problem}
+
 \section{What is computed, and how to check it}\label{sec:computed}
 
 All programs, data and certificates are at
 \begin{center}\repo\end{center}
 under the MIT licence (code) and CC~BY~4.0 (text and data). The command
 \begin{center}\texttt{python3 tools/run\_checks.py}\end{center}
-runs every proof checker below in under a minute on a recent desktop computer. Proposition~\ref{prop:series} is proved by hand, and \file{tools/chain_series.py} and \file{review/check_prop13.py} check it against slips. So is Proposition~\ref{prop:exceptions}; \file{tools/dearest.py} and \file{review/check_prop14.py} check it, and list the exceptions up to $30{,}000$. The list up to $100{,}000$ is in \file{data/exceptions.csv}.
+runs every proof checker below in under a minute on a recent desktop computer. Proposition~\ref{prop:series} is proved by hand, and \file{tools/chain_series.py} and \file{review/check_prop13.py} check it against slips. So is Theorem~\ref{thm:bases}, checked by \file{tools/base_proof.py}, \file{tools/base_rules.py} and \file{review/check_prop15.py}. So is Proposition~\ref{prop:exceptions}; \file{tools/dearest.py} and \file{review/check_prop14.py} check it, and list the exceptions up to $30{,}000$. The list up to $100{,}000$ is in \file{data/exceptions.csv}.
 
 \begin{center}
 \small
@@ -535,11 +630,12 @@ Section~\ref{sec:exceptions}, table & all exceptions $n \le 100{,}000$, and ever
 \end{tabular}
 \end{center}
 
-All the checks use exact integer or rational arithmetic. The repository's THEOREMS.md gives the same results with fuller proofs, under different numbers. Theorems~\ref{thm:lower} and~\ref{thm:window} (apart from the base cases), Propositions~\ref{prop:fekete}, \ref{prop:four} and~\ref{prop:exceptions}, and Lemmas~\ref{lem:potential}--\ref{lem:digits}, Proposition~\ref{prop:series} and Section~\ref{sec:spectrum} entire, are proved by hand; so is Theorem~\ref{thm:transcendental}, given the criterion of~\cite{DN}. The certificates themselves were found by linear programming (with constraint generation) and by heuristic search. Their correctness depends only on the exact checks, not on how they were found.
+All the checks use exact integer or rational arithmetic. The repository's THEOREMS.md gives the same results with fuller proofs, under different numbers. Theorems~\ref{thm:lower} and~\ref{thm:window} (apart from the base cases), Propositions~\ref{prop:fekete}, \ref{prop:four} and~\ref{prop:exceptions}, Lemma~\ref{lem:units} and Lemmas~\ref{lem:potential}--\ref{lem:digits}, Proposition~\ref{prop:series} and Sections~\ref{sec:spectrum} and~\ref{sec:bases} entire, are proved by hand; so is Theorem~\ref{thm:transcendental}, given the criterion of~\cite{DN}. The certificates themselves were found by linear programming (with constraint generation) and by heuristic search. Their correctness depends only on the exact checks, not on how they were found.
 
 The reviewers' programs, under \file{review/}, were written separately, from the statements alone, and share no code with the rest. They count carries column by column, where the main tools use F3. The data $S(n)$ for $n \le 100{,}000$ come from an exhaustive computation by the author's code (a Rust program, checked against the Python reference and a brute-force search). The repository holds them for $n \le 30{,}000$; the rest take about eight minutes to regenerate. A second program, \file{review/recompute.c}, reads none of these data, builds its carries from column-by-column addition and searches in a different way. It agrees on every $S(n)$ with $n \le 100{,}000$. Unlike the rest of \file{review/}, it was not written by a reviewer. The reviewers' own code has computed $S(n)$ for $n \le 700$. Nothing in the proofs depends on the data beyond $n = 64$.
 
 \begin{thebibliography}{9}
+\bibitem{AS} M.~A. Alekseyev and N.~J.~A. Sloane, On Kaprekar's junction numbers, arXiv:2112.14365 (2022).
 \bibitem{ASSU} A.~V. Aho, Y.~Sagiv, T.~G. Szymanski and J.~D. Ullman, Inferring a tree from lowest common ancestors with an application to the optimization of relational expressions, \emph{SIAM J. Comput.} 10 (1981) 405--421.
 \bibitem{CW} B.~Cs\'ak\'any and T.~Waldhauser, Associative spectra of binary operations, \emph{Mult.-Valued Log.} 5 (2000) 175--200.
 \bibitem{DN} D.~Duverney and K.~Nishioka, An inductive method for proving the transcendence of certain series, \emph{Acta Arith.} 110 (2003) 305--330.

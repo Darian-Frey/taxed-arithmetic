@@ -179,7 +179,7 @@ The canonical list of failure modes is [ATTACK_VECTORS.md](ATTACK_VECTORS.md). T
 
 Updated 2026-12-15.
 
-1. **Add Proposition 15 to the note** (the rules for every base b ≥ 3; refereed, fourteenth review). The nearest literature was read on 2026-12-15 and has nothing like it.
+1. **Referee the note's new Section 6** (Proposition 15, every base b ≥ 3) and the new proof of its first theorem in Section 2, both added 2026-12-15.
 2. **The dearest totals in other bases.** Where the chain stops being the dearest (C-050), and whether max S(n)/n has a limit that can be found exactly for some b.
 3. **By hand, by the author.** Put `note/taxed.pdf` in front of a person for review (AV-004; all fourteen reviews so far are by Claude models); read Etherington on commutative non-associative arithmetic; compare OEIS A010062 and A233271 with the chain; submit the max, chain and size sequences to the OEIS (automated searches and submissions are blocked).
 

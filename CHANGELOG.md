@@ -5,6 +5,7 @@ Format follows [Keep a Changelog](https://keepachangelog.com). No versions relea
 ## [Unreleased]
 
 ### Added
+- 2026-12-15: Proposition 15 added to the note as Section 6, "Every other base" (not yet refereed in that form); Lemma 15.1 now proves the note's first theorem, in every base. New open problem on the dearest totals in other bases. 16 pages.
 - 2026-12-15: fourteenth adversarial review, of Proposition 15 (Claude Sonnet; `review/check_prop15.py`, in `run_checks.py`): correct; minor and cosmetic remarks only. C-010 made precise.
 - 2026-12-15: THEOREMS.md Proposition 15 (by hand): in every base b ≥ 3 the minimum of S(n), the b + 1 unreachable numbers and the first n with two totals. C-047 to C-049 now Supported. Its part (a) also gives a shorter proof of Theorem 1. F-030 `tools/base_proof.py`.
 - 2026-12-15: F-007, `--base B` in `taxed.py` and `taxed-rs` (IMP-001), and F-029 `tools/base_rules.py`. First results in other bases: one rule each for the minimum, the unreachable numbers and the first n with two totals, true in every base from 3 to 40 (C-047 to C-049, Proposed). "The chain is the dearest bracketing from base 5 up" refuted at n = 2,352 (C-050). C-010 re-tested.
