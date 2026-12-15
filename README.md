@@ -1,7 +1,7 @@
 > **Status:** Active
 > **Provenance:** Shane Hartley (direction, review, repository); Claude (definitions, proofs, code and documents, from 2026-11-30); Claude subagent (adversarial review of THEOREMS.md, 2026-12-02)
 > **Last reviewed:** 2026-12-15
-> **Why this status:** Definition fixed, first theorems proved and refereed once, computed to n = 30,000. Phase 2 (the dearest totals) in progress; the 10/3 conjecture refuted.
+> **Why this status:** Definition fixed, main theorems proved and refereed by AI reviewers only, every S(n) computed to n = 100,000 by two programs. Phase 2 (the dearest totals) has its main result; Phase 4 (other bases) is next.
 
 # Taxed Arithmetic
 

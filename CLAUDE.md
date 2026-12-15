@@ -19,7 +19,11 @@ Taxed arithmetic: the operation a ⊕ b = a + b + (binary carries), and the sets
 
 ## Active task
 
-ROADMAP Phase 2, the dearest totals. The author intends to run the heavy computation on his own machine and bring back `results.csv`.
+ROADMAP Phase 4, prime bases (D-016, agreed 2026-12-15): first a tool for any base (F-007) that reproduces base 2 exactly, then p = 3, 5, 7, then the minimum and the unreachables as statements in p. Phase 2 stays open; its record follows.
+
+### Previous task: Phase 2, the dearest totals
+
+The author intends to run the heavy computation on his own machine and bring back `results.csv`.
 
 1. Extend to n ≥ 1,000 and re-test C-013, C-014, C-015.
 2. Find whether exceptions like n = 88 recur (C-016; needs F-008).
@@ -83,5 +87,5 @@ Python 3.10 or later, numpy. `run_checks.py` lists every check, the text each mu
 
 - Do not change the definition of ⊕ or the meaning of any existing ID.
 - Do not edit `review/` except to add new independent checks.
-- Do not start ROADMAP Phase 4 variations ahead of Phase 2 without asking.
+- Phase 4: only the prime bases are agreed (D-016). Do not start another variation without asking.
 - Do not change the licence (D-011).

@@ -3,7 +3,7 @@
 > **Status:** Active
 > **Provenance:** Shane Hartley with Claude; invented in conversation 2026-11-30; extended 2026-12-02; restructured 2026-12-03 when the claims register moved to CLAIMS.md (D-010)
 > **Last reviewed:** 2026-12-15
-> **Why this status:** Phases 0 and 1 essentially done; Phase 2 has its main result (3.3352798 ≤ λ < 3.33914, refereed) with some items open; Phase 3 started in places; Phase 4 not started; Phase 5 started (the short note)
+> **Why this status:** Phase 1 complete and Phase 0 nearly so; Phase 2 has its main result (3.3352798 ≤ λ < 3.33914) and its remaining questions are hard; Phase 3 has its two hardest items proved; Phase 4 is next, starting with the prime bases (D-016); the short note of Phase 5 is written and refereed
 
 ## 1. What it is
 
@@ -19,19 +19,30 @@ The tax is added to the value, so tax already paid changes later tax. If the tax
 
 The register of claims, with status, evidence and falsification conditions, is in [CLAIMS.md](CLAIMS.md). It was kept in this section until 2026-12-03 (D-010); the IDs are unchanged. Proofs are in [THEOREMS.md](THEOREMS.md), tool features in [FEATURES.md](FEATURES.md).
 
-In brief, as of 2026-12-03:
+In brief, as of 2026-12-15 (46 claims: 29 Supported, 8 Proposed, 9 Refuted):
 
-- **Proved:** the minimum (C-004), the bottom window (C-012), the five unreachables (C-005), the dearest ratio has a limit above 10/3 (C-031), and that limit is between 3.3352798 and 384/115 = 3.33913… (C-036 to C-039); the chain densities, to more than 100 places, which refutes 86/255 (C-024, C-040).
-- **Established by computation:** non-associativity up to 9 variables (C-017), the n = 88 exception (C-016), absence from the OEIS (C-011).
-- **Open conjectures:** holes within a bounded distance of the top (C-027), the limit λ about 3.335 (C-032), size of S(n) about (λ − 2)n (C-033), complexity the inverse of the dearest total (C-034), total non-associativity (C-025), whether the chain density is rational (C-040).
-- **Refuted:** C-006, C-007, C-008, C-013, C-014, C-015, C-026, C-030.
-- **Phase 2, 2026-12-03:** computed to n = 1,000 in Python, then to n = 30,000 with `taxed-rs`. The dearest ratio tends to a limit above 10/3 (C-031, proved), refuting C-014 and with it C-015 and C-030. 110 dearest-tree exceptions up to 30,000 (C-035).
+- **Proved, sums of ones:** the minimum (C-004), the bottom window (C-012), the five unreachables (C-005).
+- **Proved, the dearest totals:** the ratio M(n)/n has a limit λ (C-031), with 3.3352798 ≤ λ ≤ 384/115 = 3.33913… (C-036 to C-039); how a dearest tree can avoid the two maxima (Proposition 14).
+- **Proved, the chain:** its densities, to more than 100 places and as series (C-024, C-040, C-042), and that they are transcendental (C-043).
+- **Proved, structure:** commutativity is the only identity between bracketings (C-025, C-041); in substance a known theorem.
+- **Established by computation:** every S(n) to n = 100,000, by two independent programs (F-016, F-028); the 374 dearest-tree exceptions there (C-044).
+- **Open conjectures:** holes within a bounded distance of the top (C-027); λ about 3.335 (C-032); size of S(n) about (λ − 2)n (C-033); complexity the inverse of the dearest total (C-034); every exception uses a piece of 1 or 3 (C-045); binary is the richest base (C-010); primes behave as chance predicts (C-022, C-023).
+- **Refuted:** C-006, C-007, C-008, C-013, C-014, C-015, C-026, C-030, C-046.
+
+| Phase | State | Left to do |
+|---|---|---|
+| 0 Foundations | Nearly done | Test suite (F-010); reading and OEIS comparisons by hand |
+| 1 First theorems | Complete | — |
+| 2 The hard sequence | Main result done | Narrowing λ, C-027, C-045, tree shapes, bracketings per value |
+| 3 Structure | Hardest items done | Other number sets, more prime tests, π, size of the non-associativity, compounding, other generators |
+| 4 Variations | Next | Everything; prime bases first |
+| 5 Uses and write-up | Note done | A human reader, OEIS submissions, calculator, hardware and floating-point comparisons |
 
 ## 3. Phases
 
 ### Phase 0 — Foundations
-**Status:** In progress
-**Features delivered:** F-001, F-002, F-003; F-010 outstanding
+**Status:** In progress; only F-010 and reading by hand are left
+**Features delivered:** F-001, F-002, F-003, F-016, F-021, F-026, F-028; F-010 in progress
 
 Goal: a base that later work can trust.
 
@@ -62,8 +73,8 @@ Goal: turn the easiest conjectures into proofs.
 Exit: at least C-004 proved and written up. Met 2026-12-02.
 
 ### Phase 2 — The hard sequence
-**Status:** In progress (started 2026-12-03)
-**Features delivered:** F-008, F-009
+**Status:** In progress (started 2026-12-03); main result done, the rest left open while Phase 4 starts (D-016)
+**Features delivered:** F-008, F-015, F-017, F-018, F-019, F-020, F-027
 
 Goal: understand the dearest bracketing.
 
@@ -71,13 +82,13 @@ Goal: understand the dearest bracketing.
 - ~~Prove or refute the constant 10/3 in C-014~~: refuted 2026-12-03 (THEOREMS.md Corollary 6). New goal: is the limit λ finite, and what is it (C-032)? Finite: λ ≤ 4, proved 2026-12-03 (Proposition 7, C-036). So 3.33490 ≤ λ ≤ 4; then λ ≤ 64/19 = 3.36842… by a computer-assisted potential argument (Proposition 8, C-037). Then λ ≥ 3.3352798 by an explicit bracketing of 298,679 ones, doubled 100 times (Corollary 9, C-038). Then λ ≤ 384/115 = 3.33913… by a sharper potential that also knows whether a number is small (Proposition 10, C-039). Narrowing the remaining gap, now 3.3352798 ≤ λ ≤ 384/115 < 3.33914, is the open problem; the lower bound looks close to the truth, so the upper bound is the loose side. Potentials that see a fixed, finite part of a number's high bits seem to stop at 384/115 (THEOREMS.md Proposition 10, "What did not help"), so the next step needs a new kind of argument. Explain the irregular jumps (for example 64 to 70 at n = 22 to 23).
 - Work out what is special about n = 88 in C-016, and whether such exceptions recur beyond n = 300. They do: n = 583 is the only other one up to 1,000, again with excess 1 (C-028), and there are 110 up to 30,000, one with excess 3 (C-035). Explained 2026-12-15 (Proposition 14, C-044): all 374 up to n = 100,000 add 1 or 3 to a number just below a multiple of a large power of 2.
 - Count how many bracketings give each value, not only which values occur. The distribution across the Catalan-many trees may be cleaner than the extremes.
-- **Status 2026-12-03.** Done: 10/3 refuted; λ bounded to 3.3352798 ≤ λ < 3.33914; 110 dearest-tree exceptions found up to n = 30,000. Open: narrowing λ further (needs a new idea); why the small piece in an exception is always 1 or 3 (C-045; the mechanism is explained, Proposition 14); the shapes of the dearest trees beyond "split in half"; the count of bracketings per value; holes near the top (C-027).
+- **Status 2026-12-15.** Done: 10/3 refuted; λ bounded to 3.3352798 ≤ λ < 3.33914; the dearest-tree exceptions explained, 374 of them up to n = 100,000. Open: narrowing λ further (needs a new idea); why the small piece in an exception is always 1 or 3 (C-045; the mechanism is explained, Proposition 14); the shapes of the dearest trees beyond "split in half"; the count of bracketings per value; holes near the top (C-027).
 
 Exit: a formula, a recurrence or a clear statement of why there is none.
 
 ### Phase 3 — Structure
-**Status:** Not started; first prime tests done
-**Features delivered:** F-005, F-011, F-013
+**Status:** In progress: total non-associativity and the chain constants proved, first looks at primes and complexity done
+**Features delivered:** F-005, F-009, F-015, F-022, F-024, F-025; F-011 and F-013 not started
 
 Goal: understand ⊕ as an algebraic object, beyond sums of ones.
 
@@ -110,10 +121,10 @@ Goal: understand ⊕ as an algebraic object, beyond sums of ones.
 - **Other generators.** Start from a set other than {1}, or ask which sets generate all sufficiently large integers.
 
 ### Phase 4 — Variations
-**Status:** Not started
-**Features delivered:** F-007, F-014
+**Status:** Next (D-016); nothing started
+**Features delivered:** none; F-007 and F-014 not started
 
-Each of these changes one rule. Do them only after Phase 1, so there is something to compare against.
+Each of these changes one rule. They waited for Phase 1, so that there is something to compare against. The prime family comes first.
 
 - **The prime family.** Added 2026-12-02. For each prime p define a ⊕_p b = a + b + (carries in base p), so the tax is the power of p dividing C(a+b, a). Run the whole programme for p = 3, 5, 7: minimum, unreachables, bottom window, dearest growth. Look for statements that hold for every prime with p as a parameter, for example a minimum of the form (constant depending on p) × n.
 - **Other bases.** Extended 2026-12-02. Everything proved so far is for base 2; bases 3 and 10 were only glanced at for n ≤ 30 (C-010). Run the programme in three kinds of base and compare:
@@ -161,18 +172,24 @@ The canonical list of failure modes is [ATTACK_VECTORS.md](ATTACK_VECTORS.md). T
 | Already known under another name | OEIS and web literature checks are clean (C-011, C-018). Residual risk: subscription databases and unindexed older papers |
 | Patterns for n ≤ 300 fail later | This already happened once at n ≤ 40. Treat every unproved claim as provisional |
 | The max sequence has no closed form | Accept bounds and an asymptotic constant |
-| Variations multiply faster than results | Phase 4 is locked until Phase 1 exits |
+| Variations multiply faster than results | Phase 1 has exited. Take Phase 4 one variation at a time, prime bases first (D-016) |
 
 ## 5. Next three actions
 
-Updated 2026-12-15. Phase 2's main question is answered as far as current methods reach: 3.3352798 ≤ λ < 3.33914 (Propositions 5 to 10 and Corollary 9, all refereed); narrowing it further needs a new kind of argument (THEOREMS.md Proposition 10, "What did not help"). The short note is written and refereed (F-023, eighth review).
+Updated 2026-12-15.
 
-1. ~~Total non-associativity (C-017, C-025; Phase 3).~~ Proved 2026-12-12 (Proposition 12, C-025, C-041; `tools/spectrum.py`). Added to the note (Section 5) and refereed (ninth review), which found it is in substance a known theorem (Huang and Lehtonen 2023, Theorem 4.3.1); credited.
-2. ~~A mechanical check of quoted bounds (IMP-011).~~ Done 2026-12-15: `tools/check_bounds.py` (F-026), in `run_checks.py`.
-3. ~~Why the dearest-tree exceptions occur.~~ Mechanism proved 2026-12-15 (Proposition 14; twelfth review), and all 374 exceptions to n = 100,000 accounted for (C-044). Open: C-045.
-4. ~~Independent check of the data beyond n = 700 (AV-002).~~ Done 2026-12-15: `review/recompute.c` (F-028) agrees with `taxed-rs` for every n ≤ 100,000.
-5. By hand, by the author: put `note/taxed.pdf` in front of a person for review (AV-004; all thirteen reviews so far are by Claude models); read Etherington on commutative non-associative arithmetic; submit the max, chain and size sequences to the OEIS (automated searches and submissions are blocked).
+1. **A tool for any base (F-007, IMP-001).** Compute S(n) with the tax counted in base p. It must reproduce the base-2 results exactly when p = 2. Run p = 3, 5 and 7, then look at C-010 again.
+2. **The minimum and the unreachables in prime bases.** Read the data for a statement with p as a parameter, test it on a prime not used to find it (11 or 13), and only then try to prove it, starting from Theorem 1 (AV-001).
+3. **By hand, by the author.** Put `note/taxed.pdf` in front of a person for review (AV-004; all thirteen reviews so far are by Claude models); read Etherington on commutative non-associative arithmetic; compare OEIS A010062 and A233271 with the chain; submit the max, chain and size sequences to the OEIS (automated searches and submissions are blocked).
 
-Later, from Phase 2: the shapes of the dearest trees, the count of bracketings per value, holes near the top (C-027), a proof of C-045, and narrowing λ once there is a new idea.
+Left open in Phase 2: narrowing λ, which needs a new kind of argument (THEOREMS.md Proposition 10, "What did not help"); a proof of C-045; holes near the top (C-027); the shapes of the dearest trees; the count of bracketings per value.
 
-Done from the previous list (2026-12-03 to 2026-12-12): the chain constants of C-026 refuted (Proposition 11, C-040, seventh review); the short note written (F-023) and refereed by a different model (eighth review). 2026-12-15: the near misses explained and D shown to be transcendental (Proposition 13, C-042, C-043, tenth review).
+Finished actions, newest first:
+
+- 2026-12-15: every S(n) to n = 100,000 recomputed independently, no mismatch (F-028, AV-002).
+- 2026-12-15: why the dearest-tree exceptions occur (Proposition 14, C-044; twelfth and thirteenth reviews).
+- 2026-12-15: a mechanical check of quoted bounds (F-026, IMP-011).
+- 2026-12-15: the chain's near misses explained, and D shown to be transcendental (Proposition 13, C-042, C-043; tenth review).
+- 2026-12-12: total non-associativity (Proposition 12, C-025, C-041); the ninth review found it is in substance known (Huang and Lehtonen 2023, Theorem 4.3.1).
+- 2026-12-12: the short note written (F-023) and refereed (eighth review).
+- 2026-12-12: the chain constants of C-026 refuted (Proposition 11, C-040; seventh review).

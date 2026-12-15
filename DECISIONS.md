@@ -313,3 +313,24 @@ No Tier 1 document is exempted.
 - Exact-looking constants from data elsewhere in the project (for example λ ≈ 3.3353) should be treated with the same caution.
 
 **Reversal conditions.** None; the refutation is a proof.
+
+### D-016 Start Phase 4 before Phase 2 is finished, prime bases first
+**Decided:** 2026-12-15
+**Recorded:** 2026-12-15
+**Status:** Accepted
+**Related:** ROADMAP Phases 2 and 4, F-007, IMP-001, C-010
+
+**Context.** Phase 2's main question is answered as far as current methods reach (3.3352798 ≤ λ < 3.33914). Its other questions are open and hard, and narrowing λ needs a new idea. CLAUDE.md required asking before starting Phase 4 ahead of Phase 2; the author agreed on 2026-12-15.
+
+**Options.**
+- **A. Finish Phase 2 first.** Rejected: there is no known route to the remaining questions, so this could stall the project.
+- **B. Finish the rest of Phase 3 first.** Not chosen: much of it is quick to compute but may show little.
+- **C. Start Phase 4 with the tax in prime bases 3, 5 and 7.** Chosen: every base-2 result gives a question to ask, and the link to Kummer's theorem survives in prime bases.
+
+**Decision.** Option C. Phase 2 stays open, not abandoned.
+
+**Consequences.**
+- ⊕ without a subscript still means base 2 everywhere; other bases are written ⊕_p. The definition in SPEC.md is unchanged.
+- Other Phase 4 variations still need asking about first.
+
+**Reversal conditions.** A new idea for λ or C-045, or base-p results that turn out to repeat base 2 with nothing new.
