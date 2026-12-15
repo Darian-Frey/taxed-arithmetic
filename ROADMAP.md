@@ -170,7 +170,7 @@ Updated 2026-12-15. Phase 2's main question is answered as far as current method
 1. ~~Total non-associativity (C-017, C-025; Phase 3).~~ Proved 2026-12-12 (Proposition 12, C-025, C-041; `tools/spectrum.py`). Added to the note (Section 5) and refereed (ninth review), which found it is in substance a known theorem (Huang and Lehtonen 2023, Theorem 4.3.1); credited.
 2. ~~A mechanical check of quoted bounds (IMP-011).~~ Done 2026-12-15: `tools/check_bounds.py` (F-026), in `run_checks.py`.
 3. ~~Why the dearest-tree exceptions occur.~~ Mechanism proved 2026-12-15 (Proposition 14; twelfth review), and all 374 exceptions to n = 100,000 accounted for (C-044). Open: C-045.
-4. By hand, by the author: put `note/taxed.pdf` in front of a person for review (AV-004; all twelve reviews so far are by Claude models); read Etherington on commutative non-associative arithmetic; submit the max, chain and size sequences to the OEIS (automated searches and submissions are blocked).
+4. By hand, by the author: put `note/taxed.pdf` in front of a person for review (AV-004; all thirteen reviews so far are by Claude models); read Etherington on commutative non-associative arithmetic; submit the max, chain and size sequences to the OEIS (automated searches and submissions are blocked).
 
 Later, from Phase 2: the shapes of the dearest trees, the count of bracketings per value, holes near the top (C-027), a proof of C-045, and narrowing λ once there is a new idea.
 

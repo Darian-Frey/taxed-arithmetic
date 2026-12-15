@@ -284,41 +284,41 @@ In the duals, a large number repeatedly absorbs small ones, so its high part beh
 
 One might expect a dearest bracketing to join two dearest pieces, so that $M(n)$ equals
 \[
-P(n) = \max_{1 \le i < n} M(i) \tx M(n-i).
+\widehat{M}(n) = \max_{1 \le i < n} M(i) \tx M(n-i).
 \]
-Always $P(n) \le M(n)$, and usually they are equal. Call $n$ an \emph{exception} if $P(n) < M(n)$. The first is $n = 88$. Here $M(87) = 280 = 100011000_2$, and $1 \tx 280 = 281$; the best that two maxima can do is $P(88) = 282$. But $279 = 100010111_2$ is also in $S(87)$, and adding $1$ to it carries three times, so $1 \tx 279 = 283 = M(88)$. Giving up $1$ in one piece is repaid by a longer run of carries. Write $v(x)$ for the exponent of the largest power of $2$ dividing $x$.
+Always $\widehat{M}(n) \le M(n)$, and usually they are equal. Call $n$ an \emph{exception} if $\widehat{M}(n) < M(n)$. The first is $n = 88$. Here $M(87) = 280 = 100011000_2$, and $1 \tx 280 = 281$; the best that two maxima can do is $\widehat{M}(88) = 282$. But $279 = 100010111_2$ is also in $S(87)$, and adding $1$ to it carries three times, so $1 \tx 279 = 283 = M(88)$. Giving up $1$ in one piece is repaid by a longer run of carries. Write $\nu(x)$ for the exponent of the largest power of $2$ dividing $x$; so $\nu(w+1) = \tau(w)$.
 
 \begin{proposition}\label{prop:exceptions}
 \begin{enumerate}
-\item For $w \ge 1$, $1 \tx w = w + 1 + v(w+1)$. If $w \equiv 3 \pmod 4$, then also $3 \tx w = w + 3 + v(w+1)$.
+\item For $w \ge 1$, $1 \tx w = w + 1 + \nu(w+1)$. If $w \equiv 3 \pmod 4$, then also $3 \tx w = w + 3 + \nu(w+1)$.
 \item Let $n \ge 2$, $d \ge 1$ and $w = M(n-1) - d \in S(n-1)$. Then
 \[
-M(n) \ge 1 \tx w = M(n-1) + 1 - d + v(w+1).
+M(n) \ge 1 \tx w = M(n-1) + 1 - d + \nu(w+1).
 \]
-If $1 \tx w > P(n)$, then $n$ is an exception and $v(w+1) \ge d + 1 + v(d)$.
+If $1 \tx w > \widehat{M}(n)$, then $n$ is an exception and $\nu(w+1) \ge d + 1 + \nu(d)$.
 \item Let $n \ge 3$, $d \ge 1$ and $w = M(n-2) - d \in S(n-2)$, with $w \equiv 3 \pmod 4$. Then
 \[
-M(n) \ge 3 \tx w = M(n-2) + 3 - d + v(w+1).
+M(n) \ge 3 \tx w = M(n-2) + 3 - d + \nu(w+1).
 \]
-If $3 \tx w > P(n)$, then $n$ is an exception and $v(w+1) \ge d + 1$.
+If $3 \tx w > \widehat{M}(n)$, then $n$ is an exception and $\nu(w+1) \ge d + 1$.
 \end{enumerate}
 \end{proposition}
 
 \begin{proof}
-(1) Adding $1$ to $w$ turns its $v(w+1)$ trailing $1$s into $0$s and the $0$ above them into a $1$, so $\s(w+1) = \s(w) + 1 - v(w+1)$. By F3, $c(1,w) = 1 + \s(w) - \s(w+1) = v(w+1)$. If $w \equiv 3 \pmod 4$, then $4$ divides $w+1$, so $\s(w+3) = \s(w+1) + 1$, and $c(3,w) = 2 + \s(w) - \s(w+3) = v(w+1)$.
+(1) Adding $1$ to $w$ turns its $\nu(w+1)$ trailing $1$s into $0$s and the $0$ above them into a $1$, so $\s(w+1) = \s(w) + 1 - \nu(w+1)$. By F3, $c(1,w) = 1 + \s(w) - \s(w+1) = \nu(w+1)$. If $w \equiv 3 \pmod 4$, then $4$ divides $w+1$, so $\s(w+3) = \s(w+1) + 1$, and $c(3,w) = 2 + \s(w) - \s(w+3) = \nu(w+1)$.
 
-(2) Write $M = M(n-1)$. The bound is (1), since $1 \tx w \in S(n)$. Also $P(n) \ge 1 \tx M = M + 1 + v(M+1)$. So if $1 \tx w > P(n)$, then $v(w+1) \ge d + 1 + v(M+1)$. In particular $2^{d+1}$ divides $w + 1 = (M+1) - d$. Since $0 < d < 2^{d+1}$, it follows that $v(M+1) = v(d)$.
+(2) Write $M = M(n-1)$. The bound is (1), since $1 \tx w \in S(n)$. Also $\widehat{M}(n) \ge 1 \tx M = M + 1 + \nu(M+1)$. So if $1 \tx w > \widehat{M}(n)$, then $\nu(w+1) \ge d + 1 + \nu(M+1)$. In particular $2^{d+1}$ divides $w + 1 = (M+1) - d$. Since $0 < d < 2^{d+1}$, the numbers $M+1$ and $d$ end in the same number of $0$s, so $\nu(M+1) = \nu(d)$. Hence $\nu(w+1) \ge d + 1 + \nu(d)$.
 
-(3) The bound is (1), since $3 = M(2)$ and so $3 \tx w \in S(n)$. Also $P(n) \ge 3 \tx M(n-2) \ge M(n-2) + 3$. So if $3 \tx w > P(n)$, then $v(w+1) > d$.
+(3) The bound is (1), since $3 = M(2)$ and so $3 \tx w \in S(n)$. Also $\widehat{M}(n) \ge 3 \tx M(n-2) \ge M(n-2) + 3$. So if $3 \tx w > \widehat{M}(n)$, then $\nu(w+1) > d$.
 \end{proof}
 
-So a drop of $1$ can win in (2) only if $M(n-1)$ is a multiple of $4$, and a drop of $2$ only if $M(n-1)$ is $1$ above a multiple of $16$. These conditions are necessary, not sufficient, since $P(n)$ also matters.
+So in (2) a drop of $d = 1$ can win only if $4$ divides $w + 1 = M(n-1)$. A drop of $d = 2$ can win only if $\nu(w+1) \ge 4$, that is, if $M(n-1) = w + 2$ is $1$ above a multiple of $16$. In (3) the condition says nothing new when $d = 1$, because $w \equiv 3 \pmod 4$ already gives $\nu(w+1) \ge 2$. These conditions are necessary, not sufficient, since $\widehat{M}(n)$ also matters. The hypothesis $w \equiv 3 \pmod 4$ is there for the formula in (1). The proposition does not rule out a win by $3 \tx w$ for other $w$, but none occurs for $n \le 100{,}000$.
 
-These two moves account for every exception found. An exhaustive computation gives exactly $374$ exceptions with $n \le 100{,}000$, and in each of them every way of writing $M(n) = a \tx b$, with $a \in S(i)$, $b \in S(n-i)$ and $i \le n - i$, is one of the following.
+These two moves account for every exception found. An exhaustive computation gives exactly $374$ exceptions with $n \le 100{,}000$, and the table sorts them by the complete set of ways to write $M(n) = a \tx b$ with $a \in S(i)$, $b \in S(n-i)$ and $i \le n - i$.
 \begin{center}
 \begin{tabular}{lr}
 \toprule
-Ways of reaching $M(n)$ & Exceptions\\
+All ways of reaching $M(n)$ & Exceptions\\
 \midrule
 $1 \tx (M(n-1) - 1)$ only & $261$\\
 $3 \tx (M(n-2) - 1)$ only & $31$\\
@@ -327,7 +327,7 @@ $1 \tx (M(n-1) - 2)$ only & $2$\\
 \bottomrule
 \end{tabular}
 \end{center}
-The excess $M(n) - P(n)$ is $1$ in $370$ cases, $2$ at $n = 98{,}262$, and $3$ at $n = 19{,}664$, $58{,}963$ and $78{,}622$. The two drops of $2$, at $n = 39{,}314$ and $98{,}257$, are a warning about patterns in data: every one of the $110$ exceptions up to $30{,}000$ has a drop of $1$.
+The excess $M(n) - \widehat{M}(n)$ is $1$ in $370$ cases, $2$ at $n = 98{,}262$, and $3$ at $n = 19{,}664$, $58{,}963$ and $78{,}622$. The two drops of $2$, at $n = 39{,}314$ and $98{,}257$, are a warning about patterns in data: every one of the $110$ exceptions up to $30{,}000$ has a drop of $1$.
 
 \section{The chain}
 
@@ -530,13 +530,14 @@ Corollary~\ref{cor:lower} & value of one bracketing, doubled $100$ times & \file
 Proposition~\ref{prop:64-19} & $E \le 0$ on all cases; tail; $\min\Phi$ & \file{tools/verify_potential.py}\\
 Proposition~\ref{prop:384-115} & as above, with the flag & \file{tools/verify_potential_flag.py}\\
 Proposition~\ref{prop:chain} & $\gamma(L)$ for $L < 400$, exactly & \file{tools/chain_density.py}; \file{review/check_prop11.py}\\
+Section~\ref{sec:exceptions}, table & all exceptions $n \le 100{,}000$, and every way of reaching $M(n)$ & \file{tools/dearest.py}; \file{review/check_prop14.py} (both from the data $S(n)$)\\
 \bottomrule
 \end{tabular}
 \end{center}
 
 All the checks use exact integer or rational arithmetic. The repository's THEOREMS.md gives the same results with fuller proofs, under different numbers. Theorems~\ref{thm:lower} and~\ref{thm:window} (apart from the base cases), Propositions~\ref{prop:fekete}, \ref{prop:four} and~\ref{prop:exceptions}, and Lemmas~\ref{lem:potential}--\ref{lem:digits}, Proposition~\ref{prop:series} and Section~\ref{sec:spectrum} entire, are proved by hand; so is Theorem~\ref{thm:transcendental}, given the criterion of~\cite{DN}. The certificates themselves were found by linear programming (with constraint generation) and by heuristic search. Their correctness depends only on the exact checks, not on how they were found.
 
-The programs under \file{review/} were written separately, from the statements alone, and share no code with the rest. They count carries column by column, where the main tools use F3. The data $S(n)$ for $n \le 100{,}000$ come from an exhaustive computation by the author's code (a Rust program, checked against the Python reference and a brute-force search). The repository holds them for $n \le 30{,}000$; the rest take about eight minutes to regenerate. Only the range $n \le 700$ has been checked by code that computes $S(n)$ independently. Nothing in the proofs depends on the data beyond $n = 64$.
+The programs under \file{review/} were written separately, from the statements alone, and share no code with the rest. They count carries column by column, where the main tools use F3. The data $S(n)$ for $n \le 100{,}000$ come from an exhaustive computation by the author's code (a Rust program, checked against the Python reference and a brute-force search). The repository holds them for $n \le 30{,}000$; the rest take about eight minutes to regenerate. Only the range $n \le 700$ has been checked by code that computes $S(n)$ independently, and the checkers in the repository repeat this only to $n = 300$. Nothing in the proofs depends on the data beyond $n = 64$.
 
 \begin{thebibliography}{9}
 \bibitem{ASSU} A.~V. Aho, Y.~Sagiv, T.~G. Szymanski and J.~D. Ullman, Inferring a tree from lowest common ancestors with an application to the optimization of relational expressions, \emph{SIAM J. Comput.} 10 (1981) 405--421.
@@ -547,6 +548,6 @@ The programs under \file{review/} were written separately, from the statements a
 
 \section*{Acknowledgements}
 
-This project was carried out with Claude, an AI model made by Anthropic. Claude wrote the proofs, the programs and this note under the author's direction, and separate instances of Claude refereed each result adversarially (Claude Opus for the earlier results, Claude Sonnet for the later ones and for this note). The exceptions are two additions made after the review of Proposition~\ref{prop:exceptions}: its part (3), and the term $v(d)$ in part (2). No human mathematician has yet checked the proofs, so the author welcomes corrections.
+This project was carried out with Claude, an AI model made by Anthropic. Claude wrote the proofs, the programs and this note under the author's direction, and separate instances of Claude refereed each result adversarially (Claude Opus for the earlier results, Claude Sonnet for the later ones and for this note). No human mathematician has yet checked the proofs, so the author welcomes corrections.
 
 \end{document}

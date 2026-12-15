@@ -5,6 +5,7 @@ Format follows [Keep a Changelog](https://keepachangelog.com). No versions relea
 ## [Unreleased]
 
 ### Added
+- 2026-12-15: thirteenth adversarial review, of Section 3.2 of the note and the parts of Proposition 14 added after the twelfth (Claude Sonnet): correct; nine minor or cosmetic issues repaired.
 - 2026-12-15: Proposition 14 added to the note (Section 3.2, not yet refereed in that form), with the table of 374 exceptions; its open problem on exceptions now asks what is still unknown (C-045), and the data on holes run to n = 100,000. 13 pages.
 - 2026-12-15: twelfth adversarial review, of Proposition 14 (Claude Sonnet; `review/check_prop14.py`, in `run_checks.py`): correct; six minor or cosmetic issues repaired. Part (d), for the piece 3, added and the condition in (c) sharpened, both after the review.
 - 2026-12-15: the dearest-tree exceptions explained. THEOREMS.md Proposition 14 (by hand): dropping a piece to just below a multiple of a large power of 2 can gain more in carries than it loses. Exhaustive run to n = 100,000: all 374 exceptions are 1 or 3 added to such a number (C-044, `data/exceptions.csv`); conjectured for all n (C-045). A two-value recursion for M(n), exact to 30,000, refuted at n = 39,314 (C-046). F-027 `tools/dearest.py` and `topk`. IMP-009 applied. C-027: no new hole-depth record to n = 100,000.
