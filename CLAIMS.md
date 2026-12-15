@@ -551,7 +551,7 @@ Notation is defined in SPEC.md. Unless an entry says otherwise, Authors is: Shan
 
 **Falsification conditions.** Any earlier publication doing so.
 
-**Current evidence.** Web searches; arXiv 1807.04623 and 1003.2081 read and excluded. MathSciNet and zbMATH not searched. Etherington's work not yet read. The operation itself is still not found; but one result proved here about it, total non-associativity (Proposition 12), is a known general theorem about commutative operations with a neutral element (Huang and Lehtonen, Discrete Math. 2023; found by the ninth review, 2026-12-12).
+**Current evidence.** Web searches; arXiv 1807.04623 and 1003.2081 read and excluded. MathSciNet and zbMATH not searched. Etherington's work not yet read. The operation itself is still not found; but one result proved here about it, total non-associativity (Proposition 12), is a known general theorem about commutative operations with a neutral element (Huang and Lehtonen, Discrete Math. 2023; found by the ninth review, 2026-12-12). Searched again on 2026-12-15 for the operation in any base and for the results of Proposition 15: five more papers looked through, nothing found (THEOREMS.md, fourteenth review).
 
 **Reversal conditions.** Withdrawn if prior art is found.
 

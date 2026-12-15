@@ -620,7 +620,12 @@ A separate agent running Claude Sonnet refereed Proposition 15 and claims C-047 
 - Nine remarks, all minor or cosmetic. Repaired: a fourth place where b ≥ 3 is used; the order of the induction in Lemma 15.2; two clarifications in (c) and (d); what the quick checks do and do not cover; loose phrases in the plain-terms paragraph; C-010's wording. One, on a terse line in Lemma 15.1, needed no change.
 - Confirmed independently: Lemma 15.1 in bases 2 to 16; (a) to (d) against S(n) computed from the definition in bases 2 to 8, 10, 11 and 13; every construction, with the exact columns that carry, on ranges and on numbers of up to 60 digits. Ten planted errors were all caught.
 - Not checked: the evidence behind C-050, and the `taxed-rs` files.
-- Literature: web searches found no earlier source, but the reviewer read only search summaries.
+- Literature: web searches found no earlier source, but the reviewer read only search summaries. The author's Claude then searched again and looked through the texts of the nearest papers the same day. None adds the carries back into the sum, or has the minimum, the unreachable numbers or Lemma 15.1:
+  - Cera Da Conceição (J. Integer Sequences 26, 2023, 23.9.7; arXiv 2410.04857): carries in bracketed sums in prime bases, kept as a separate count, which is then the same for every bracketing.
+  - Alekseyev and Sloane, "On Kaprekar's Junction Numbers" (arXiv 2112.14365): v + (digit sum of v) in base b. The nearest in spirit, since it also asks which numbers are never reached (self numbers), but it is a map of one number and not a sum of two.
+  - Alon (arXiv 1209.1131): choosing digits so that carries are rare. Hellekalek (arXiv 1209.3585): which additions of digit vectors form groups. Hein and Huang (arXiv 1807.04623): other non-associative operations, with no carries.
+  - "Digit Sums and Generating Functions" (arXiv 1807.06710): the total carried when numbers, n ones among them, are added in base B in the ordinary way, with no tax.
+  - Not obtained: Stolarsky's digitaddition paper (1976). Not searched: MathSciNet, zbMATH and the OEIS. A failed search does not show that the result is new (AV-005).
 
 ## Not yet done
 
