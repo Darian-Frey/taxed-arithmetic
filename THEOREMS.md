@@ -627,6 +627,15 @@ A separate agent running Claude Sonnet refereed Proposition 15 and claims C-047 
   - "Digit Sums and Generating Functions" (arXiv 1807.06710): the total carried when numbers, n ones among them, are added in base B in the ordinary way, with no tax.
   - Not obtained: Stolarsky's digitaddition paper (1976). Not searched: MathSciNet, zbMATH and the OEIS. A failed search does not show that the result is new (AV-005).
 
+### Fifteenth review, 2026-12-15
+
+A separate agent running Claude Sonnet refereed Section 6 of the note (Proposition 15) and the new proof of its first theorem in Section 2, first from the note alone. It added no code to `review/`; its recomputations were throwaway programs.
+
+- Verdict: correct; no false statement and no wrong case.
+- Twelve remarks, all minor or cosmetic. Nine repaired in the note: four steps lost in shortening the proof (why u is not divisible by b, a split that gives the first case, what the induction in the lemma covers, which columns are meant) and five of wording. Three needed no change.
+- Confirmed with its own code, without `taxed-rs`: C-050's figures, that max S(n) first exceeds the chain at n = 4, 19, 177 and 2,352 in bases 2 to 5 (3,134 against 3,133 in base 5), and not up to n = 20,000 in bases 7 and 11; and the three rules in 16 bases from 3 to 40.
+- Not checked: the S(n) of the other bases up to 40.
+
 ## Not yet done
 
 - The value of λ. Proposition 10 shows λ ≤ 384/115 = 3.33913…, against the computed lower bound 3.3352798 (Corollary 9). Potentials of the same kind using the last 8 bits gave no improvement in an uncertified floating-point search, and the same held for Proposition 8's kind, which stopped at 64/19 = 3.36842…. Before that, Proposition 7 gave λ ≤ 4: M(n)/n is 3.33477 at n = 30,000 and rising only slowly (C-032). The best ratio of the dearest-halves recursion for n ≤ 30,000 is 98,443/29,519 = 3.33490…, at n = 29,519 (C-031).

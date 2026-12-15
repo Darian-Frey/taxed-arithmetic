@@ -568,7 +568,7 @@ Notation is defined in SPEC.md. Unless an entry says otherwise, Authors is: Shan
 
 **Current evidence.** True for n ≤ 2,000 in bases 5, 7, 8, 10, 12 and 27, the first data seen.
 
-**Refutation.** The same day, by a longer run: in base 5 it fails first at n = 2,352. The first failure moves out quickly with the base: n = 4, 19, 177 and 2,352 in bases 2, 3, 4 and 5. None was found in base 7 or 11 up to n = 20,000, nor in the other bases from 6 to 40 in shorter runs, which after base 5 says little. Whether it fails in every base is open.
+**Refutation.** The same day, by a longer run: in base 5 it fails first at n = 2,352. The first failure moves out quickly with the base: n = 4, 19, 177 and 2,352 in bases 2, 3, 4 and 5 (confirmed by the fifteenth review's own code). None was found in base 7 or 11 up to n = 20,000, nor in the other bases from 6 to 40 in shorter runs, which after base 5 says little. Whether it fails in every base is open.
 
 ### C-046 Two values of each S(n) determine the dearest totals
 **Status:** Refuted (2026-12-15)

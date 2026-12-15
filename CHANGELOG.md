@@ -5,6 +5,7 @@ Format follows [Keep a Changelog](https://keepachangelog.com). No versions relea
 ## [Unreleased]
 
 ### Added
+- 2026-12-15: fifteenth adversarial review, of Section 6 of the note and the new proof in Section 2 (Claude Sonnet): correct; four steps lost in shortening restored, and five wording fixes.
 - 2026-12-15: Proposition 15 added to the note as Section 6, "Every other base" (not yet refereed in that form); Lemma 15.1 now proves the note's first theorem, in every base. New open problem on the dearest totals in other bases. 16 pages.
 - 2026-12-15: fourteenth adversarial review, of Proposition 15 (Claude Sonnet; `review/check_prop15.py`, in `run_checks.py`): correct; minor and cosmetic remarks only. C-010 made precise.
 - 2026-12-15: THEOREMS.md Proposition 15 (by hand): in every base b ≥ 3 the minimum of S(n), the b + 1 unreachable numbers and the first n with two totals. C-047 to C-049 now Supported. Its part (a) also gives a shorter proof of Theorem 1. F-030 `tools/base_proof.py`.

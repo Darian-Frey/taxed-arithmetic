@@ -19,7 +19,7 @@ Taxed arithmetic: the operation a ⊕ b = a + b + (binary carries), and the sets
 
 ## Active task
 
-ROADMAP Phase 4, prime bases (D-016, agreed 2026-12-15): first a tool for any base (F-007) that reproduces base 2 exactly, then p = 3, 5, 7, then the minimum and the unreachables as statements in p. Done 2026-12-15: the tool, and the patterns C-047 to C-049 (they hold in every base 3 to 40, prime or not; `tools/base_rules.py`), now proved by hand for every b ≥ 3 (Proposition 15, refereed 2026-12-15; `tools/base_proof.py`, `review/check_prop15.py`); in the note as Section 6, with Lemma 15.1 in Section 2 (added the same day, that version not yet refereed). Next: the dearest totals in other bases. Phase 2 stays open; its record follows.
+ROADMAP Phase 4, prime bases (D-016, agreed 2026-12-15): first a tool for any base (F-007) that reproduces base 2 exactly, then p = 3, 5, 7, then the minimum and the unreachables as statements in p. Done 2026-12-15: the tool, and the patterns C-047 to C-049 (they hold in every base 3 to 40, prime or not; `tools/base_rules.py`), now proved by hand for every b ≥ 3 (Proposition 15, refereed 2026-12-15; `tools/base_proof.py`, `review/check_prop15.py`); in the note as Section 6, with Lemma 15.1 in Section 2 (added and refereed the same day, fifteenth review). Next: the dearest totals in other bases. Phase 2 stays open; its record follows.
 
 ### Previous task: Phase 2, the dearest totals
 

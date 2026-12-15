@@ -38,7 +38,7 @@ Define $a \tx b = a + b + c(a,b)$, where $c(a,b)$ is the number of carries made 
 \[
 3.3352798 \le \lambda \le \tfrac{384}{115} < 3.33914,
 \]
-refuting an earlier conjecture that $\lambda = 10/3$. Different bracketings of $x_1 \tx \cdots \tx x_n$ always give different functions, so the associative spectrum of $\tx$ is the Catalan sequence; this follows a known theorem on operations with a neutral element. Finally we determine the density of the left-leaning chain $1, 1\tx 1, (1\tx 1)\tx 1, \dots$ to over 100 decimal places. It lies within $2.33 \times 10^{-10}$ of $86/255$, but is not equal to it: $86/255$ is the sum of the first terms of a rapidly converging series for the density, which we show is transcendental. Several steps are computer-assisted: the base cases of the window theorem, the evaluation of two explicit bracketings, the two upper bounds on $\lambda$, and the chain densities. The certificates and checking programs are public. For carries counted in any base $b \ge 3$ we find, with no computation, the least value for every $n$ and the numbers that are never reached: $b, 2b, \dots, b^2$ and $b^2 + 1$.
+refuting an earlier conjecture that $\lambda = 10/3$. Different bracketings of $x_1 \tx \cdots \tx x_n$ always give different functions, so the associative spectrum of $\tx$ is the Catalan sequence; this follows a known theorem on operations with a neutral element. Finally we determine the density of the left-leaning chain $1, 1\tx 1, (1\tx 1)\tx 1, \dots$ to over 100 decimal places. It lies within $2.33 \times 10^{-10}$ of $86/255$, but is not equal to it: $86/255$ is the sum of the first terms of a rapidly converging series for the density, which we show is transcendental. Several steps are computer-assisted: the base cases of the window theorem, the evaluation of two explicit bracketings, the two upper bounds on $\lambda$, and the chain densities. The certificates and checking programs are public. For carries counted in any base $b \ge 3$ we find, by hand, the least value for every $n$ and the numbers that are never reached: $b, 2b, \dots, b^2$ and $b^2 + 1$.
 \end{abstract}
 
 \section{Introduction}
@@ -84,9 +84,9 @@ $n$ & $S(n)$ & $n$ & $S(n)$\\
 \label{tab:small}
 \end{table}
 
-\section{The bottom of \texorpdfstring{$S(n)$}{S(n)} and the unreachable numbers}
+\section{The bottom of \texorpdfstring{$S(n)$}{S(n)} and the unreachable numbers}\label{sec:bottom}
 
-The lower bound holds in any base, with the same proof, so we state it that way. For $b \ge 2$ let $a \tx_b c = a + c + k$, where $k$ is the number of carries when $a$ and $c$ are added in base $b$, and let $S_b(n)$ be the set of values of $n$ ones bracketed under $\tx_b$. So $\tx_2 = \tx$ and $S_2(n) = S(n)$. Let
+The lower bound has a proof that works in every base, so we state it that way. For $b \ge 2$ let $a \tx_b c = a + c + k$, where $k$ is the number of carries when $a$ and $c$ are added in base $b$, and let $S_b(n)$ be the set of values of $n$ ones bracketed under $\tx_b$. So $\tx_2 = \tx$ and $S_2(n) = S(n)$. Let
 \[
 \varphi_b(x) = x - \lfloor x/b \rfloor, \qquad g_b(n) = n + \Bigl\lfloor \frac{n-1}{b-1} \Bigr\rfloor .
 \]
@@ -108,7 +108,7 @@ For every $b \ge 2$, every element of $S_b(n)$ is at least $g_b(n)$. In particul
 Since $\varphi_b(1) = 1$, Lemma~\ref{lem:units} and induction give $\varphi_b(v) \ge n$ for every $v \in S_b(n)$.
 \end{proof}
 
-From here to the end of Section~\ref{sec:spectrum} the base is $2$. Section~\ref{sec:bases} returns to other bases.
+From here on the base is $2$, except in Section~\ref{sec:bases} and wherever a subscript $b$ says otherwise.
 
 \begin{theorem}\label{thm:window}
 For every $n \ge 9$, $W(n) \subseteq S(n)$.
@@ -505,7 +505,7 @@ This is not new in substance. For a commutative operation with a neutral element
 
 \section{Every other base}\label{sec:bases}
 
-Let $b \ge 3$. We write $\tx_b$, $S_b$, $\varphi = \varphi_b$ and $g = g_b$ as in Theorem~\ref{thm:lower}; digits, columns and carries are in base $b$. The base need not be prime.
+Let $b \ge 3$. We write $\tx_b$, $S_b$, $\varphi = \varphi_b$ and $g = g_b$ as in Section~\ref{sec:bottom}; digits, columns and carries are in base $b$. The base need not be prime.
 
 \begin{theorem}\label{thm:bases}
 Let $b \ge 3$.
@@ -516,16 +516,16 @@ Let $b \ge 3$.
 \end{enumerate}
 \end{theorem}
 
-In base ten, for example, up to $98$ ones have the same total however they are bracketed, and the unreachable numbers are $10, 20, \dots, 100$ and $101$. Base $2$ is different: its first choice comes at $n = 4$, and $10$ and $12$ are unreachable as well as $2, 4, 5$. The proof uses in several places that $b - 2$ is a non-zero digit.
+In base ten, for example, up to $98$ ones have the same total however they are bracketed, and the unreachable numbers are $10, 20, \dots, 100$ and $101$. Base $2$ is different: its first choice comes at $n = 4$, and $10$ and $12$ are unreachable as well as $2, 4, 5$. The proof uses $b \ge 3$ in several places, for instance that $b - 2$ is a non-zero digit and that $b - 1 \ne 1$.
 
 \begin{proof}[Proof of Theorem~\ref{thm:bases}(1)]
 Note that $g(b^2 - b) = b^2 - 1$, and $g(b^2 - b + t) = b^2 + t$ for $1 \le t \le b-1$. We show by strong induction on $n$ that $S_b(n) = \{g(n)\}$ for $n \le b^2 - b$, that $S_b(b^2 - b + t) = \{b^2 + t + 1\}$ for $1 \le t \le b - 2$, and that $S_b(b^2-1)$ is as stated. For $n = 1$ this is clear. Let $v = a \tx_b c$ with $a \in S_b(i)$, $c \in S_b(j)$ and $i + j = n$.
 
-\emph{Both $i, j \le b^2 - b$.} Then $a = g(i)$ and $c = g(j)$ are not divisible by $b$. Let $u = a + c$ if the units do not carry, and $u = a + c + 1$ if they do. In both cases $b \nmid u$, and $\varphi(u) = i + j = n$ by Lemma~\ref{lem:units}, so $u = g(n)$. If $n \le b^2 - b$, then $u < b^2$, so the $b$ column does not carry, and $v = u = g(n)$. If $n = b^2 - b + t$ with $1 \le t \le b-1$, then $u = b^2 + t$, so $a + c \ge b^2$ while $a, c < b^2$. So the $b$ column carries and no higher column does, and $v = u + 1 = b^2 + t + 1$.
+\emph{Both $i, j \le b^2 - b$.} Then $a = g(i)$ and $c = g(j)$ are not divisible by $b$. Let $u = a + c$ if the units do not carry, and $u = a + c + 1$ if they do. In the first case the units digits of $a$ and $c$ are at least $1$ and their sum is below $b$, so $b \nmid u$; in the second $b \nmid u$ by Lemma~\ref{lem:units}. Also $\varphi(u) = i + j = n$ by Lemma~\ref{lem:units}, so $u = g(n)$. If $n \le b^2 - b$, then $u < b^2$, so the $b$ column does not carry, and $v = u = g(n)$. If $n = b^2 - b + t$ with $1 \le t \le b-1$, then $u = b^2 + t$, so $a + c \ge b^2$ while $a, c < b^2$. So the $b$ column carries and no higher column does, and $v = u + 1 = b^2 + t + 1$.
 
-\emph{Otherwise} exactly one of $i, j$, say $i$, exceeds $b^2 - b$, since $2(b^2 - b + 1) > b^2 - 1$. Write $i = b^2 - b + t'$ and $n = b^2 - b + t$ with $1 \le t' < t \le b - 1$. Then $c = j = t - t'$, and $a = b^2 + t' + 1$ by induction, so $a + c = b^2 + t + 1$. If $t \le b - 2$, nothing carries and $v = b^2 + t + 1$. If $t = b - 1$, the units carry once and $v = b^2 + b + 1$.
+\emph{Otherwise} exactly one of $i, j$, say $i$, exceeds $b^2 - b$, since $2(b^2 - b + 1) > b^2 - 1$. Write $i = b^2 - b + t'$ and $n = b^2 - b + t$ with $1 \le t' < t \le b - 1$. Then $j = t - t' < b$, so $c = g(j) = j$, and $a = b^2 + t' + 1$ by induction, so $a + c = b^2 + t + 1$. If $t \le b - 2$, nothing carries and $v = b^2 + t + 1$. If $t = b - 1$, the units carry once and $v = b^2 + b + 1$.
 
-The first case occurs for every $n \ge 2$. The second occurs for $n = b^2 - 1$ with $t' = 1$, because $b \ge 3$. So both values stated for $S_b(b^2-1)$ arise.
+The first case occurs for every $n \ge 2$: take $i = 1$ if $n \le b^2 - b$, and $i = b^2 - b$, $j = n - i \le b - 1$ otherwise. The second occurs for $n = b^2 - 1$ with $t' = 1$, because $b \ge 3$. So both values stated for $S_b(b^2-1)$ arise.
 \end{proof}
 
 \paragraph{Tight numbers.} Call $x$ \emph{tight} if $x \in S_b(\varphi(x))$. If $a$ and $c$ are tight, $x = a \tx_b c$ and $\varphi(x) = \varphi(a) + \varphi(c)$, then $x$ is tight. By Lemma~\ref{lem:units}, and because $\varphi(x) = \varphi(x-1)$ when $b \mid x$, this applies in four situations:
@@ -547,7 +547,7 @@ Write $x = Hb^2 + tb + r$ with $0 \le t \le b-1$ and $1 \le r \le b-1$.
 
 \emph{$H = 1$, $t \ge 1$.} First, $b^2 + b = (b^2 - 1) \tx_b (b-1)$ is tight: the units hold $2b - 2$ and carry, the $b$ column holds $(b-1) + 1$ and carries, and $(b^2 + b - 2) + 2 = b^2 + b$ (T2). Then $x = (b^2 + b) \tx_b ((t-1)b + r)$ without carries (T0).
 
-For $H \ge 2$ use strong induction on $H$, for all $t$ and $r$ together.
+For $H \ge 2$ we use strong induction on $H$ to prove two things: that $x$ is tight for all $t$ and $r$, and that $Hb^2$ is tight if $H \not\equiv 1 \pmod b$. The second is proved first, from smaller values of $H$ only.
 
 \emph{$H \ge 2$, $H \not\equiv 1 \pmod b$.} First, $Hb^2 = ((H-1)b^2 - 1) \tx_b (b^2 - 1)$ is tight. Indeed $(H-1)b^2 - 1 = (H-2)b^2 + (b^2 - 1)$ is tight by induction or by the cases above. The units hold $2b - 2$ and carry, and the $b$ column holds $2b - 1$ and carries. The $b^2$ column holds the last digit of $H - 2$, plus $1$, which is less than $b$ because $H \not\equiv 1$. So there are two carries, and $(Hb^2 - 2) + 2 = Hb^2$ (T2). Then $x = Hb^2 \tx_b (tb + r)$ without carries (T0).
 
@@ -557,7 +557,7 @@ For $H \ge 2$ use strong induction on $H$, for all $t$ and $r$ together.
 \[
 a = (b-1)b^{e-1} + (b-2)b + (b-2), \qquad c = b^{e-1} + b + 1 .
 \]
-The units and the $b$ column each hold $b - 1$ and do not carry. Column $e-1$ holds $b$ and carries into column $e$, which is empty, and any columns between are empty. So $a \tx_b c = b^e + (b^2 - 1) + 1 = b^e + b^2$. Both $a$ and $c$ are tight, by induction or by the case $H = 1$, $t \ge 1$: neither is divisible by $b$, and in place of $H = b^{e-2} + 1$ they have $(b-1)b^{e-3} \ge 2$ and $b^{e-3}$, where $b^{e-3} = 1$ only if $e = 3$. So $b^e + b^2$ is tight (T3), and $x = (b^e + b^2) \tx_b r$ is too (T0). If $m$ is not a power of $b$, its digits sum to at least $2$, so $m = m_1 + m_2$ without carries, with $m_1$ a power of $b$ and $m_2 \ge 1$. Then $x = (m_1 b^3 + b^2 + r) \tx_b m_2 b^3$ without carries (T0). The first number is tight by induction. The second is $(bm_2) b^2$ with $2 \le bm_2 < H$ and $bm_2 \not\equiv 1$, and was shown to be tight above.
+The units and the $b$ column each hold $b - 1$ and do not carry. Column $e-1$ holds $b$ and carries into column $e$, which is empty, and any columns between are empty. So $a \tx_b c = b^e + (b^2 - 1) + 1 = b^e + b^2$. Both $a$ and $c$ are tight, by induction or by the case $H = 1$, $t \ge 1$: neither is divisible by $b$, and in place of $H = b^{e-2} + 1$ they have $(b-1)b^{e-3} \ge 2$ and $b^{e-3}$, where $b^{e-3} = 1$ only if $e = 3$. So $b^e + b^2$ is tight (T3), and $x = (b^e + b^2) \tx_b r$ is too (T0). If $m$ is not a power of $b$, its digits sum to at least $2$, so $m = m_1 + m_2$ without carries, with $m_1$ a power of $b$ and $m_2 \ge 1$. Then $x = (m_1 b^3 + b^2 + r) \tx_b m_2 b^3$ without carries (T0). The first number is tight by induction. The second is $(bm_2) b^2$ with $2 \le bm_2 < H$ and $bm_2 \not\equiv 1 \pmod b$, so it is tight by induction too.
 \end{proof}
 
 \begin{proof}[Proof of Theorem~\ref{thm:bases}(2)]
@@ -567,7 +567,7 @@ Let $x = g(n)$, so that $b \nmid x$ and $\varphi(x) = n$. If $n$ is outside the 
 \begin{proof}[Proof of Theorem~\ref{thm:bases}(3)]
 By part (1) and its proof, for $n \le b^2 - 1$ the elements of $S_b(n)$ are numbers below $b^2$ not divisible by $b$, or lie between $b^2 + 2$ and $b^2 + b + 1$. For $n \ge b^2$ they are at least $g(b^2) = b^2 + b + 1$. So the $b+1$ numbers listed are not reached.
 
-Every other $x$ not divisible by $b$ is reached, by Lemma~\ref{lem:tight}, or by part (1) if $x = b^2 + r$ with $2 \le r \le b - 1$. It remains to reach $x = Kb$ with $K \ge b+1$. Let $q = K - 1 \ge b$. Let $q_0$ be the units digit of $q$, let $p \ge 1$ be the lowest position above the units where $q$ has a non-zero digit, and let $j = p - 1$. We look for $x = (Ab + u) \tx_b (Cb + w)$ with digits $u, w \ge 1$. These two numbers are not divisible by $b$, so they are reached unless one of them is $b^2 + 1$. Columns below are those of $A$, $C$ and $q$.
+Every other $x$ not divisible by $b$ is reached, by Lemma~\ref{lem:tight}, or by part (1) if $x = b^2 + r$ with $2 \le r \le b - 1$. It remains to reach $x = Kb$ with $K \ge b+1$. Let $q = K - 1 \ge b$. Let $q_0$ be the units digit of $q$, let $p \ge 1$ be the lowest position above the units where $q$ has a non-zero digit, and let $j = p - 1$. We look for $x = (Ab + u) \tx_b (Cb + w)$ with digits $u, w \ge 1$. These two numbers are not divisible by $b$, so they are reached unless one of them is $b^2 + 1$. Columns below are those of $A$, $C$ and $q$; in the two numbers themselves each is one place further left.
 
 \emph{$j = 0$ or $q_0 \ge 1$.} Take $u = w = b - 1$. The units carry, and it is enough that $A + C + 1 = q$ with exactly one carry when the $1$ is fed into the lowest column, since then the value is $qb + (b-2) + 2 = x$. If $j = 0$, let the lowest digits of $A$ and $C$ be $b - 1$ and $q_0$, which with the $1$ hold $b + q_0$. If $j \ge 1$, let them be $q_0 - 1$ and $0$, and let the digits in column $j$ be $1$ and $b - 1$. In both cases column $j$ carries once into column $p$. Give $A$ the higher digits of $q$, with the digit in column $p$ reduced by $1$. Then nothing else carries. As $b - 1 \ne 1$, neither number is $b^2 + 1$.
 
@@ -576,7 +576,7 @@ Every other $x$ not divisible by $b$ is reached, by Lemma~\ref{lem:tight}, or by
 
 We have not found the operation $\tx_b$, or Theorem~\ref{thm:bases}, in the literature. The nearest question we know is that of Kaprekar's self numbers, the numbers not of the form $x$ plus the sum of the digits of $x$; see Alekseyev and Sloane~\cite{AS}.
 
-The theorem was checked by machine, against slips: the pairs used in the proof for all $x < 30{,}000$ in bases $3$ to $20$ and for larger random $x$, and the sets $S_b(n)$ themselves for $3 \le b \le 40$ and $n \le b^2 + 2{,}000$.
+The theorem was checked by machine, against slips: the pairs used in the proof for all $x < 30{,}000$ in bases $3$ to $20$ and for larger random $x$, and, in a separate run, the sets $S_b(n)$ themselves for $3 \le b \le 40$ and $n \le b^2 + 2{,}000$. The command in Section~\ref{sec:computed} repeats the first of these, and the second only for $b \le 12$ and $n \le b^2 + 60$.
 
 \section{Open problems}\label{sec:open}
 

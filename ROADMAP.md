@@ -179,14 +179,15 @@ The canonical list of failure modes is [ATTACK_VECTORS.md](ATTACK_VECTORS.md). T
 
 Updated 2026-12-15.
 
-1. **Referee the note's new Section 6** (Proposition 15, every base b ≥ 3) and the new proof of its first theorem in Section 2, both added 2026-12-15.
-2. **The dearest totals in other bases.** Where the chain stops being the dearest (C-050), and whether max S(n)/n has a limit that can be found exactly for some b.
-3. **By hand, by the author.** Put `note/taxed.pdf` in front of a person for review (AV-004; all fourteen reviews so far are by Claude models); read Etherington on commutative non-associative arithmetic; compare OEIS A010062 and A233271 with the chain; submit the max, chain and size sequences to the OEIS (automated searches and submissions are blocked).
+1. **The dearest totals in other bases.** Where the chain stops being the dearest (C-050), and whether max S(n)/n has a limit that can be found exactly for some b.
+2. **Other Phase 4 variations, or the rest of Phase 3.** To be chosen; ask first (D-016).
+3. **By hand, by the author.** Put `note/taxed.pdf` in front of a person for review (AV-004; all fifteen reviews so far are by Claude models); read Etherington on commutative non-associative arithmetic; compare OEIS A010062 and A233271 with the chain; submit the max, chain and size sequences to the OEIS (automated searches and submissions are blocked).
 
 Left open in Phase 2: narrowing λ, which needs a new kind of argument (THEOREMS.md Proposition 10, "What did not help"); a proof of C-045; holes near the top (C-027); the shapes of the dearest trees; the count of bracketings per value.
 
 Finished actions, newest first:
 
+- 2026-12-15: Proposition 15 added to the note as Section 6 and refereed (fifteenth review).
 - 2026-12-15: the minimum, the unreachables and the first split proved for every base b ≥ 3 (Proposition 15; fourteenth review).
 - 2026-12-15: a tool for any base (F-007), and rules for the minimum, the unreachables and the first split that hold in every base from 3 to 40 (C-047 to C-049, F-029).
 - 2026-12-15: every S(n) to n = 100,000 recomputed independently, no mismatch (F-028, AV-002).
