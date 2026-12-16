@@ -22,7 +22,7 @@ Headline results so far (see [CLAIMS.md](CLAIMS.md) and [THEOREMS.md](THEOREMS.m
 - The chain 1, 1 ⊕ 1, (1 ⊕ 1) ⊕ 1, … hits a proportion D = 1/3 + 1/255 + 1/(2^32 − 1) + … of the integers. It looks like 86/255, which is the sum of the first terms of that series, but D is transcendental.
 - None of the associated integer sequences was in the OEIS on 2026-12-02.
 
-A self-contained 19-page write-up of every proved result is in [note/taxed.pdf](note/taxed.pdf) (source `note/taxed.tex`).
+A self-contained 20-page write-up of every proved result is in [note/taxed.pdf](note/taxed.pdf) (source `note/taxed.tex`).
 
 ## Quick start
 

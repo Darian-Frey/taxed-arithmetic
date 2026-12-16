@@ -38,7 +38,7 @@ Define $a \tx b = a + b + c(a,b)$, where $c(a,b)$ is the number of carries made 
 \[
 3.3352798 \le \lambda \le \tfrac{384}{115} < 3.33914,
 \]
-refuting an earlier conjecture that $\lambda = 10/3$. Different bracketings of $x_1 \tx \cdots \tx x_n$ always give different functions, so the associative spectrum of $\tx$ is the Catalan sequence; this follows a known theorem on operations with a neutral element. Finally we determine the density of the left-leaning chain $1, 1\tx 1, (1\tx 1)\tx 1, \dots$ to over 100 decimal places. It lies within $2.33 \times 10^{-10}$ of $86/255$, but is not equal to it: $86/255$ is the sum of the first terms of a rapidly converging series for the density, which we show is transcendental. Several steps are computer-assisted: the base cases of the window theorem, the evaluation of two explicit bracketings, the two upper bounds on $\lambda$, and the chain densities. The certificates and checking programs are public. For carries counted in any base $b \ge 3$ we find, by hand, the least value for every $n$ and the numbers that are never reached: $b, 2b, \dots, b^2$ and $b^2 + 1$. For $b \ge 4$ we also show, by hand, that the greatest value divided by $n$ tends to exactly $(b-1)/(b-2)$.
+refuting an earlier conjecture that $\lambda = 10/3$. Different bracketings of $x_1 \tx \cdots \tx x_n$ always give different functions, so the associative spectrum of $\tx$ is the Catalan sequence; this follows a known theorem on operations with a neutral element. Finally we determine the density of the left-leaning chain $1, 1\tx 1, (1\tx 1)\tx 1, \dots$ to over 100 decimal places. It lies within $2.33 \times 10^{-10}$ of $86/255$, but is not equal to it: $86/255$ is the sum of the first terms of a rapidly converging series for the density, which we show is transcendental. Several steps are computer-assisted: the base cases of the window theorem, the evaluation of explicit bracketings, the upper bounds on $\lambda$ and on the limit in base $3$, and the chain densities. The certificates and checking programs are public. For carries counted in any base $b \ge 3$ we find, by hand, the least value for every $n$ and the numbers that are never reached: $b, 2b, \dots, b^2$ and $b^2 + 1$. For $b \ge 4$ we also show, by hand, that the greatest value divided by $n$ tends to exactly $(b-1)/(b-2)$. In base $3$ the limit is smaller than this formula gives: with computer assistance we show that it lies between $1.97357$ and $1.97405$.
 \end{abstract}
 
 \section{Introduction}
@@ -574,13 +574,13 @@ Every other $x$ not divisible by $b$ is reached, by Lemma~\ref{lem:tight}, or by
 \emph{$j \ge 1$ and $q_0 = 0$.} Take $u = b - 2$ and $w = 1$, so that the units do not carry. It is enough that $A + C = q$ with exactly one carry, since then the value is $qb + (b-1) + 1 = x$. Let the digits in column $j$ be $1$ for $A$ and $b-1$ for $C$, and give $A$ the higher digits as before. Since $C = (b-1)b^j \ne b$, the second number is not $b^2 + 1$. The first is $b^2 + 1$ only if $b = 3$ and $A = 3$, when $x = 30$. In base $3$, $30 = 12 \tx_3 16$, since $110_3 + 121_3 = 1001_3$ has two carries, and $12$ and $16$ are reached.
 \end{proof}
 
-We have not found the operation $\tx_b$, Theorem~\ref{thm:bases} or Theorem~\ref{thm:basemax} below in the literature. The nearest question we know is that of Kaprekar's self numbers, the numbers not of the form $x$ plus the sum of the digits of $x$; see Alekseyev and Sloane~\cite{AS}.
+We have not found the operation $\tx_b$, Theorem~\ref{thm:bases}, or Theorems~\ref{thm:basemax} and~\ref{thm:base3} below, in the literature. The nearest question we know is that of Kaprekar's self numbers, the numbers not of the form $x$ plus the sum of the digits of $x$; see Alekseyev and Sloane~\cite{AS}.
 
 The theorem was checked by machine, against slips: the pairs used in the proof for all $x < 30{,}000$ in bases $3$ to $20$ and for larger random $x$, and, in a separate run, the sets $S_b(n)$ themselves for $3 \le b \le 40$ and $n \le b^2 + 2{,}000$. The command in Section~\ref{sec:computed} repeats the first of these, and the second only for $b \le 12$ and $n \le b^2 + 60$. The proof of Theorem~\ref{thm:bases} itself, for all $b \ge 3$, has been checked in the Lean proof assistant; see Section~\ref{sec:computed}.
 
 \subsection{The dearest totals in other bases}\label{sec:basemax}
 
-Let $M_b(n) = \max S_b(n)$. As in Proposition~\ref{prop:fekete}, $M_b(n)/n$ tends to its supremum $\lambda_b$. In base $2$ we can only bound $\lambda$. From base $4$ up the limit has a simple exact value.
+Let $M_b(n) = \max S_b(n)$. As in Proposition~\ref{prop:fekete}, $M_b(n)/n$ tends to its supremum $\lambda_b$. In base $2$ we can only bound $\lambda$. From base $4$ up the limit has a simple exact value. Base $3$ is treated in Section~\ref{sec:base3}.
 
 \begin{theorem}\label{thm:basemax}
 \begin{enumerate}
@@ -665,7 +665,79 @@ For $b = 2$ take $n = 4$, where $M(4) = 8$ and the chain gives $7$. For $b = 3$ 
 The steps from $1$ to $C_b(n)$ cover each integer from $2$ to $C_b(n)$ once, so together they waste at least $\lfloor C_b(n)/b^b \rfloor > n/b^b - 1$, as $C_b(n) \ge n$. By Lemma~\ref{lem:waste}, $\psi(C_b(n)) < (1 - b^{-b})n + 1$, so $C_b(n) < \frac{b-1}{b-2}\bigl((1 - b^{-b})n + 1\bigr)$. By part (2) this is less than $M_b(n)$ for all large $n$.
 \end{proof}
 
-Base $3$ is different: there is no room for the pair in case A2. Only $40$ numbers are lossless in base $3$, and the largest is $134$, by a computation that covers every number up to $1{,}000$, taking in turn each $v$ that is $a \tx_3 c$ without waste for lossless $a$ and $c$. This finds them all, and the range is enough. Suppose $v > 1$ is lossless, with $v = a \tx_3 c$, $a \in S_3(i)$, $c \in S_3(k)$ and $i + k = \psi(v)$. Since $\psi(v) = \psi(a) + \psi(c) - w$, $\psi(a) \le i$ and $\psi(c) \le k$, both $a$ and $c$ are lossless and $w = 0$, so the tax is at most $2$. The least lossless $v > 1{,}000$ would therefore be at most $134 + 134 + 2$, a contradiction. So we know only that $\lambda_3 \le 2$, and, from $M_3(20{,}000) = 39{,}467$, that $\lambda_3 \ge 1.97335$.
+Base $3$ is different: there is no room for the pair in case A2. Only $40$ numbers are lossless in base $3$, and the largest is $134$, by a computation that covers every number up to $1{,}000$, taking in turn each $v$ that is $a \tx_3 c$ without waste for lossless $a$ and $c$. This finds them all, and the range is enough. Suppose $v > 1$ is lossless, with $v = a \tx_3 c$, $a \in S_3(i)$, $c \in S_3(k)$ and $i + k = \psi(v)$. Since $\psi(v) = \psi(a) + \psi(c) - w$, $\psi(a) \le i$ and $\psi(c) \le k$, both $a$ and $c$ are lossless and $w = 0$, so the tax is at most $2$. The least lossless $v > 1{,}000$ would therefore be at most $134 + 134 + 2$, a contradiction. The limit in base $3$ is studied next.
+
+\subsection{Base 3}\label{sec:base3}
+
+In base $3$ waste cannot be avoided for long, and the limit is below the value $2$ that the formula of Theorem~\ref{thm:basemax}(2) would give.
+
+\begin{theorem}\label{thm:base3}
+$1.97357 < \dfrac{118381}{59983} \le \lambda_3 \le \dfrac{17496}{8863} < 1.97405$.
+\end{theorem}
+
+The proof is computer-assisted. We write $\s_3$ for the digit sum in base $3$. Take a bracketing of $n$ ones with value $v$, and let $R$ be its total waste, the sum of the wastes of its additions. By Lemma~\ref{lem:waste}, $\psi(v) = n - R$. Since $\psi(v) = (v + \s_3(v))/2$,
+\begin{equation}\label{eq:wastetotal}
+v + \s_3(v) = 2n - 2R .
+\end{equation}
+So we must show that $R$ grows in proportion to $v$. For one addition $a \tx_3 c$ with tax $t$ and waste $w$, the formulas for $\Lambda$ and for the number of carries give $2w = (t - \s_3(t)) + (\s_3(a + c) + \s_3(t) - \s_3(a \tx_3 c))$, that is
+\begin{equation}\label{eq:twicewaste}
+2w = t + \s_3(a+c) - \s_3(a \tx_3 c) .
+\end{equation}
+
+\begin{lemma}[waste tables]\label{lem:table}
+Let $q = 3^k$ with $k \ge 1$, let $\rho \ge 0$, and let $Y(0), \dots, Y(q-1)$ be numbers with $Y(1) = 0$. Suppose that for all $0 \le i, j < q$ and every integer $t$ that is at least the number of carries in the last $k$ columns of $i + j$,
+\begin{equation}\label{eq:table}
+Y(l) + \rho(\varepsilon + d) \le Y(i) + Y(j) + t + \s_3(m) - \s_3(l) - \s_3(d),
+\end{equation}
+where $i + j = \varepsilon q + m$ and $m + t = dq + l$ with $0 \le m, l < q$. Then every bracketing in base $3$ with value $v$ and total waste $R$ has $2R \ge \rho\lfloor v/q \rfloor + Y(v \bmod q)$, and $\lambda_3 \le 2q/(q + \rho)$.
+\end{lemma}
+
+\begin{proof}
+Let $F(v) = \rho\lfloor v/q \rfloor + Y(v \bmod q)$. We show that $F(a \tx_3 c) \le F(a) + F(c) + 2w$ for every addition. Write $a = Aq + i$ and $c = Cq + j$, where $A$ or $C$ may be $0$, and let $t$ be the tax. Then $a + c = Pq + m$ with $P = A + C + \varepsilon$, and $a \tx_3 c = (P + d)q + l$. So $F(a \tx_3 c) - F(a) - F(c) = \rho(\varepsilon + d) + Y(l) - Y(i) - Y(j)$. By~\eqref{eq:twicewaste},
+\[
+2w = t + \s_3(P) + \s_3(m) - \s_3(P + d) - \s_3(l) \ge t + \s_3(m) - \s_3(l) - \s_3(d),
+\]
+because $\s_3(P + d) \le \s_3(P) + \s_3(d)$. The carries in the last $k$ columns of $a + c$ are those of $i + j$, so $t$ is at least their number, and~\eqref{eq:table} gives the claim. Since $F(1) = Y(1) = 0$, induction over the bracketing gives $2R \ge F(v)$.
+
+Now~\eqref{eq:wastetotal} gives $v \le 2n - 2R \le 2n - \rho\lfloor v/q \rfloor - \min Y < 2n - \rho v/q + \rho - \min Y$. So $v(1 + \rho/q)$ is at most $2n$ plus a constant. Divide by $n$ and let $n \to \infty$.
+\end{proof}
+
+Only finitely many values of $t$ need checking. We have $Y(i) + Y(j) \ge 2\min Y$, $Y(l) \le \max Y$, $\s_3(m) \ge 0$, $\varepsilon \le 1$, $\s_3(l) \le 2k$ and $\s_3(d) \le d$, and $d \le 1 + t/q$ because $m < q$. So~\eqref{eq:table} holds whenever
+\begin{equation}\label{eq:tail}
+t\Bigl(1 - \frac{1 + \rho}{q}\Bigr) \ge 2k + 1 + 2\rho + \max Y - 2\min Y .
+\end{equation}
+
+\begin{table}[ht]
+\centering
+\begin{tabular}{r@{\qquad}rrrrrrrrr}
+\toprule
+residues & \multicolumn{9}{c}{$Y$, in order}\\
+\midrule
+$0$--$8$ & $6$ & $0$ & $0$ & $2$ & $0$ & $0$ & $2$ & $0$ & $0$\\
+$9$--$17$ & $3$ & $3$ & $0$ & $2$ & $0$ & $0$ & $2$ & $0$ & $0$\\
+$18$--$26$ & $3$ & $2$ & $0$ & $2$ & $0$ & $0$ & $1$ & $0$ & $-1$\\
+$27$--$35$ & $5$ & $4$ & $3$ & $1$ & $1$ & $1$ & $1$ & $1$ & $0$\\
+$36$--$44$ & $3$ & $3$ & $0$ & $2$ & $0$ & $0$ & $1$ & $0$ & $0$\\
+$45$--$53$ & $3$ & $2$ & $0$ & $2$ & $0$ & $0$ & $1$ & $0$ & $-1$\\
+$54$--$62$ & $5$ & $4$ & $2$ & $1$ & $1$ & $1$ & $1$ & $1$ & $0$\\
+$63$--$71$ & $3$ & $2$ & $0$ & $2$ & $0$ & $0$ & $1$ & $0$ & $0$\\
+$72$--$80$ & $3$ & $2$ & $0$ & $2$ & $0$ & $0$ & $1$ & $0$ & $0$\\
+\bottomrule
+\end{tabular}
+\caption{A table for Lemma~\ref{lem:table} with $k = 4$ and $\rho = 1$. It proves $\lambda_3 \le 81/41 < 2$.}
+\label{tab:waste}
+\end{table}
+
+A small table already proves $\lambda_3 < 2$. Table~\ref{tab:waste} has $k = 4$, $q = 81$ and $\rho = 1$. By~\eqref{eq:tail}, \eqref{eq:table} holds for $t \ge 20$, and for $t < 20$ it is checked by program for all $3{,}321$ pairs $i \le j$, in whole numbers. So $2R \ge \lfloor v/81 \rfloor + Y(v \bmod 81)$, and $\lambda_3 \le 162/82 = 81/41 < 1.97561$. Roughly, each time a total passes another multiple of $81$, at least half a unit has been wasted on average.
+
+\begin{proof}[Proof of Theorem~\ref{thm:base3}]
+For the upper bound take $k = 7$, $q = 2187$ and $\rho = 115/4$. The $2{,}187$ values of $Y$ are multiples of $1/4$ between $0$ and $129/4$, and are given in \file{data/certificate_base3.json}. By~\eqref{eq:tail}, \eqref{eq:table} holds for $t \ge 107$, and for $t < 107$ it is checked by program for all $2{,}392{,}578$ pairs $i \le j$, in whole numbers after multiplying by $4$. So $\lambda_3 \le 4374/(2187 + 115/4) = 17496/8863$.
+
+For the lower bound, \file{data/certificate_base3_lower.txt} gives a bracketing of $59{,}983$ ones with value $118{,}381$, as a list of $329$ additions from which it is built. As $\lambda_3$ is the supremum of $M_3(n)/n$, it is at least $118381/59983$.
+\end{proof}
+
+The tables were found by starting from $Y(1) = 0$, with every other entry infinite, and lowering $Y(l)$ wherever~\eqref{eq:table} fails, until nothing changes. If $\rho$ is too large this never stops. The proof does not depend on how they were found.
+
 
 \section{Open problems}\label{sec:open}
 
@@ -690,7 +762,7 @@ Let $\mathrm{cx}(m)$ be the least $n$ with $m \in S(n)$. Is $\mathrm{cx}(m)$ alw
 \end{problem}
 
 \begin{problem}[dearest totals in other bases]
-Is $\lambda_3 < 2$? By Theorem~\ref{thm:basemax}(1), $\psi(M_3(n)) \le n$, and for $1{,}000 \le n \le 20{,}000$ the difference is between $1.1\%$ and $1.8\%$ of $n$, and about $1.3\%$ for the larger of these $n$, which suggests $\lambda_3 \approx 1.974$. When does the chain first fail to be dearest? In bases $2$ to $6$ it does so at $n = 4, 19, 177, 2{,}352$ and $37{,}334$ (by exhaustive computation up to those $n$), each time at most $b$ ones after the chain stands at $b^b - 1$.
+What is $\lambda_3$? Theorem~\ref{thm:base3} leaves $1.97357 < \lambda_3 < 1.97405$. When does the chain first fail to be dearest? In bases $2$ to $6$ it does so at $n = 4, 19, 177, 2{,}352$ and $37{,}334$ (by exhaustive computation up to those $n$), each time at most $b$ ones after the chain stands at $b^b - 1$.
 \end{problem}
 
 \begin{problem}[the number of totals]
@@ -719,13 +791,14 @@ Proposition~\ref{prop:64-19} & $E \le 0$ on all cases; tail; $\min\Phi$ & \file{
 Proposition~\ref{prop:384-115} & as above, with the flag & \file{tools/verify_potential_flag.py}\\
 Proposition~\ref{prop:chain} & $\gamma(L)$ for $L < 400$, exactly & \file{tools/chain_density.py}; \file{review/check_prop11.py}\\
 Theorem~\ref{thm:basemax}(3), $b = 2, 3$ & $M(4)$, $M_3(19)$ & Table~\ref{tab:small}; \file{review/check_prop16.py}\\
-Section~\ref{sec:basemax}, base $3$ & the $40$ lossless numbers; $M_3(20{,}000)$ & \file{tools/base_dearest.py}, \file{review/check_prop16.py} (the first); \file{taxed-rs} (the second)\\
+Section~\ref{sec:basemax}, base $3$ & the $40$ lossless numbers & \file{tools/base_dearest.py}; \file{review/check_prop16.py}\\
+Theorem~\ref{thm:base3} and Table~\ref{tab:waste} & \eqref{eq:table} for all pairs and small $t$; value of one bracketing & \file{tools/base3_bound.py}; \file{review/check_prop17.py} (\eqref{eq:table} only)\\
 Section~\ref{sec:exceptions}, table & all exceptions $n \le 100{,}000$, and every way of reaching $M(n)$ & \file{tools/dearest.py}; \file{review/check_prop14.py} (both from the data $S(n)$)\\
 \bottomrule
 \end{tabular}
 \end{center}
 
-All the checks use exact integer or rational arithmetic. The repository's THEOREMS.md gives the same results with fuller proofs, under different numbers. Theorems~\ref{thm:lower} and~\ref{thm:window} (apart from the base cases), Propositions~\ref{prop:fekete}, \ref{prop:four} and~\ref{prop:exceptions}, Lemma~\ref{lem:units} and Lemmas~\ref{lem:potential}--\ref{lem:digits}, Proposition~\ref{prop:series} and Sections~\ref{sec:spectrum} and~\ref{sec:bases}, apart from the values in base $3$ listed above, are proved by hand; so is Theorem~\ref{thm:transcendental}, given the criterion of~\cite{DN}. The certificates themselves were found by linear programming (with constraint generation) and by heuristic search. Their correctness depends only on the exact checks, not on how they were found.
+All the checks use exact integer or rational arithmetic. The repository's THEOREMS.md gives the same results with fuller proofs, under different numbers. Theorems~\ref{thm:lower} and~\ref{thm:window} (apart from the base cases), Propositions~\ref{prop:fekete}, \ref{prop:four} and~\ref{prop:exceptions}, Lemma~\ref{lem:units} and Lemmas~\ref{lem:potential}--\ref{lem:digits}, Proposition~\ref{prop:series} and Sections~\ref{sec:spectrum} and~\ref{sec:bases}, apart from the items on base $3$ listed above, are proved by hand; so is Theorem~\ref{thm:transcendental}, given the criterion of~\cite{DN}. The certificates themselves were found by linear programming (with constraint generation), by the lowering described in Section~\ref{sec:base3}, and by heuristic search. Their correctness depends only on the exact checks, not on how they were found.
 
 \paragraph{Proofs checked in Lean.} Lemma~\ref{lem:units} and Theorem~\ref{thm:lower}, for every $b \ge 2$, and Lemma~\ref{lem:tight} and all of Theorem~\ref{thm:bases}, for every $b \ge 3$, are also proved in the proof assistant Lean~4~\cite{Lean}, which checks every step of a proof mechanically. The files are under \file{lean/}; they use no library beyond Lean itself, and no axioms beyond its three standard ones. A reader who trusts Lean need not follow our proofs of these results, only confirm that the definitions in \file{lean/Taxed/Defs.lean}, about 50 lines, and the statements listed in \file{lean/README.md} say what this note says. The Lean proofs, like the rest, were written by Claude. The other results of this note have not been checked in this way. With Lean installed, \texttt{python3 tools/lean\_check.py} repeats the check; the command above does not include it.
 
