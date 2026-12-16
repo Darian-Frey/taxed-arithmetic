@@ -720,6 +720,16 @@ A separate agent running Claude Sonnet refereed Proposition 16 and claims C-050 
 - Not checked: the first failure in base 6, M_3(20,000), and the evidence for C-053.
 - Literature: the reviewer ran two web searches and the author's Claude three more, the same day, all read in summary only. They found the standard facts on carries and digit sums (Kummer, Legendre), and nothing on this operation or its largest totals. That does not show that the result is new (AV-005).
 
+### Seventeenth review, 2026-12-16
+
+A separate agent running Claude Sonnet refereed Section 6.1 of the note (Proposition 16), first from the note alone. It added no code to `review/`; its programs were throwaway.
+
+- Verdict: correct with minor gaps; nothing false and no missing case.
+- Eleven remarks, seven minor and four cosmetic, all acted on in the note: six reasons restored or added (one had been lost in shortening), the open problem now says how far its figures were computed, the question on the number of totals is a problem of its own, and wording.
+- The reviewer gave the waste in base 3 as 1.30% to 1.34% of n for 1,000 ≤ n ≤ 20,000. That is wrong: it is between 1.1% and 1.8%, and about 1.3% for the larger n. The note gives the corrected figures.
+- Confirmed with its own code: the pairs of Lemma 16.2 for every good number up to 1.5 million in base 4 and to smaller limits in bases 5 to 10, and for random numbers of up to 30 digits; the first failures of the chain in bases 2 to 6, including n = 37,334 in base 6.
+- Not checked: the literature, and the rest of the note.
+
 ## Not yet done
 
 - The value of λ. Proposition 10 shows λ ≤ 384/115 = 3.33913…, against the computed lower bound 3.3352798 (Corollary 9). Potentials of the same kind using the last 8 bits gave no improvement in an uncertified floating-point search, and the same held for Proposition 8's kind, which stopped at 64/19 = 3.36842…. Before that, Proposition 7 gave λ ≤ 4: M(n)/n is 3.33477 at n = 30,000 and rising only slowly (C-032). The best ratio of the dearest-halves recursion for n ≤ 30,000 is 98,443/29,519 = 3.33490…, at n = 29,519 (C-031).

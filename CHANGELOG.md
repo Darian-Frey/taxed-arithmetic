@@ -5,6 +5,7 @@ Format follows [Keep a Changelog](https://keepachangelog.com). No versions relea
 ## [Unreleased]
 
 ### Added
+- 2026-12-16: seventeenth adversarial review, of Section 6.1 of the note (Claude Sonnet): correct with minor gaps; eleven small points repaired. The number of totals is now an open problem of its own.
 - 2026-12-16: Proposition 16 added to the note as Section 6.1, not yet refereed in that form; the open problem on other bases now asks about base 3 and the chain's first failure. 19 pages.
 - 2026-12-16: sixteenth adversarial review, of Proposition 16 (Claude Sonnet; `review/check_prop16.py`, in `run_checks.py`): correct with gaps. A gap in the proof of part (c) repaired, and the base 3 argument written out.
 - 2026-12-16: THEOREMS.md Proposition 16 (by hand, not yet refereed): in base b ≥ 4 the dearest ratio tends to exactly (b − 1)/(b − 2), and the chain fails to be the dearest in every base. C-051 to C-054, F-032 `tools/base_dearest.py`.

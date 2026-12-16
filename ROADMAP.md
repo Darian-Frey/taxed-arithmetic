@@ -181,8 +181,8 @@ The canonical list of failure modes is [ATTACK_VECTORS.md](ATTACK_VECTORS.md). T
 Updated 2026-12-16.
 
 1. **More proofs in Lean, if wanted.** All of Proposition 15 is done (F-031). Candidates: Theorem 2 with Corollaries 3 and 4, the base 2 counterpart, whose base cases are computed; Proposition 14; λ ≤ 4 (Proposition 7). Left out for now: the computer-assisted bounds on λ, and the transcendence result (Proposition 13(e)), which rests on a published theorem.
-2. **Review Section 6.1 of the note** (Proposition 16). After that, base 3: is the limit below 2 (C-053)? A potential of the kind used for λ ≤ 64/19 may settle it.
-3. **By hand, by the author.** Put `note/taxed.pdf` in front of a person for review (AV-004; all sixteen reviews so far are by Claude models); read Etherington on commutative non-associative arithmetic; compare OEIS A010062 and A233271 with the chain; submit the max, chain and size sequences to the OEIS (automated searches and submissions are blocked).
+2. **The dearest totals in base 3.** Is the limit below 2 (C-053)? A potential of the kind used for λ ≤ 64/19 may settle it.
+3. **By hand, by the author.** Put `note/taxed.pdf` in front of a person for review (AV-004; all seventeen reviews so far are by Claude models); read Etherington on commutative non-associative arithmetic; compare OEIS A010062 and A233271 with the chain; submit the max, chain and size sequences to the OEIS (automated searches and submissions are blocked).
 
 After these: other Phase 4 variations, or the rest of Phase 3; ask first (D-016).
 
@@ -190,7 +190,7 @@ Left open in Phase 2: narrowing λ, which needs a new kind of argument (THEOREMS
 
 Finished actions, newest first:
 
-- 2026-12-16: the dearest totals in other bases: the limit is exactly (b − 1)/(b − 2) for b ≥ 4, and the chain fails in every base (Proposition 16, C-051, C-052; sixteenth review).
+- 2026-12-16: the dearest totals in other bases: the limit is exactly (b − 1)/(b − 2) for b ≥ 4, and the chain fails in every base (Proposition 16, C-051, C-052; sixteenth review), and in the note as Section 6.1 (seventeenth review).
 - 2026-12-16: the rest of Proposition 15 machine-checked in Lean (F-031).
 - 2026-12-16: Lean trial: Lemma 15.1, Proposition 15(a) and Theorem 1 machine-checked (F-031).
 - 2026-12-15: Proposition 15 added to the note as Section 6 and refereed (fifteenth review).
