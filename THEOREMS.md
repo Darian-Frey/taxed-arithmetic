@@ -3,7 +3,7 @@
 > **Status:** Active
 > **Provenance:** Proofs written 2026-12-02; constructions machine-checked by `check_window.py`; revised the same day after an adversarial review
 > **Last reviewed:** 2026-12-16
-> **Why this status:** Two theorems, ten propositions and four corollaries proved (Propositions 8, 10 and 11 and Corollary 9 computer-assisted; Proposition 12 by hand, refereed 2026-12-12, and in substance known: Huang and Lehtonen 2023; Proposition 13 by hand, part (e) using a published theorem, refereed 2026-12-15; Proposition 14 by hand, refereed 2026-12-15; Proposition 15, for every base b ≥ 3, by hand, refereed 2026-12-15; Proposition 16, the dearest totals in every base b ≥ 3, by hand, refereed 2026-12-16), with the base cases 9 ≤ n ≤ 64 and the sets S(1) to S(8) by computation; Theorems 1–2 and Corollaries 3–4 reviewed adversarially on 2026-12-02, Proposition 5 and Corollary 6, Proposition 7, and Proposition 8, and Corollary 9, on 2026-12-03, and Proposition 10, on 2026-12-03, and Proposition 11 on 2026-12-12; Theorem 1 and all of Proposition 15 also checked by the Lean proof assistant, 2026-12-16; no outside review
+> **Why this status:** Two theorems, eleven propositions and four corollaries proved (Propositions 8, 10, 11 and 17 and Corollary 9 computer-assisted; Proposition 17, the dearest ratio in base 3, 2026-12-16, not yet refereed; Proposition 12 by hand, refereed 2026-12-12, and in substance known: Huang and Lehtonen 2023; Proposition 13 by hand, part (e) using a published theorem, refereed 2026-12-15; Proposition 14 by hand, refereed 2026-12-15; Proposition 15, for every base b ≥ 3, by hand, refereed 2026-12-15; Proposition 16, the dearest totals in every base b ≥ 3, by hand, refereed 2026-12-16), with the base cases 9 ≤ n ≤ 64 and the sets S(1) to S(8) by computation; Theorems 1–2 and Corollaries 3–4 reviewed adversarially on 2026-12-02, Proposition 5 and Corollary 6, Proposition 7, and Proposition 8, and Corollary 9, on 2026-12-03, and Proposition 10, on 2026-12-03, and Proposition 11 on 2026-12-12; Theorem 1 and all of Proposition 15 also checked by the Lean proof assistant, 2026-12-16; no outside review
 
 ## Definitions
 
@@ -534,11 +534,69 @@ The carries in a + c: the units hold b and carry. If j > b, the next column hold
 
 The steps from 1 up to chain(n) cover every integer from 2 to chain(n) once, so the total waste is at least ⌊chain(n)/b^b⌋ > chain(n)/b^b − 1 ≥ n/b^b − 1. By Lemma 16.1, ψ(chain(n)) < n(1 − b^(−b)) + 1. Hence chain(n)/n is at most (b − 1)/(b − 2) · (1 − b^(−b)) + O(1/n), and for large n it is below λ_b by a fixed amount, while M_b(n)/n tends to λ_b. ∎
 
-**Base 3 is different.** In base 3 exactly 40 numbers are lossless, and the largest is 134 (computed). The search covers every number up to 1,000, and that is enough. Let v > 1 be lossless, so v = a ⊕ c with a in S(i), c in S(k) and i + k = ψ(v). Since ψ(v) = ψ(a) + ψ(c) − w, ψ(a) ≤ i and ψ(c) ≤ k, all three are equalities with w = 0: a and c are lossless and the tax is at most 2. If v were the least lossless number above 1,000, then a and c would be at most 134, and v at most 134 + 134 + 2 = 270, a contradiction. So the proof of (b) has no counterpart, and only λ_3 ≤ 2 is proved. M_3(20,000) = 39,467 gives λ_3 ≥ 1.97335 (computed). Whether λ_3 < 2 is open (C-053).
+**Base 3 is different.** In base 3 exactly 40 numbers are lossless, and the largest is 134 (computed). The search covers every number up to 1,000, and that is enough. Let v > 1 be lossless, so v = a ⊕ c with a in S(i), c in S(k) and i + k = ψ(v). Since ψ(v) = ψ(a) + ψ(c) − w, ψ(a) ≤ i and ψ(c) ≤ k, all three are equalities with w = 0: a and c are lossless and the tax is at most 2. If v were the least lossless number above 1,000, then a and c would be at most 134, and v at most 134 + 134 + 2 = 270, a contradiction. So the proof of (b) has no counterpart. In fact λ_3 < 2: Proposition 17 shows 1.97357 < λ_3 < 1.97405.
 
 **Computed parts (AV-003).** (a) and (b), and (c) for b ≥ 4, are proved by hand; (c) for b = 2 and b = 3 uses one small computed value each, and the remarks on base 3 are computed. `tools/base_dearest.py` checks Lemma 16.1 on random numbers, (a) on S(n) in bases 3 to 7, the pairs of Lemma 16.2 for about 149,000 good numbers in bases 4 to 12, some with over 100 digits, and the base 3 count. `review/check_prop16.py` is the reviewer's independent checker (sixteenth review).
 
 In plain terms: every carry costs 1, but the tax itself adds to the total, and in base b each unit of tax can feed later carries. Add up what one 1 can ever give: 1, then 1/(b − 1) of a carry from it, then the same share of that tax, and so on. The sum is (b − 1)/(b − 2): 9/8 in base 10, so a million ones total at most 1,125,000. In base 2 the shares do not shrink and this argument gives no bound, which is why λ is so much harder there. Nothing is lost as long as each tax is a single digit and is added without a new carry. The chain manages this until it meets a multiple of b^b, where the tax first reaches b. From base 4 up there is always a detour round such points. In base 3 there is no room for one.
+
+## Proposition 17 (C-053, C-055, the dearest ratio in base 3, computer-assisted)
+
+Carries are counted in base 3, s is the sum of the base-3 digits, and ψ, *waste* and λ_3 are as in Proposition 16.
+
+(a) λ_3 ≤ 81/41 < 1.97561. So λ_3 < 2, and the formula (b − 1)/(b − 2) of Proposition 16(b) fails for b = 3.
+
+(b) λ_3 ≤ 17496/8863 < 1.97405.
+
+(c) λ_3 ≥ 118381/59983 > 1.97357 (computed).
+
+**Waste and totals.** Let W be the total waste of a bracketing of n ones with value v, that is the sum of the wastes of its additions. Lemma 16.1 gives ψ(v) = n − W, and ψ(v) = (v + s(v))/2 in base 3. So
+
+    v + s(v) = 2n − 2W.     (1)
+
+To bound v we must show that W grows in proportion to v. For one addition with tax t, the waste is w = L(t) + (carries when t is added to a + c) = (t − s(t))/2 + (s(a + c) + s(t) − s(a ⊕ c))/2, so
+
+    2w = t + s(a + c) − s(a ⊕ c).     (2)
+
+**Lemma 17.1.** Let q = 3^k and ρ ≥ 0, and let Y be a table of q numbers Y(0), …, Y(q − 1) with Y(1) = 0. Suppose that for all residues i, j and all integers t ≥ (number of carries in the last k columns of i + j),
+
+    Y(l) + ρ(ε + d) ≤ Y(i) + Y(j) + t + s(m) − s(l) − s(d),     (∗)
+
+where i + j = εq + m and m + t = dq + l with 0 ≤ m, l < q. Then every bracketing of value v has 2W ≥ ρ⌊v/q⌋ + Y(v mod q), and λ_3 ≤ 2q/(q + ρ).
+
+*Proof.* Put F(v) = ρ⌊v/q⌋ + Y(v mod q). We show F(a ⊕ c) ≤ F(a) + F(c) + 2w for every addition. Write a = Aq + i, c = Cq + j, and let t be the tax. Then a + c = Pq + m with P = A + C + ε, and a ⊕ c = (P + d)q + l, so F(a ⊕ c) − F(a) − F(c) = ρ(ε + d) + Y(l) − Y(i) − Y(j). By (2), 2w = t + s(P) + s(m) − s(P + d) − s(l) ≥ t + s(m) − s(l) − s(d), since s(P + d) ≤ s(P) + s(d). The tax t is at least the number of carries in the last k columns, so (∗) applies and gives the claim. Since F(1) = Y(1) = 0 (for k ≥ 1), induction over the bracketing gives 2W ≥ F(v).
+
+Now by (1), v ≤ 2n − 2W ≤ 2n − ρ⌊v/q⌋ − min Y < 2n − ρv/q + ρ − min Y. So v(1 + ρ/q) ≤ 2n + a constant. Divide by n and let n grow. ∎
+
+**The unbounded tax.** (∗) has to hold for every large t. Here s(m) ≥ 0, ε ≤ 1, s(l) ≤ 2k, s(d) ≤ d and d ≤ 1 + t/q. So (∗) follows from
+
+    t(1 − (1 + ρ)/q) ≥ 2k + 1 + 2ρ + max Y − 2 min Y,     (3)
+
+and only the finitely many smaller t need checking, one by one.
+
+**Proof of (a).** Take k = 4, so q = 81, and ρ = 1, with this table of Y (each row gives nine residues in order):
+
+     0–8     6   0   0   2   0   0   2   0   0
+     9–17    3   3   0   2   0   0   2   0   0
+    18–26    3   2   0   2   0   0   1   0  −1
+    27–35    5   4   3   1   1   1   1   1   0
+    36–44    3   3   0   2   0   0   1   0   0
+    45–53    3   2   0   2   0   0   1   0  −1
+    54–62    5   4   2   1   1   1   1   1   0
+    63–71    3   2   0   2   0   0   1   0   0
+    72–80    3   2   0   2   0   0   1   0   0
+
+By (3), (∗) holds for t ≥ 20. For t < 20 it is checked for all 3,321 pairs i ≤ j by `tools/base3_bound.py`, in whole numbers. So 2W ≥ ⌊v/81⌋ + Y(v mod 81), and λ_3 ≤ 162/82 = 81/41. ∎
+
+**Proof of (b).** The same with k = 7, so q = 2,187, and ρ = 115/4. The 2,187 entries of Y, multiples of 1/4 between 0 and 129/4, are in `data/certificate_base3.json`. By (3), (∗) holds for t ≥ 107. For t < 107 the same program checks it for all 2,392,578 pairs. So λ_3 ≤ 4374/(2187 + 115/4) = 17496/8863. ∎
+
+**Proof of (c).** M_3(59,983) = 118,381, from the exact run of `taxed-rs` in base 3 to n = 60,000, and λ_3 is the supremum of M_3(n)/n. ∎
+
+**How the tables were found.** For a given k and ρ, start from Y(1) = 0 with every other entry infinite, and lower Y(l) whenever (∗) fails. If this settles, the result is a table that satisfies (∗), and its entries are the largest possible. `tools/base3_bound.py --find 4 1 1` does it in under a second. If ρ is too large it never settles. The correctness of the bounds does not depend on this search.
+
+**Computed parts (AV-003).** (a) and (b): the inequality (∗) for the finitely many cases named above, in exact integers. (c): one value of M_3(n), from the author's program only. The rest is by hand. An unchecked search with k = 8 suggests that the method gives about 1.97376 there, so the truth is probably between 1.97357 and 1.97376. The exact value is not known.
+
+In plain terms: in base 3, waste cannot be avoided for long. Every time a total climbs past another multiple of 81, the bracketing must have wasted half a unit on average. One table of 81 small numbers keeps the account: it says how far ahead or behind a number can be, according to its last four base-3 digits. Since each wasted unit costs 2 in the final total, the totals fall behind 2n by a fixed share.
 
 ## The sets S(1) to S(8)
 

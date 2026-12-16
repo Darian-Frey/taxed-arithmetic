@@ -473,17 +473,30 @@ Notation is defined in SPEC.md. Unless an entry says otherwise, Authors is: Shan
 **Reversal conditions.** Refuted if a falsification condition fires.
 
 ### C-053 In base 3 the dearest ratio is below 2
-**Status:** Proposed
+**Status:** Supported
 **Domain:** Mathematical
-**Related:** THEOREMS.md Proposition 16, C-051
+**Related:** THEOREMS.md Propositions 16 and 17, C-051, C-055
 
 **Statement.** In base 3 the limit of max S(n)/n is strictly less than 2, the value the formula of C-051 would give.
 
 **Falsification conditions.** Totals in base 3 with v/n tending to 2.
 
-**Current evidence.** Computed to n = 20,000 (2026-12-16). The waste of the dearest total is between 1.2% and 1.4% of n at n = 1,000, 3,000, 5,000, 10,000, 15,000 and 20,000, which would put the limit near 1.974. At n = 20,000 the ratio is 1.97335. Only 40 numbers in base 3 are totals with no waste, the largest 134 (exhaustive computation). That does not prove the claim: the waste could still be a vanishing share of n.
+**Current evidence.** Proved 2026-12-16, computer-assisted (THEOREMS.md Proposition 17(a)): the limit is at most 81/41 < 1.97561. The computed part is one inequality for 3,321 pairs of residues mod 81, in whole numbers (`tools/base3_bound.py`). Not yet refereed. First proposed the same day from totals to n = 20,000, whose waste was between 1.2% and 1.4% of n at the six values looked at.
 
-**Reversal conditions.** Refuted if the falsification condition fires; Supported if a bound below 2 is proved.
+**Reversal conditions.** Refuted if the falsification condition fires.
+
+### C-055 Bounds on the dearest ratio in base 3
+**Status:** Supported
+**Domain:** Mathematical
+**Related:** THEOREMS.md Proposition 17, C-051, C-053, AV-003, AV-012, F-033
+
+**Statement.** In base 3, 1.97357 < lim max S(n)/n < 1.97405.
+
+**Falsification conditions.** A total v of n ones in base 3 with v/n > 17496/8863; an error in the certificate or in the value M_3(59,983) = 118,381.
+
+**Current evidence.** Upper bound 17496/8863 proved 2026-12-16 with a certificate of 2,187 numbers, checked exactly (Proposition 17(b)). Lower bound from an exhaustive computation to n = 60,000 with `taxed-rs --base 3` (about 9 minutes; not repeated by independent code). Not yet refereed.
+
+**Reversal conditions.** Refuted if a falsification condition fires.
 
 ### C-054 The chain first fails just after b^b
 **Status:** Proposed

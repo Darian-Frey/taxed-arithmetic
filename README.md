@@ -37,6 +37,7 @@ python3 tools/check_window.py       # machine-check the induction in THEOREMS.md
 python3 tools/lower_bound.py        # rebuild and check the certificate behind Corollary 6
 python3 tools/verify_potential.py   # exact check of lambda <= 64/19 (Proposition 8)
 python3 tools/verify_potential_flag.py  # exact check of lambda <= 384/115 (Proposition 10)
+python3 tools/base3_bound.py        # exact check of the base 3 bounds (Proposition 17)
 python3 tools/lambda_lower.py       # exact check of lambda >= 3.3352798 (Corollary 9)
 python3 tools/primes_test.py        # first prime-distribution tests
 python3 tools/chain.py 1e9          # chain density and odd fraction up to 10^9

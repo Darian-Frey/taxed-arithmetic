@@ -34,6 +34,7 @@ CHECKS = [
     ("tools/base_proof.py", r"592817 numbers in bases 3 to 20, all correct", "quick", False),
     ("tools/base_rules.py", r"base rules: confirmed", "quick", False),
     ("tools/base_dearest.py", r"Proposition 16: confirmed", "quick", False),
+    ("tools/base3_bound.py", r"81/41 and 17496/8863 confirmed", "quick", False),
     ("tools/dearest.py", r"just below the other maximum: confirmed", "quick", False),
     ("tools/check_bounds.py", r"all quoted bounds safe", "quick", False),
     ("tools/chain_series.py", r"confirmed for L < 1200", "quick", False),
