@@ -3,7 +3,7 @@
 > **Status:** Active
 > **Provenance:** Proofs written 2026-12-02; constructions machine-checked by `check_window.py`; revised the same day after an adversarial review
 > **Last reviewed:** 2026-12-16
-> **Why this status:** Two theorems, eleven propositions and four corollaries proved (Propositions 8, 10, 11 and 17 and Corollary 9 computer-assisted; Proposition 17, the dearest ratio in base 3, 2026-12-16, not yet refereed; Proposition 12 by hand, refereed 2026-12-12, and in substance known: Huang and Lehtonen 2023; Proposition 13 by hand, part (e) using a published theorem, refereed 2026-12-15; Proposition 14 by hand, refereed 2026-12-15; Proposition 15, for every base b ≥ 3, by hand, refereed 2026-12-15; Proposition 16, the dearest totals in every base b ≥ 3, by hand, refereed 2026-12-16), with the base cases 9 ≤ n ≤ 64 and the sets S(1) to S(8) by computation; Theorems 1–2 and Corollaries 3–4 reviewed adversarially on 2026-12-02, Proposition 5 and Corollary 6, Proposition 7, and Proposition 8, and Corollary 9, on 2026-12-03, and Proposition 10, on 2026-12-03, and Proposition 11 on 2026-12-12; Theorem 1 and all of Proposition 15 also checked by the Lean proof assistant, 2026-12-16; no outside review
+> **Why this status:** Two theorems, eleven propositions and four corollaries proved (Propositions 8, 10, 11 and 17 and Corollary 9 computer-assisted; Proposition 17, the dearest ratio in base 3, refereed 2026-12-16; Proposition 12 by hand, refereed 2026-12-12, and in substance known: Huang and Lehtonen 2023; Proposition 13 by hand, part (e) using a published theorem, refereed 2026-12-15; Proposition 14 by hand, refereed 2026-12-15; Proposition 15, for every base b ≥ 3, by hand, refereed 2026-12-15; Proposition 16, the dearest totals in every base b ≥ 3, by hand, refereed 2026-12-16), with the base cases 9 ≤ n ≤ 64 and the sets S(1) to S(8) by computation; Theorems 1–2 and Corollaries 3–4 reviewed adversarially on 2026-12-02, Proposition 5 and Corollary 6, Proposition 7, and Proposition 8, and Corollary 9, on 2026-12-03, and Proposition 10, on 2026-12-03, and Proposition 11 on 2026-12-12; Theorem 1 and all of Proposition 15 also checked by the Lean proof assistant, 2026-12-16; no outside review
 
 ## Definitions
 
@@ -548,7 +548,7 @@ Carries are counted in base 3, s is the sum of the base-3 digits, and ψ, *waste
 
 (b) λ_3 ≤ 17496/8863 < 1.97405.
 
-(c) λ_3 ≥ 118381/59983 > 1.97357 (computed).
+(c) λ_3 ≥ 118381/59983 > 1.97357.
 
 **Waste and totals.** Let W be the total waste of a bracketing of n ones with value v, that is the sum of the wastes of its additions. Lemma 16.1 gives ψ(v) = n − W, and ψ(v) = (v + s(v))/2 in base 3. So
 
@@ -564,11 +564,11 @@ To bound v we must show that W grows in proportion to v. For one addition with t
 
 where i + j = εq + m and m + t = dq + l with 0 ≤ m, l < q. Then every bracketing of value v has 2W ≥ ρ⌊v/q⌋ + Y(v mod q), and λ_3 ≤ 2q/(q + ρ).
 
-*Proof.* Put F(v) = ρ⌊v/q⌋ + Y(v mod q). We show F(a ⊕ c) ≤ F(a) + F(c) + 2w for every addition. Write a = Aq + i, c = Cq + j, and let t be the tax. Then a + c = Pq + m with P = A + C + ε, and a ⊕ c = (P + d)q + l, so F(a ⊕ c) − F(a) − F(c) = ρ(ε + d) + Y(l) − Y(i) − Y(j). By (2), 2w = t + s(P) + s(m) − s(P + d) − s(l) ≥ t + s(m) − s(l) − s(d), since s(P + d) ≤ s(P) + s(d). The tax t is at least the number of carries in the last k columns, so (∗) applies and gives the claim. Since F(1) = Y(1) = 0 (for k ≥ 1), induction over the bracketing gives 2W ≥ F(v).
+*Proof.* Put F(v) = ρ⌊v/q⌋ + Y(v mod q). We show F(a ⊕ c) ≤ F(a) + F(c) + 2w for every addition. Write a = Aq + i, c = Cq + j, where A or C may be 0, and let t be the tax. Then a + c = Pq + m with P = A + C + ε, and a ⊕ c = (P + d)q + l, so F(a ⊕ c) − F(a) − F(c) = ρ(ε + d) + Y(l) − Y(i) − Y(j). By (2), 2w = t + s(P) + s(m) − s(P + d) − s(l) ≥ t + s(m) − s(l) − s(d), since s(P + d) ≤ s(P) + s(d). The tax t is at least the number of carries in the last k columns, so (∗) applies and gives the claim. Since F(1) = Y(1) = 0 (for k ≥ 1), induction over the bracketing gives 2W ≥ F(v).
 
 Now by (1), v ≤ 2n − 2W ≤ 2n − ρ⌊v/q⌋ − min Y < 2n − ρv/q + ρ − min Y. So v(1 + ρ/q) ≤ 2n + a constant. Divide by n and let n grow. ∎
 
-**The unbounded tax.** (∗) has to hold for every large t. Here s(m) ≥ 0, ε ≤ 1, s(l) ≤ 2k, s(d) ≤ d and d ≤ 1 + t/q. So (∗) follows from
+**The unbounded tax.** (∗) has to hold for every large t. Here Y(i) + Y(j) ≥ 2 min Y, Y(l) ≤ max Y, s(m) ≥ 0, ε ≤ 1, s(l) ≤ 2k, s(d) ≤ d, and d ≤ 1 + t/q because m < q. So (∗) follows from t ≥ 2k + (1 + ρ)(1 + t/q) + ρ + max Y − 2 min Y, that is
 
     t(1 − (1 + ρ)/q) ≥ 2k + 1 + 2ρ + max Y − 2 min Y,     (3)
 
@@ -586,17 +586,17 @@ and only the finitely many smaller t need checking, one by one.
     63–71    3   2   0   2   0   0   1   0   0
     72–80    3   2   0   2   0   0   1   0   0
 
-By (3), (∗) holds for t ≥ 20. For t < 20 it is checked for all 3,321 pairs i ≤ j by `tools/base3_bound.py`, in whole numbers. So 2W ≥ ⌊v/81⌋ + Y(v mod 81), and λ_3 ≤ 162/82 = 81/41. ∎
+Here max Y = 6 and min Y = −1, so by (3), (∗) holds for t ≥ 20. For t < 20 it is checked for all 3,321 pairs i ≤ j by `tools/base3_bound.py`, in whole numbers. So 2W ≥ ⌊v/81⌋ + Y(v mod 81), and λ_3 ≤ 162/82 = 81/41. ∎
 
 **Proof of (b).** The same with k = 7, so q = 2,187, and ρ = 115/4. The 2,187 entries of Y, multiples of 1/4 between 0 and 129/4, are in `data/certificate_base3.json`. By (3), (∗) holds for t ≥ 107. For t < 107 the same program checks it for all 2,392,578 pairs. So λ_3 ≤ 4374/(2187 + 115/4) = 17496/8863. ∎
 
-**Proof of (c).** M_3(59,983) = 118,381, from the exact run of `taxed-rs` in base 3 to n = 60,000, and λ_3 is the supremum of M_3(n)/n. ∎
+**Proof of (c).** λ_3 is the supremum of M_3(n)/n, so any one bracketing gives a lower bound. `data/certificate_base3_lower.txt` gives a bracketing of 59,983 ones with total 118,381, in 329 steps, and `tools/base3_bound.py` rebuilds it. ∎ (By the exact run of `taxed-rs` to n = 60,000, 118,381 is also the largest total of 59,983 ones. The bound does not need that.)
 
-**How the tables were found.** For a given k and ρ, start from Y(1) = 0 with every other entry infinite, and lower Y(l) whenever (∗) fails. If this settles, the result is a table that satisfies (∗), and its entries are the largest possible. `tools/base3_bound.py --find 4 1 1` does it in under a second. If ρ is too large it never settles. The correctness of the bounds does not depend on this search.
+**How the tables were found.** For a given k and ρ, start from Y(1) = 0 with every other entry infinite, and lower Y(l) whenever (∗) fails. If this settles, the result is a table that satisfies (∗). Its entries are the largest possible for that k and ρ: a table that satisfies (∗) with Y(1) = 0 starts below the one being lowered, and stays below it at every step, because each new value is the right side of (∗), which only grows when the entries do. `tools/base3_bound.py --find 4 1 1` does it in under a second. If ρ is too large it never settles. The correctness of the bounds does not depend on this search.
 
-**Computed parts (AV-003).** (a) and (b): the inequality (∗) for the finitely many cases named above, in exact integers. (c): one value of M_3(n), from the author's program only. The rest is by hand. An unchecked search with k = 8 suggests that the method gives about 1.97376 there, so the truth is probably between 1.97357 and 1.97376. The exact value is not known.
+**Computed parts (AV-003).** (a) and (b): the inequality (∗) for the finitely many cases named above, in exact integers. (c): the 329 additions of one bracketing, which the reviewer's program found. The rest is by hand. `review/check_prop17.py` is the reviewer's independent checker of (a) and (b) (eighteenth review). An unchecked search with k = 8 suggests that the method gives about 1.97376 there, so the truth is probably between 1.97357 and 1.97376. The exact value is not known.
 
-In plain terms: in base 3, waste cannot be avoided for long. Every time a total climbs past another multiple of 81, the bracketing must have wasted half a unit on average. One table of 81 small numbers keeps the account: it says how far ahead or behind a number can be, according to its last four base-3 digits. Since each wasted unit costs 2 in the final total, the totals fall behind 2n by a fixed share.
+In plain terms: in base 3, waste cannot be avoided for long. Every time a total climbs past another multiple of 81, the bracketing must have wasted at least half a unit on average. One table of 81 small numbers keeps the account: it says how far ahead or behind a number can be, according to its last four base-3 digits. Since each wasted unit costs 2 in the final total, the totals fall behind 2n by a fixed share.
 
 ## The sets S(1) to S(8)
 
@@ -787,6 +787,17 @@ A separate agent running Claude Sonnet refereed Section 6.1 of the note (Proposi
 - The reviewer gave the waste in base 3 as 1.30% to 1.34% of n for 1,000 ≤ n ≤ 20,000. That is wrong: it is between 1.1% and 1.8%, and about 1.3% for the larger n. The note gives the corrected figures.
 - Confirmed with its own code: the pairs of Lemma 16.2 for every good number up to 1.5 million in base 4 and to smaller limits in bases 5 to 10, and for random numbers of up to 30 digits; the first failures of the chain in bases 2 to 6, including n = 37,334 in base 6.
 - Not checked: the literature, and the rest of the note.
+
+### Eighteenth review, 2026-12-16
+
+A separate agent running Claude Sonnet refereed Proposition 17 and claims C-053 and C-055, by hand first. Its code is `review/check_prop17.py`.
+
+- Verdict: correct; minor and cosmetic remarks only.
+- Acted on: (c) now rests on a stored bracketing, which the reviewer's own search found, and no longer on the author's program; a reason for "the largest possible"; the terms of the tail bound spelled out; two clarifications of wording.
+- Confirmed independently: (∗) for every pair and every tax below the cut-offs, for both tables; the cut-offs 20 and 107 from its own derivation; (1), (2) and Lemma 17.1 on S(n) to n = 13 and on 20,000 random large pairs.
+- Planted errors: 11 kinds of 12 caught. A carry counted too many in the last columns is not caught by the test of (∗), since it only drops cases; the carry counter is tested separately against the digit-sum formula.
+- Not checked: the k = 8 estimate.
+- Literature: two web searches, read in summary, found no outside source (AV-005).
 
 ## Not yet done
 

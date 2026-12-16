@@ -481,7 +481,7 @@ Notation is defined in SPEC.md. Unless an entry says otherwise, Authors is: Shan
 
 **Falsification conditions.** Totals in base 3 with v/n tending to 2.
 
-**Current evidence.** Proved 2026-12-16, computer-assisted (THEOREMS.md Proposition 17(a)): the limit is at most 81/41 < 1.97561. The computed part is one inequality for 3,321 pairs of residues mod 81, in whole numbers (`tools/base3_bound.py`). Not yet refereed. First proposed the same day from totals to n = 20,000, whose waste was between 1.2% and 1.4% of n at the six values looked at.
+**Current evidence.** Proved 2026-12-16, computer-assisted (THEOREMS.md Proposition 17(a)): the limit is at most 81/41 < 1.97561. The computed part is one inequality for 3,321 pairs of residues mod 81, in whole numbers (`tools/base3_bound.py`). Refereed the same day (eighteenth review). First proposed the same day from totals to n = 20,000, whose waste was between 1.2% and 1.4% of n at the six values looked at.
 
 **Reversal conditions.** Refuted if the falsification condition fires.
 
@@ -492,9 +492,9 @@ Notation is defined in SPEC.md. Unless an entry says otherwise, Authors is: Shan
 
 **Statement.** In base 3, 1.97357 < lim max S(n)/n < 1.97405.
 
-**Falsification conditions.** A total v of n ones in base 3 with v/n > 17496/8863; an error in the certificate or in the value M_3(59,983) = 118,381.
+**Falsification conditions.** A total v of n ones in base 3 with v/n > 17496/8863; an error in either certificate.
 
-**Current evidence.** Upper bound 17496/8863 proved 2026-12-16 with a certificate of 2,187 numbers, checked exactly (Proposition 17(b)). Lower bound from an exhaustive computation to n = 60,000 with `taxed-rs --base 3` (about 9 minutes; not repeated by independent code). Not yet refereed.
+**Current evidence.** Upper bound 17496/8863 proved 2026-12-16 with a certificate of 2,187 numbers, checked exactly (Proposition 17(b)). Lower bound 118381/59983 from a stored bracketing (`data/certificate_base3_lower.txt`), found by the reviewer's own search; 118,381 is also the exact maximum for 59,983 ones in the author's run to n = 60,000. Both are checked by `tools/base3_bound.py`. Refereed the same day (eighteenth review).
 
 **Reversal conditions.** Refuted if a falsification condition fires.
 

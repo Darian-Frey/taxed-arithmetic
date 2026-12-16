@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Upper bounds on the dearest ratio in base 3 (Proposition 17, F-033, C-053, C-055).
+"""Bounds on the dearest ratio in base 3 (Proposition 17, F-033, C-053, C-055).
 
 In base 3 the waste w of a (+) c, with tax t, satisfies 2w = t + s(a + c) - s(a (+) c).
 Let q = 3^k. If a table Y of q numbers with Y[1] = 0 and a number rho >= 0 satisfy
@@ -11,7 +11,10 @@ lambda_3 <= 2q / (q + rho). (*) is checked here, in integers:
   - t < T one by one;
   - t >= T by  t * (1 - (1 + rho)/q) >= 2k + 1 + 2 rho + max Y - 2 min Y.
 
-Usage: base3_bound.py                    check the two tables: k = 4, rho = 1 (below), and
+The lower bound is a bracketing of 59,983 ones with total 118,381, rebuilt here step by step from
+data/certificate_base3_lower.txt.
+
+Usage: base3_bound.py                    check the bracketing and the two tables: k = 4, rho = 1 (below), and
                                          k = 7, rho = 115/4 (data/certificate_base3.json)
        base3_bound.py --find K NUM DEN   find a table for rho = NUM/DEN by relaxation, if there
                                          is one (K = 4: a second; K = 7: some minutes)
@@ -22,6 +25,7 @@ from pathlib import Path
 import numpy as np
 
 CERT = Path(__file__).resolve().parent.parent / "data" / "certificate_base3.json"
+LOWER = CERT.with_name("certificate_base3_lower.txt")
 
 # k = 4, rho = 1: row h, column l holds Y[9h + l]
 Y4 = [[6, 0, 0, 2, 0, 0, 2, 0, 0],
@@ -33,6 +37,12 @@ Y4 = [[6, 0, 0, 2, 0, 0, 2, 0, 0],
       [5, 4, 2, 1, 1, 1, 1, 1, 0],
       [3, 2, 0, 2, 0, 0, 1, 0, 0],
       [3, 2, 0, 2, 0, 0, 1, 0, 0]]
+
+
+def rounded(x, up):
+    """x to 5 places, rounded up or down, so that a quoted bound stays true (AV-012)."""
+    u = x * 10 ** 5 // 1 + up
+    return f"{u // 10 ** 5}.{u % 10 ** 5:05d}"
 
 
 def digit_sums(n):
@@ -79,8 +89,29 @@ def check(k, num, den, Y):
         ties += int((gap == 0).sum())
     bound = Fraction(2 * q) / (q + Fraction(num, den))
     print(f"k = {k}, rho = {Fraction(num, den)}: (*) holds for {len(i)} pairs, t < {T} one by one; "
-          f"lambda_3 <= {bound} = {float(bound):.6f}...")
+          f"lambda_3 <= {bound} < {rounded(bound, up=True)}")
     return bound
+
+
+def check_lower():
+    """Rebuild the bracketing behind lambda_3 >= 118381/59983, counting carries column by column."""
+    built = {(1, 1)}                               # (ones, total)
+    for line in open(LOWER):
+        if line.startswith("#"):
+            continue
+        n, v, n1, v1, n2, v2 = map(int, line.split())
+        x, y, cy, t = v1, v2, 0, 0
+        while x or y or cy:
+            cy = int(x % 3 + y % 3 + cy >= 3)
+            t += cy
+            x, y = x // 3, y // 3
+        if (n1, v1) not in built or (n2, v2) not in built or n != n1 + n2 or v != v1 + v2 + t:
+            raise SystemExit(f"wrong step in the bracketing: {line.strip()}")
+        built.add((n, v))
+    if (59983, 118381) not in built:
+        raise SystemExit("the bracketing does not reach 59,983 ones with total 118,381")
+    print(f"bracketing of 59,983 ones with total 118,381 rebuilt: "
+          f"lambda_3 >= 118381/59983 > {rounded(Fraction(118381, 59983), up=False)}")
 
 
 def find(k, num, den):
@@ -129,6 +160,7 @@ if __name__ == "__main__":
         Y = find(k, num, den)
         print(json.dumps({"k": k, "rho": f"{num}/{den}", "den": den, "Y": Y}) if Y else "no table found")
         sys.exit()
+    check_lower()
     table = [y for row in Y4 for y in row]
     assert check(4, 1, 1, table) == Fraction(81, 41)
     real_pairs(4, 1, 1, table)
@@ -139,4 +171,4 @@ if __name__ == "__main__":
     assert Fraction(num, den) == rho
     assert check(c["k"], num, den, c["Y"]) == Fraction(17496, 8863)
     real_pairs(c["k"], num, den, c["Y"])
-    print("base 3 bounds: 81/41 and 17496/8863 confirmed")
+    print("base 3 bounds: 118381/59983, 81/41 and 17496/8863 confirmed")

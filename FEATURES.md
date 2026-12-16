@@ -76,10 +76,10 @@ The author and any AI partner working on the project; later, anyone who wants to
 **Status:** Complete (2026-12-16)
 **Notes:** C-051 to C-054. In the quick tier of `run_checks.py`. Only the base 3 count is needed by a statement; the rest guards against slips.
 
-### F-033 Upper bounds in base 3
+### F-033 Bounds in base 3
 **Priority:** Should
 **Acceptance:**
-- `python3 tools/base3_bound.py` checks the tables behind λ_3 ≤ 81/41 and λ_3 ≤ 17496/8863 (`data/certificate_base3.json`) in exact integers, in about 6 s, and fails if any entry of the first but Y(1) is raised
+- `python3 tools/base3_bound.py` checks the tables behind λ_3 ≤ 81/41 and λ_3 ≤ 17496/8863 (`data/certificate_base3.json`) in exact integers, and rebuilds the bracketing behind λ_3 ≥ 118381/59983 (`data/certificate_base3_lower.txt`), in about 6 s, and fails if any entry of the first but Y(1) is raised
 - `--find K NUM DEN` finds such a table, or reports that there is none
 **Status:** Complete (2026-12-16)
 **Notes:** Proposition 17, C-053, C-055. Needs only numpy. In the quick tier of `run_checks.py`.
