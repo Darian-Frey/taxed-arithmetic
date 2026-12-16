@@ -48,6 +48,7 @@ CHECKS = [
     ("review/check_prop13.py", r"VERDICT: PASS", "quick", False),
     ("review/check_prop14.py", r"VERDICT: PASS", "quick", False),
     ("review/check_prop15.py", r"VERDICT: PASS", "quick", False),
+    ("review/check_prop16.py", r"VERDICT: PASS", "quick", False),
     ("review/check_note.py quick", r"ALL OK", "quick", False),
     ("tools/lean_check.py", r"Lean proofs: confirmed", "full", False),
     ("review/check_prop8.py", r"violations 0,", "full", False),

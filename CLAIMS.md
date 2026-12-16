@@ -442,7 +442,7 @@ Notation is defined in SPEC.md. Unless an entry says otherwise, Authors is: Shan
 
 **Falsification conditions.** A base with wider spread than base 2 at comparable n, or base 10 showing spread at larger n (which would not refute the comparison but would change its reading).
 
-**Current evidence.** Runs to n = 2,000 in bases 2 to 13 (2026-12-15, F-007). The number of totals divided by n, at n = 2,000, falls steadily: 1.328, 0.470, 0.164, 0.083 and 0.050 in bases 2 to 6, and 0.014 in base 10. Base 10 does have a spread, from n = 99 on (C-049); the first run, to n = 30 on 2026-11-30, was too short to show it. Since 2026-12-16 the figures for b ≥ 3 are explained: by Propositions 15 and 16 all totals lie between n + (n − 1)/(b − 1) − 1 and (b − 1)n/(b − 2), so at most about n/((b − 1)(b − 2)) values are possible, that is 0.5, 0.167, 0.084 and 0.05 times n in bases 3 to 6. What is missing for a proof is a lower bound on the number of totals in base 2.
+**Current evidence.** Runs to n = 2,000 in bases 2 to 13 (2026-12-15, F-007). The number of totals divided by n, at n = 2,000, falls steadily: 1.328, 0.470, 0.164, 0.083 and 0.050 in bases 2 to 6, and 0.014 in base 10. Base 10 does have a spread, from n = 99 on (C-049); the first run, to n = 30 on 2026-11-30, was too short to show it. Since 2026-12-16 the figures for b ≥ 3 are explained: by Propositions 15 and 16 all totals lie between n + (n − 1)/(b − 1) − 1 and (b − 1)n/(b − 2), so at most about n/((b − 1)(b − 2)) values are possible, that is n/2, n/6, n/12 and n/20 in bases 3 to 6. What is missing for a proof is a lower bound on the number of totals in base 2.
 
 **Reversal conditions.** Refuted if the falsification condition fires.
 
@@ -455,7 +455,7 @@ Notation is defined in SPEC.md. Unless an entry says otherwise, Authors is: Shan
 
 **Falsification conditions.** A base b ≥ 3 and a total at or above the bound; an error in the proof.
 
-**Current evidence.** Proved by hand 2026-12-16 (THEOREMS.md Proposition 16(a), (b)); not yet refereed. The constructions are checked by `tools/base_dearest.py` in bases 4 to 12.
+**Current evidence.** Proved by hand 2026-12-16 (THEOREMS.md Proposition 16(a), (b)), refereed the same day (sixteenth review). The constructions are checked by `tools/base_dearest.py` in bases 4 to 12.
 
 **Reversal conditions.** Refuted if a falsification condition fires.
 
@@ -468,7 +468,7 @@ Notation is defined in SPEC.md. Unless an entry says otherwise, Authors is: Shan
 
 **Falsification conditions.** A base in which the chain is the dearest for every n; an error in the proof.
 
-**Current evidence.** Proved 2026-12-16 (THEOREMS.md Proposition 16(c)): by hand for b ≥ 4, and by the computed examples n = 4 and n = 19 in bases 2 and 3. Not yet refereed.
+**Current evidence.** Proved 2026-12-16 (THEOREMS.md Proposition 16(c)): by hand for b ≥ 4, and by the computed examples n = 4 and n = 19 in bases 2 and 3. Refereed the same day (sixteenth review), which found a gap in the proof for b ≥ 4, since repaired.
 
 **Reversal conditions.** Refuted if a falsification condition fires.
 

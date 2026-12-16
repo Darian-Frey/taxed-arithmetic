@@ -3,7 +3,7 @@
 > **Status:** Active
 > **Provenance:** Proofs written 2026-12-02; constructions machine-checked by `check_window.py`; revised the same day after an adversarial review
 > **Last reviewed:** 2026-12-16
-> **Why this status:** Two theorems, ten propositions and four corollaries proved (Propositions 8, 10 and 11 and Corollary 9 computer-assisted; Proposition 12 by hand, refereed 2026-12-12, and in substance known: Huang and Lehtonen 2023; Proposition 13 by hand, part (e) using a published theorem, refereed 2026-12-15; Proposition 14 by hand, refereed 2026-12-15; Proposition 15, for every base b ≥ 3, by hand, refereed 2026-12-15; Proposition 16, the dearest totals in every base b ≥ 3, by hand, 2026-12-16, not yet refereed), with the base cases 9 ≤ n ≤ 64 and the sets S(1) to S(8) by computation; Theorems 1–2 and Corollaries 3–4 reviewed adversarially on 2026-12-02, Proposition 5 and Corollary 6, Proposition 7, and Proposition 8, and Corollary 9, on 2026-12-03, and Proposition 10, on 2026-12-03, and Proposition 11 on 2026-12-12; Theorem 1 and all of Proposition 15 also checked by the Lean proof assistant, 2026-12-16; no outside review
+> **Why this status:** Two theorems, ten propositions and four corollaries proved (Propositions 8, 10 and 11 and Corollary 9 computer-assisted; Proposition 12 by hand, refereed 2026-12-12, and in substance known: Huang and Lehtonen 2023; Proposition 13 by hand, part (e) using a published theorem, refereed 2026-12-15; Proposition 14 by hand, refereed 2026-12-15; Proposition 15, for every base b ≥ 3, by hand, refereed 2026-12-15; Proposition 16, the dearest totals in every base b ≥ 3, by hand, refereed 2026-12-16), with the base cases 9 ≤ n ≤ 64 and the sets S(1) to S(8) by computation; Theorems 1–2 and Corollaries 3–4 reviewed adversarially on 2026-12-02, Proposition 5 and Corollary 6, Proposition 7, and Proposition 8, and Corollary 9, on 2026-12-03, and Proposition 10, on 2026-12-03, and Proposition 11 on 2026-12-12; Theorem 1 and all of Proposition 15 also checked by the Lean proof assistant, 2026-12-16; no outside review
 
 ## Definitions
 
@@ -526,11 +526,17 @@ The carries in a + c: the units hold b and carry. If j > b, the next column hold
 
 **Proof of (b).** All digits of v = b^m − 1 are b − 1, so v is good by (G), and lossless: v is in S(n) with n = ψ(v) = ((b − 2)v + s(v))/(b − 1), where s(v) = m(b − 1). So M_b(n)/n ≥ v/n = (b − 1)v/((b − 2)v + m(b − 1)), which tends to (b − 1)/(b − 2) as m grows. With (a), λ_b = (b − 1)/(b − 2). ∎
 
-**Proof of (c).** In base 2, M(4) = 8 and chain(4) = 7. In base 3, M(19) = 33 and chain(19) = 32 (computed; see below). Let b ≥ 4. The chain goes from x to x + 1 + τ, where τ is the number of digits b − 1 at the end of x. Let M be a positive multiple of b^b. The chain passes M only from M − 1: if x < M − 1 and τ = 0, it goes to x + 1 < M; if τ ≥ 1, then x + 1 and M are both multiples of b^τ, so x + 1 + τ < x + 1 + b^τ ≤ M. From M − 1 the tax is τ ≥ b, and the waste is at least L(τ) ≥ 1. So the bracketing chain(n) has waste at least ⌊chain(n)/b^b⌋ > chain(n)/b^b − 1 ≥ n/b^b − 1 in all, and ψ(chain(n)) < n(1 − b^(−b)) + 1. Hence chain(n)/n is at most (b − 1)/(b − 2) · (1 − b^(−b)) + O(1/n), and for large n it is below λ_b by a fixed amount, while M_b(n)/n tends to λ_b. ∎
+**Proof of (c).** In base 2, M(4) = 8 and chain(4) = 7. In base 3, M(19) = 33 and chain(19) = 32 (computed; see below). Let b ≥ 4. The chain goes from x to x + 1 + τ, where τ is the number of digits b − 1 at the end of x. We show that a step from x wastes at least k, where k is the number of multiples of b^b in the range x + 1 to x + 1 + τ.
 
-**Base 3 is different.** In base 3 exactly 40 numbers are lossless, and the largest is 134 (computed). The search covers every number up to 1,000, and that is enough: if v is lossless then v = a ⊕ c with a, c lossless and tax at most 2, so the next one after 134 would be at most 134 + 134 + 2 = 270. So the proof of (b) has no counterpart, and only λ_3 ≤ 2 is proved. M_3(20,000) = 39,467 gives λ_3 ≥ 1.97335 (computed). Whether λ_3 < 2 is open (C-053).
+- If τ = 0, then x + 1 does not end in 0, so k = 0.
+- If 1 ≤ τ < b, then x + 1 is a multiple of b^τ but not of b^(τ+1), so it is not a multiple of b^b. The next multiple of b^τ after it is x + 1 + b^τ > x + 1 + τ. So k = 0.
+- If τ ≥ b, then x + 1 is a multiple of b^b, so k = 1 + ⌊τ/b^b⌋. The waste is at least L(τ) ≥ ⌊τ/b⌋ ≥ 1. That is enough if τ < b^b. If τ ≥ b^b, then ⌊τ/b⌋ ≥ 2⌊τ/b^b⌋ ≥ 1 + ⌊τ/b^b⌋.
 
-**Computed parts (AV-003).** (a) and (b), and (c) for b ≥ 4, are proved by hand; (c) for b = 3 uses one computed value, and the remarks on base 3 are computed. `tools/base_dearest.py` checks Lemma 16.1 on random numbers, (a) on S(n) in bases 3 to 7, the pairs of Lemma 16.2 for about 149,000 good numbers in bases 4 to 12, some with over 100 digits, and the base 3 count.
+The steps from 1 up to chain(n) cover every integer from 2 to chain(n) once, so the total waste is at least ⌊chain(n)/b^b⌋ > chain(n)/b^b − 1 ≥ n/b^b − 1. By Lemma 16.1, ψ(chain(n)) < n(1 − b^(−b)) + 1. Hence chain(n)/n is at most (b − 1)/(b − 2) · (1 − b^(−b)) + O(1/n), and for large n it is below λ_b by a fixed amount, while M_b(n)/n tends to λ_b. ∎
+
+**Base 3 is different.** In base 3 exactly 40 numbers are lossless, and the largest is 134 (computed). The search covers every number up to 1,000, and that is enough. Let v > 1 be lossless, so v = a ⊕ c with a in S(i), c in S(k) and i + k = ψ(v). Since ψ(v) = ψ(a) + ψ(c) − w, ψ(a) ≤ i and ψ(c) ≤ k, all three are equalities with w = 0: a and c are lossless and the tax is at most 2. If v were the least lossless number above 1,000, then a and c would be at most 134, and v at most 134 + 134 + 2 = 270, a contradiction. So the proof of (b) has no counterpart, and only λ_3 ≤ 2 is proved. M_3(20,000) = 39,467 gives λ_3 ≥ 1.97335 (computed). Whether λ_3 < 2 is open (C-053).
+
+**Computed parts (AV-003).** (a) and (b), and (c) for b ≥ 4, are proved by hand; (c) for b = 2 and b = 3 uses one small computed value each, and the remarks on base 3 are computed. `tools/base_dearest.py` checks Lemma 16.1 on random numbers, (a) on S(n) in bases 3 to 7, the pairs of Lemma 16.2 for about 149,000 good numbers in bases 4 to 12, some with over 100 digits, and the base 3 count. `review/check_prop16.py` is the reviewer's independent checker (sixteenth review).
 
 In plain terms: every carry costs 1, but the tax itself adds to the total, and in base b each unit of tax can feed later carries. Add up what one 1 can ever give: 1, then 1/(b − 1) of a carry from it, then the same share of that tax, and so on. The sum is (b − 1)/(b − 2): 9/8 in base 10, so a million ones total at most 1,125,000. In base 2 the shares do not shrink and this argument gives no bound, which is why λ is so much harder there. Nothing is lost as long as each tax is a single digit and is added without a new carry. The chain manages this until it meets a multiple of b^b, where the tax first reaches b. From base 4 up there is always a detour round such points. In base 3 there is no room for one.
 
@@ -702,6 +708,17 @@ A separate agent running Claude Sonnet refereed Section 6 of the note (Propositi
 - Twelve remarks, all minor or cosmetic. Nine repaired in the note: four steps lost in shortening the proof (why u is not divisible by b, a split that gives the first case, what the induction in the lemma covers, which columns are meant) and five of wording. Three needed no change.
 - Confirmed with its own code, without `taxed-rs`: C-050's figures, that max S(n) first exceeds the chain at n = 4, 19, 177 and 2,352 in bases 2 to 5 (3,134 against 3,133 in base 5), and not up to n = 20,000 in bases 7 and 11; and the three rules in 16 bases from 3 to 40.
 - Not checked: the S(n) of the other bases up to 40.
+
+### Sixteenth review, 2026-12-16
+
+A separate agent running Claude Sonnet refereed Proposition 16 and claims C-050 to C-054, by hand first. Its code is `review/check_prop16.py`.
+
+- Verdict: correct with gaps; no false result.
+- One major gap, in the proof of (c): the argument that the chain passes a multiple of b^b only from the number just below it failed when the tax is more than b. Replaced by a count of the waste in each step, which covers every tax. The conclusion is unchanged.
+- Minor, repaired: what "passing" a multiple means (the new count does not need it); the base 3 argument now says why a and c are lossless, and why the search is long enough. One cosmetic remark needed no change; the figures in C-010 are now exact fractions.
+- Confirmed independently: Lemma 16.1 on 13,500 pairs; (a) against S(n) from the definition in bases 2 to 7; the pairs of Lemma 16.2 for 80,156 good numbers in bases 4 to 13; the 40 lossless numbers of base 3; the first failures of the chain in bases 2 to 5. Ten planted errors were all caught. The author's Claude removed one thing from the checker, a 30-second time limit that counted as a failure.
+- Not checked: the first failure in base 6, M_3(20,000), and the evidence for C-053.
+- Literature: the reviewer ran two web searches and the author's Claude three more, the same day, all read in summary only. They found the standard facts on carries and digit sums (Kummer, Legendre), and nothing on this operation or its largest totals. That does not show that the result is new (AV-005).
 
 ## Not yet done
 
