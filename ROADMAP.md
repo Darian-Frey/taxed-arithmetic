@@ -2,7 +2,7 @@
 
 > **Status:** Active
 > **Provenance:** Shane Hartley with Claude; invented in conversation 2026-11-30; extended 2026-12-02; restructured 2026-12-03 when the claims register moved to CLAIMS.md (D-010)
-> **Last reviewed:** 2026-12-15
+> **Last reviewed:** 2026-12-16
 > **Why this status:** Phase 1 complete and Phase 0 nearly so; Phase 2 has its main result (3.3352798 ≤ λ < 3.33914) and its remaining questions are hard; Phase 3 has its two hardest items proved; Phase 4 is next, starting with the prime bases (D-016); the short note of Phase 5 is written and refereed
 
 ## 1. What it is
@@ -177,11 +177,13 @@ The canonical list of failure modes is [ATTACK_VECTORS.md](ATTACK_VECTORS.md). T
 
 ## 5. Next three actions
 
-Updated 2026-12-15.
+Updated 2026-12-16.
 
-1. **The dearest totals in other bases.** Where the chain stops being the dearest (C-050), and whether max S(n)/n has a limit that can be found exactly for some b.
-2. **Other Phase 4 variations, or the rest of Phase 3.** To be chosen; ask first (D-016).
+1. **Lean trial.** Write Lemma 15.1 (a units carry pays for itself) and the lower bound it gives, Proposition 15(a), in the Lean proof assistant, for every base b ≥ 2. Lean checks every step, which partly answers AV-004: a reader then has only to check the definitions and statements. It does not show that a result is new. Afterwards decide, from the effort it took, whether to go on to the rest of Proposition 15, then perhaps Proposition 14 and λ ≤ 4 (Proposition 7). Left out for now: the computer-assisted bounds on λ, and the transcendence result (Proposition 13(e)), which rests on a published theorem.
+2. **The dearest totals in other bases.** Where the chain stops being the dearest (C-050), and whether max S(n)/n has a limit that can be found exactly for some b.
 3. **By hand, by the author.** Put `note/taxed.pdf` in front of a person for review (AV-004; all fifteen reviews so far are by Claude models); read Etherington on commutative non-associative arithmetic; compare OEIS A010062 and A233271 with the chain; submit the max, chain and size sequences to the OEIS (automated searches and submissions are blocked).
+
+After these: other Phase 4 variations, or the rest of Phase 3; ask first (D-016).
 
 Left open in Phase 2: narrowing λ, which needs a new kind of argument (THEOREMS.md Proposition 10, "What did not help"); a proof of C-045; holes near the top (C-027); the shapes of the dearest trees; the count of bracketings per value.
 
