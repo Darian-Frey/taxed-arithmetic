@@ -13,13 +13,14 @@ Taxed arithmetic: the operation a ⊕ b = a + b + (binary carries), and the sets
 - `taxed-rs/`: Rust core, byte-identical output to `taxed.py`, n = 1,000 in 0.2 s (F-016, D-013). Use it for anything beyond n = 300; `taxed.py` stays as the reference and for `show`.
 - `tools/check_window.py`, `primes_test.py`, `chain.py`, `complexity.py`, `lower_bound.py`: work. `tools/taxed.py exceptions` lists dearest-tree exceptions (F-008) but is slow on 30,000 rows; `tools/dearest.py` (F-027) does it in 3 s and lists every way of reaching each one. `data/exceptions.csv` holds the 374 exceptions to n = 100,000; the full results beyond 30,000 are not committed (regenerate: `taxed-rs 100000 --out DIR`, 8 min).
 - `tools/experiments/`: uncertified searches that did not improve a bound, kept so they are not repeated. Not part of any proof, not in `run_checks.py`.
+- `lean/`: Lean 4.37.0 proofs, no Mathlib; `Taxed/Defs.lean` holds the definitions. `tools/lean_check.py` builds and tests them (3 s). Lean is in `~/.elan/bin`, which is not on PATH.
 - `review/`: independent code from the reviewers, and `recompute.c` (F-028, by the author's Claude, sharing no code). Works. Do not couple it to `taxed.py`.
 - Not kept: the scripts behind C-016 (n = 88) and C-017 (associative spectrum). See IMP-002, IMP-005.
 - Licence: MIT for code, CC BY 4.0 for documents and data (D-011, accepted 2026-12-03).
 
 ## Active task
 
-ROADMAP Phase 4, prime bases (D-016, agreed 2026-12-15): first a tool for any base (F-007) that reproduces base 2 exactly, then p = 3, 5, 7, then the minimum and the unreachables as statements in p. Done 2026-12-15: the tool, and the patterns C-047 to C-049 (they hold in every base 3 to 40, prime or not; `tools/base_rules.py`), now proved by hand for every b ≥ 3 (Proposition 15, refereed 2026-12-15; `tools/base_proof.py`, `review/check_prop15.py`); in the note as Section 6, with Lemma 15.1 in Section 2 (added and refereed the same day, fifteenth review). Next: a Lean trial on Lemma 15.1 and Proposition 15(a) (ROADMAP §5), then the dearest totals in other bases. Phase 2 stays open; its record follows.
+ROADMAP Phase 4, prime bases (D-016, agreed 2026-12-15): first a tool for any base (F-007) that reproduces base 2 exactly, then p = 3, 5, 7, then the minimum and the unreachables as statements in p. Done 2026-12-15: the tool, and the patterns C-047 to C-049 (they hold in every base 3 to 40, prime or not; `tools/base_rules.py`), now proved by hand for every b ≥ 3 (Proposition 15, refereed 2026-12-15; `tools/base_proof.py`, `review/check_prop15.py`); in the note as Section 6, with Lemma 15.1 in Section 2 (added and refereed the same day, fifteenth review). Lean trial done 2026-12-16: Lemma 15.1, Proposition 15(a) for b ≥ 2 and Theorem 1 (`lean/`, F-031). Next: the rest of Proposition 15 in Lean (ROADMAP §5), then the dearest totals in other bases. Phase 2 stays open; its record follows.
 
 ### Previous task: Phase 2, the dearest totals
 
@@ -58,7 +59,7 @@ Open next: narrow 3.3352798 ≤ λ ≤ 384/115. Tried and failed to beat 384/115
 (cd taxed-rs && cargo build --release)
 taxed-rs/target/release/taxed-rs 30000 --witnesses-to 1000   # data/results.csv (n ≤ 30,000) and data/witnesses.csv (n ≤ 1,000), ~40 s; --brute for all-pairs
 python3 tools/run_checks.py       # all proof checkers and smoke tests in parallel, ~35 s; must print ALL PASS
-python3 tools/run_checks.py full  # adds review/compare.py 300, review/check_prop8.py, review/recompute_compare.py (needs gcc), chain.py 1e9; ~6 min
+python3 tools/run_checks.py full  # adds review/compare.py 300, review/check_prop8.py, review/recompute_compare.py (needs gcc), tools/lean_check.py (needs Lean), chain.py 1e9; ~6 min
 python3 tools/chain.py 1e9        # chain constants (a calculation; also in the full tier)
 python3 tools/complexity.py       # taxed complexity, needs data/witnesses.csv
 python3 tools/taxed.py show 9 17  # print a bracketing (Python core)

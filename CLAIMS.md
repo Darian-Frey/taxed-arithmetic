@@ -105,7 +105,7 @@ Notation is defined in SPEC.md. Unless an entry says otherwise, Authors is: Shan
 
 **Falsification conditions.** (a) An n and a bracketing of n ones with value below 2n − 1; (b) an n other than 3 or 7 with 2n − 1 not in S(n); (c) an error in the proof of Theorem 1 or Theorem 2.
 
-**Current evidence.** Proved. Lower bound holds by brute force for n ≤ 300 (author) and n ≤ 230 (reviewer). The statement was first made for n ≥ 4 without exceptions; corrected twice.
+**Current evidence.** Proved; the lower bound (Theorem 1) is also machine-checked in Lean (2026-12-16, F-031). Lower bound holds by brute force for n ≤ 300 (author) and n ≤ 230 (reviewer). The statement was first made for n ≥ 4 without exceptions; corrected twice.
 
 **Reversal conditions.** Refuted if any falsification condition fires.
 
@@ -455,7 +455,7 @@ Notation is defined in SPEC.md. Unless an entry says otherwise, Authors is: Shan
 
 **Falsification conditions.** A base b ≥ 3 and an n where the minimum is anything else.
 
-**Current evidence.** Found 2026-12-15 from bases 3, 5, 7, 8, 10, 12 and 27 (n ≤ 2,000), then tested unchanged on bases not used to find it, 4, 6, 9, 11, 13, 17 and 25 (n ≤ 3,000), and then on every base from 3 to 40 (n ≤ b² + 2,000; n ≤ 20,000 for 3, 5, 7 and 11). No failure. Then proved by hand for every b ≥ 3, the same day (THEOREMS.md Proposition 15(a), (b)), refereed the same day (fourteenth review).
+**Current evidence.** Found 2026-12-15 from bases 3, 5, 7, 8, 10, 12 and 27 (n ≤ 2,000), then tested unchanged on bases not used to find it, 4, 6, 9, 11, 13, 17 and 25 (n ≤ 3,000), and then on every base from 3 to 40 (n ≤ b² + 2,000; n ≤ 20,000 for 3, 5, 7 and 11). No failure. Then proved by hand for every b ≥ 3, the same day (THEOREMS.md Proposition 15(a), (b)), refereed the same day (fourteenth review). Part (a), the lower bound, is also machine-checked in Lean (2026-12-16, F-031); that it is reached, and the exceptions, are not.
 
 **Reversal conditions.** Refuted if the falsification condition fires.
 

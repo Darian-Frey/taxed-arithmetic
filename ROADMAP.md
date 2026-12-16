@@ -179,7 +179,7 @@ The canonical list of failure modes is [ATTACK_VECTORS.md](ATTACK_VECTORS.md). T
 
 Updated 2026-12-16.
 
-1. **Lean trial.** Write Lemma 15.1 (a units carry pays for itself) and the lower bound it gives, Proposition 15(a), in the Lean proof assistant, for every base b ≥ 2. Lean checks every step, which partly answers AV-004: a reader then has only to check the definitions and statements. It does not show that a result is new. Afterwards decide, from the effort it took, whether to go on to the rest of Proposition 15, then perhaps Proposition 14 and λ ≤ 4 (Proposition 7). Left out for now: the computer-assisted bounds on λ, and the transcendence result (Proposition 13(e)), which rests on a published theorem.
+1. **More proofs in Lean.** The trial is done (F-031): the lower bound was quick to write and needed no outside library. Next the rest of Proposition 15, which is harder, since (b) and (d) build totals digit by digit; then perhaps Proposition 14 and λ ≤ 4 (Proposition 7). Left out for now: the computer-assisted bounds on λ, and the transcendence result (Proposition 13(e)), which rests on a published theorem.
 2. **The dearest totals in other bases.** Where the chain stops being the dearest (C-050), and whether max S(n)/n has a limit that can be found exactly for some b.
 3. **By hand, by the author.** Put `note/taxed.pdf` in front of a person for review (AV-004; all fifteen reviews so far are by Claude models); read Etherington on commutative non-associative arithmetic; compare OEIS A010062 and A233271 with the chain; submit the max, chain and size sequences to the OEIS (automated searches and submissions are blocked).
 
@@ -189,6 +189,7 @@ Left open in Phase 2: narrowing λ, which needs a new kind of argument (THEOREMS
 
 Finished actions, newest first:
 
+- 2026-12-16: Lean trial: Lemma 15.1, Proposition 15(a) and Theorem 1 machine-checked (F-031).
 - 2026-12-15: Proposition 15 added to the note as Section 6 and refereed (fifteenth review).
 - 2026-12-15: the minimum, the unreachables and the first split proved for every base b ≥ 3 (Proposition 15; fourteenth review).
 - 2026-12-15: a tool for any base (F-007), and rules for the minimum, the unreachables and the first split that hold in every base from 3 to 40 (C-047 to C-049, F-029).

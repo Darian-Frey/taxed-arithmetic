@@ -1,0 +1,5 @@
+name = "taxed"
+defaultTargets = ["Taxed"]
+
+[[lean_lib]]
+name = "Taxed"

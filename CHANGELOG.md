@@ -5,6 +5,7 @@ Format follows [Keep a Changelog](https://keepachangelog.com). No versions relea
 ## [Unreleased]
 
 ### Added
+- 2026-12-16: F-031 `lean/`: Lemma 15.1, Proposition 15(a) (every base b ≥ 2) and Theorem 1 proved in the Lean proof assistant; `tools/lean_check.py`, in the full tier of `run_checks.py`.
 - 2026-12-15: fifteenth adversarial review, of Section 6 of the note and the new proof in Section 2 (Claude Sonnet): correct; four steps lost in shortening restored, and five wording fixes.
 - 2026-12-15: Proposition 15 added to the note as Section 6, "Every other base" (not yet refereed in that form); Lemma 15.1 now proves the note's first theorem, in every base. New open problem on the dearest totals in other bases. 16 pages.
 - 2026-12-15: fourteenth adversarial review, of Proposition 15 (Claude Sonnet; `review/check_prop15.py`, in `run_checks.py`): correct; minor and cosmetic remarks only. C-010 made precise.

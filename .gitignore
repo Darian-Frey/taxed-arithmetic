@@ -7,3 +7,4 @@ data/potential_k*.json
 note/*.aux
 note/*.log
 note/*.out
+lean/.lake/

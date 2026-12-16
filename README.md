@@ -1,7 +1,7 @@
 > **Status:** Active
 > **Provenance:** Shane Hartley (direction, review, repository); Claude (definitions, proofs, code and documents, from 2026-11-30); Claude subagent (adversarial review of THEOREMS.md, 2026-12-02)
-> **Last reviewed:** 2026-12-15
-> **Why this status:** Definition fixed, main theorems proved and refereed by AI reviewers only, every S(n) computed to n = 100,000 by two programs. Phase 2 (the dearest totals) has its main result; Phase 4 (other bases) is next.
+> **Last reviewed:** 2026-12-16
+> **Why this status:** Definition fixed, main theorems proved and refereed by AI reviewers only (the lower bound on totals also checked in Lean), every S(n) computed to n = 100,000 by two programs. Phase 2 (the dearest totals) has its main result; Phase 4 (other bases) is next.
 
 # Taxed Arithmetic
 
@@ -31,7 +31,7 @@ Build the fast core once (see below), then from the repository root:
 ```bash
 taxed-rs/target/release/taxed-rs 30000 --witnesses-to 1000   # data/results.csv to n = 30,000 and
                                                              # data/witnesses.csv to n = 1,000, in about 40 s
-python3 tools/run_checks.py         # run every proof checker in parallel, about 35 s (add "full" for all, ~6 min, needs gcc)
+python3 tools/run_checks.py         # run every proof checker in parallel, about 35 s (add "full" for all, ~6 min, needs gcc and Lean)
 python3 tools/taxed.py show 9 17    # print a bracketing of 9 ones that totals 17
 python3 tools/check_window.py       # machine-check the induction in THEOREMS.md
 python3 tools/lower_bound.py        # rebuild and check the certificate behind Corollary 6
@@ -77,6 +77,7 @@ tools/             Python scripts
   complexity.py      taxed complexity: fewest 1s for each m
   primes_test.py     chain and pair tests against the primes
 taxed-rs/          fast core in Rust: same output as tools/taxed.py, two algorithms; also cutgen, the case checker for potential_cut.py
+lean/              machine-checked proofs of the lower bound, in the Lean proof assistant; see lean/README.md
 review/            independent code written by the reviewer; shares nothing with the other code
 data/
   results.csv        n, size, min, max, chain, holes for n <= 30000
@@ -103,7 +104,7 @@ data/
 
 ## License
 
-- Code (`tools/`, `review/`, `taxed-rs/`): MIT, see [LICENSE](LICENSE).
+- Code (`tools/`, `review/`, `taxed-rs/`, `lean/`): MIT, see [LICENSE](LICENSE).
 - Documents (`*.md`) and data (`data/`): CC BY 4.0, see [LICENSE-DOCS.md](LICENSE-DOCS.md).
 
 See D-011 in [DECISIONS.md](DECISIONS.md).
