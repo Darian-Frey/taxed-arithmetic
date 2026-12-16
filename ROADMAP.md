@@ -37,7 +37,7 @@ In brief, as of 2026-12-16 (54 claims: 34 Supported, 10 Proposed, 10 Refuted):
 | 1 First theorems | Complete | — |
 | 2 The hard sequence | Main result done | Narrowing λ, C-027, C-045, tree shapes, bracketings per value |
 | 3 Structure | Hardest items done | Other number sets, more prime tests, π, size of the non-associativity, compounding, other generators |
-| 4 Variations | Started | Proposition 16 in the note, the dearest totals in base 3, then the other variations |
+| 4 Variations | Started | The dearest totals in base 3, then the other variations |
 | 5 Uses and write-up | Note done | A human reader, OEIS submissions, calculator, hardware and floating-point comparisons |
 
 ## 3. Phases
@@ -181,7 +181,7 @@ The canonical list of failure modes is [ATTACK_VECTORS.md](ATTACK_VECTORS.md). T
 Updated 2026-12-16.
 
 1. **More proofs in Lean, if wanted.** All of Proposition 15 is done (F-031). Candidates: Theorem 2 with Corollaries 3 and 4, the base 2 counterpart, whose base cases are computed; Proposition 14; λ ≤ 4 (Proposition 7). Left out for now: the computer-assisted bounds on λ, and the transcendence result (Proposition 13(e)), which rests on a published theorem.
-2. **Add Proposition 16 to the note.** After that, base 3: is the limit below 2 (C-053)? A potential of the kind used for λ ≤ 64/19 may settle it.
+2. **Review Section 6.1 of the note** (Proposition 16). After that, base 3: is the limit below 2 (C-053)? A potential of the kind used for λ ≤ 64/19 may settle it.
 3. **By hand, by the author.** Put `note/taxed.pdf` in front of a person for review (AV-004; all sixteen reviews so far are by Claude models); read Etherington on commutative non-associative arithmetic; compare OEIS A010062 and A233271 with the chain; submit the max, chain and size sequences to the OEIS (automated searches and submissions are blocked).
 
 After these: other Phase 4 variations, or the rest of Phase 3; ask first (D-016).
