@@ -69,6 +69,13 @@ The author and any AI partner working on the project; later, anyone who wants to
 **Status:** Complete (2026-12-16)
 **Notes:** C-004, C-047, C-048, C-049, AV-004. Lean 4.37.0, no Mathlib. In the full tier of `run_checks.py`, because it needs Lean.
 
+### F-032 Check of Proposition 16
+**Priority:** Should
+**Acceptance:**
+- `python3 tools/base_dearest.py` checks the cap on totals in bases 3 to 7, the lossless pairs of Lemma 16.2 in bases 4 to 12, and the 40 lossless numbers of base 3, in about 15 s
+**Status:** Complete (2026-12-16)
+**Notes:** C-051 to C-054. In the quick tier of `run_checks.py`. Only the base 3 count is needed by a statement; the rest guards against slips.
+
 ### F-008 Dearest-tree exception check
 **Priority:** Should
 **Acceptance:**

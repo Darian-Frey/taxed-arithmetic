@@ -3,7 +3,7 @@
 > **Status:** Active
 > **Provenance:** Proofs written 2026-12-02; constructions machine-checked by `check_window.py`; revised the same day after an adversarial review
 > **Last reviewed:** 2026-12-16
-> **Why this status:** Two theorems, nine propositions and four corollaries proved (Propositions 8, 10 and 11 and Corollary 9 computer-assisted; Proposition 12 by hand, refereed 2026-12-12, and in substance known: Huang and Lehtonen 2023; Proposition 13 by hand, part (e) using a published theorem, refereed 2026-12-15; Proposition 14 by hand, refereed 2026-12-15; Proposition 15, for every base b ≥ 3, by hand, refereed 2026-12-15), with the base cases 9 ≤ n ≤ 64 and the sets S(1) to S(8) by computation; Theorems 1–2 and Corollaries 3–4 reviewed adversarially on 2026-12-02, Proposition 5 and Corollary 6, Proposition 7, and Proposition 8, and Corollary 9, on 2026-12-03, and Proposition 10, on 2026-12-03, and Proposition 11 on 2026-12-12; Theorem 1 and all of Proposition 15 also checked by the Lean proof assistant, 2026-12-16; no outside review
+> **Why this status:** Two theorems, ten propositions and four corollaries proved (Propositions 8, 10 and 11 and Corollary 9 computer-assisted; Proposition 12 by hand, refereed 2026-12-12, and in substance known: Huang and Lehtonen 2023; Proposition 13 by hand, part (e) using a published theorem, refereed 2026-12-15; Proposition 14 by hand, refereed 2026-12-15; Proposition 15, for every base b ≥ 3, by hand, refereed 2026-12-15; Proposition 16, the dearest totals in every base b ≥ 3, by hand, 2026-12-16, not yet refereed), with the base cases 9 ≤ n ≤ 64 and the sets S(1) to S(8) by computation; Theorems 1–2 and Corollaries 3–4 reviewed adversarially on 2026-12-02, Proposition 5 and Corollary 6, Proposition 7, and Proposition 8, and Corollary 9, on 2026-12-03, and Proposition 10, on 2026-12-03, and Proposition 11 on 2026-12-12; Theorem 1 and all of Proposition 15 also checked by the Lean proof assistant, 2026-12-16; no outside review
 
 ## Definitions
 
@@ -468,6 +468,71 @@ For H ≥ 2 use strong induction on H, over all L not divisible by b. For each H
 **Remark (why base 2 is different).** The proof uses b ≥ 3 in four places: b − 2 is a non-zero digit (Lemma 15.2 and (d)); (b − 1)b^(e−3) ≥ 2 when e = 3 (Lemma 15.2, the number a); 1 and b − 1 are different digits (d); and s′ = 1 ≤ b − 2 (c). In base 2, part (a) still holds, but 10 and 12 are unreachable as well, and n = 7 is an extra exception to the minimum (Corollaries 3 and 4).
 
 In plain terms, in base 10: up to 98 ones, every bracketing gives the same total, and the totals run 1, 2, …, 9, 11, 12, …, skipping every multiple of 10. A sum that would land on a multiple of 10 has a carry out of the units, and the tax pushes it one further. The lemma says this is the best possible: each carry out of the units adds 1 to the total and skips one multiple of 10, and the two cancel exactly. The only trouble is at 100, where a carry runs through two columns and pushes the total two further, so 100 and 101 are both jumped over. Above 101 every number can be reached by some bracketing, multiples of 10 included, though finding one takes most of the work in the proof. Whether the base is prime makes no difference.
+
+## Proposition 16 (C-051, C-052, the dearest totals in any base b ≥ 3)
+
+Notation as in Proposition 15, with M_b(n) = max S(n) in base b, and s(v) the sum of the base-b digits of v. Write L(v) = ⌊v/b⌋ + ⌊v/b²⌋ + …, and ψ(v) = v − L(v). As in Proposition 5, M_b(i + k) ≥ M_b(i) + M_b(k), so M_b(n)/n tends to a limit λ_b, which is also its supremum.
+
+(a) For every b ≥ 2, every v in S(n) has ψ(v) ≤ n. For b ≥ 3 this says v ≤ ((b − 1)n − s(v))/(b − 2). So M_b(n) < (b − 1)n/(b − 2) and λ_b ≤ (b − 1)/(b − 2).
+
+(b) For every b ≥ 4, λ_b = (b − 1)/(b − 2) exactly. The bound in (a) is reached for infinitely many n: whenever n = ψ(b^m − 1), m ≥ 1, the number b^m − 1 is in S(n).
+
+(c) For every b ≥ 2 the chain is not always the dearest bracketing: some n has M_b(n) > chain(n).
+
+**Two facts.** Counting carries in base b as in F3, each carry replaces b units of one column by 1 of the next, so (number of carries in x + y) = (s(x) + s(y) − s(x + y))/(b − 1). Writing v by its digits gives L(v) = (v − s(v))/(b − 1) (Legendre). So L(x + y) = L(x) + L(y) + (number of carries in x + y), and ψ(v) = ((b − 2)v + s(v))/(b − 1).
+
+**Lemma 16.1 (waste).** Let a, c ≥ 1 with tax t. Then ψ(a ⊕ c) = ψ(a) + ψ(c) − w, where w = L(t) + (number of carries when t is added to a + c) ≥ 0. Call w the *waste*. It is 0 exactly when t < b and the last digit of a + c plus t is less than b.
+
+*Proof.* L(a ⊕ c) = L(a + c) + L(t) + (carries in (a + c) + t) = L(a) + L(c) + t + w. Subtract from a ⊕ c = a + c + t. And L(t) = 0 exactly when t < b. ∎
+
+**Proof of (a).** ψ(1) = 1, so by the lemma and induction ψ(v) ≤ n for v in S(n). For b ≥ 3 put in the formula for ψ, and s(v) ≥ 1. ∎
+
+Call v *lossless* if it is in S(ψ(v)). So 1 is lossless, and if a and c are lossless and a ⊕ c has no waste, a ⊕ c is lossless.
+
+**The numbers used in (b).** Let b ≥ 4. For j ≥ 1 define the *landing* ℓ(j): ℓ(j) = j for j < b, and for j ≥ b, ℓ(j) is the number with the j − b + 3 digits 1 2 … 2 3 3 (so 133, 1233, 12233, …). For j ≥ b:
+
+- (L1) ℓ(j) has at most j − 1 digits, because b ≥ 4, and its first digit is 1.
+- (L2) its last two digits are 33, and 33 in base b is 3b + 3, with b ≤ 3b + 3 < b².
+
+For a positive multiple M of b let ν(M) be the number of zeros at the end of M. Call M a *base point* of x if M ≤ x < M + b^ν(M). Call x ≥ 1 *good* if x − M ≥ ℓ(ν(M)) for every base point M of x. In words: just above a multiple of b^j there is a gap, of length ℓ(j), with no good numbers. Taking M to be x with its last digit replaced by 0 shows that a good number never ends in 0.
+
+- (G) A number with no digit 0 is good. Its base points are found by replacing its last i digits by zeros, with ν(M) = i, and what is removed has i non-zero digits. That is at least 1 for i = 1, at least b + 1 > i for 2 ≤ i < b, and more than ℓ(i) for i ≥ b by (L1).
+
+**Lemma 16.2.** For b ≥ 4 every good number is lossless.
+
+*Proof.* Strong induction on x. The numbers 1, …, b − 1 are sums of ones with no carry. Let x > b be good. In each case we give good a, c < x with a ⊕ c = x and no waste. Note first that if K and M are both multiples of b^i, K < M and K + b^i > M − 1, then K = M − b^i.
+
+*Case A: x = M + ℓ(j) for some base point M with j = ν(M) ≥ 2.* Choose such an M with j as large as possible. If K < M is a base point of x with i = ν(K) > j, then x − K > ℓ(i), because equality would contradict the choice of j. (*)
+
+*A1: j < b.* Take a = M − 1, c = 1. The last j digits of a are b − 1 and the next is not, so there are j carries, and x = M + j with no waste. Is M − 1 good? Let K be a base point of M − 1, and i = ν(K).
+
+- If i ≤ j, then K = M − b^i, and M − 1 − K = b^i − 1 ≥ i = ℓ(i).
+- If i > j, then M < K + b^i (both are multiples of b^j, and M = K + b^i would make M a multiple of b^i), so x < K + b^i too, K is a base point of x, and M − K + j > ℓ(i) by (*). If i < b, then M − K − 1 ≥ b² − 1 ≥ i. If i ≥ b, write ℓ(i) = Qb² + 3b + 3. Since M − K is a multiple of b² and j < 3b + 3, M − K > Qb², so M − K − 1 ≥ Qb² + b² − 1 ≥ ℓ(i).
+
+*A2: j ≥ b.* Take a = (M − b^(j−1)) + a′ and c = b^(j−1) + c′, where a′ and c′ have j − b + 2 digits:
+
+    a′ = 3 1 … 1 2,   c′ = (b − 1) 1 … 1 (b − 2)     (for j = b: 32 and (b − 1)(b − 2)).
+
+The carries in a + c: the units hold b and carry. If j > b, the next column holds 1 + 1 + 1 = 3 and the other middle columns 2, and the first column of a′ and c′ holds b + 2 and carries, leaving 2 and putting 1 in the next column. If j = b, that first column holds b + 2 and the carry, leaves 3, and again puts 1 in the next column. That next column is column j − b + 2 ≤ j − 2, as b ≥ 4, so it holds only this 1 and nothing carries there. Column j − 1 holds (b − 1) + 1 and carries. Column j holds the last non-zero digit d of M, as (d − 1) + 1, and does not carry. So t = 3, and a + c = M + (1 2 … 2 3 0). Adding 3 gives M + ℓ(j) = x with no carry. No waste.
+
+*c is good.* A base point K > b^(j−1) comes from replacing the last digits of c′, which has no digit 0, so (G) applies. For K = b^(j−1), c′ ≥ ℓ(j − 1): if j = b, c′ has two digits and is more than b − 1; if j > b, c′ and ℓ(j − 1) have the same number of digits and the first digits are b − 1 and 1. A multiple K < b^(j−1) has K + b^ν(K) ≤ b^(j−1) and is not a base point.
+
+*a is good.* For K ≥ M − b^(j−1) the argument is the same, with a′, whose first digit is 3. Let K < M − b^(j−1) be a base point of a, and i = ν(K). If i ≤ j − 1, then K + b^i ≤ M − b^(j−1), so K is not a base point. So i ≥ j, and M − K is a positive multiple of b^j. If i = j, then a − K > b^j − b^(j−1) > ℓ(j) by (L1). If i > j, then as in A1 K is a base point of x, and M − K + ℓ(j) > ℓ(i) by (*). Write ℓ(i) = Qb^j + ρ with 0 ≤ ρ < b^j. The digit of ρ in column j − 1 ≥ 3 is 0, 1 or 2, so ρ < 3b^(j−1) ≤ (b − 1)b^(j−1). Also ρ > ℓ(j): if ℓ(i) has at most j digits, then Q = 0 and ρ = ℓ(i) > ℓ(j); otherwise ρ is the last j digits of ℓ(i), all of them 2 or 3, and ℓ(j) has fewer digits by (L1). So M − K > Qb^j, hence M − K ≥ (Q + 1)b^j, and a − K > (Q + 1)b^j − b^(j−1) = Qb^j + (b − 1)b^(j−1) > ℓ(i).
+
+*Case B: no such base point.* So x − K > ℓ(i) for every base point K of x with i = ν(K) ≥ 2.
+
+- *Last digit at least 2.* Take a = x − 1, c = 1: no carry, no tax. Base points of x − 1 are base points of x, and x − 1 − K ≥ ℓ(i) if i ≥ 2. If i = 1, then x − 1 − K is the last digit of x − 1, which is at least 1.
+- *Last digit 1.* Then x − 1 is a base point with x − (x − 1) = 1, so ℓ(ν(x − 1)) = 1 and ν(x − 1) = 1: the second digit of x is not 0. Take a = x − 2, c = 1. The last digit of x − 2 is b − 1, so the units carry, and the next column does not since x − 1 is not a multiple of b². So t = 1, x = (x − 1) + 1, and there is no waste. Let K be a base point of x − 2, i = ν(K). If i = 1, x − 2 − K = b − 1 ≥ 1. If i ≥ 2, K is a base point of x, because neither x − 1 nor x is a multiple of b². So x − K ≥ ℓ(i) + 1, and we need x − K ≠ ℓ(i) + 1. The last digit of x − K is 1. If i ≥ b, the last digit of ℓ(i) is 3, not 0. If i < b, ℓ(i) = i is not a multiple of b. ∎
+
+**Proof of (b).** All digits of v = b^m − 1 are b − 1, so v is good by (G), and lossless: v is in S(n) with n = ψ(v) = ((b − 2)v + s(v))/(b − 1), where s(v) = m(b − 1). So M_b(n)/n ≥ v/n = (b − 1)v/((b − 2)v + m(b − 1)), which tends to (b − 1)/(b − 2) as m grows. With (a), λ_b = (b − 1)/(b − 2). ∎
+
+**Proof of (c).** In base 2, M(4) = 8 and chain(4) = 7. In base 3, M(19) = 33 and chain(19) = 32 (computed; see below). Let b ≥ 4. The chain goes from x to x + 1 + τ, where τ is the number of digits b − 1 at the end of x. Let M be a positive multiple of b^b. The chain passes M only from M − 1: if x < M − 1 and τ = 0, it goes to x + 1 < M; if τ ≥ 1, then x + 1 and M are both multiples of b^τ, so x + 1 + τ < x + 1 + b^τ ≤ M. From M − 1 the tax is τ ≥ b, and the waste is at least L(τ) ≥ 1. So the bracketing chain(n) has waste at least ⌊chain(n)/b^b⌋ > chain(n)/b^b − 1 ≥ n/b^b − 1 in all, and ψ(chain(n)) < n(1 − b^(−b)) + 1. Hence chain(n)/n is at most (b − 1)/(b − 2) · (1 − b^(−b)) + O(1/n), and for large n it is below λ_b by a fixed amount, while M_b(n)/n tends to λ_b. ∎
+
+**Base 3 is different.** In base 3 exactly 40 numbers are lossless, and the largest is 134 (computed). The search covers every number up to 1,000, and that is enough: if v is lossless then v = a ⊕ c with a, c lossless and tax at most 2, so the next one after 134 would be at most 134 + 134 + 2 = 270. So the proof of (b) has no counterpart, and only λ_3 ≤ 2 is proved. M_3(20,000) = 39,467 gives λ_3 ≥ 1.97335 (computed). Whether λ_3 < 2 is open (C-053).
+
+**Computed parts (AV-003).** (a) and (b), and (c) for b ≥ 4, are proved by hand; (c) for b = 3 uses one computed value, and the remarks on base 3 are computed. `tools/base_dearest.py` checks Lemma 16.1 on random numbers, (a) on S(n) in bases 3 to 7, the pairs of Lemma 16.2 for about 149,000 good numbers in bases 4 to 12, some with over 100 digits, and the base 3 count.
+
+In plain terms: every carry costs 1, but the tax itself adds to the total, and in base b each unit of tax can feed later carries. Add up what one 1 can ever give: 1, then 1/(b − 1) of a carry from it, then the same share of that tax, and so on. The sum is (b − 1)/(b − 2): 9/8 in base 10, so a million ones total at most 1,125,000. In base 2 the shares do not shrink and this argument gives no bound, which is why λ is so much harder there. Nothing is lost as long as each tax is a single digit and is added without a new carry. The chain manages this until it meets a multiple of b^b, where the tax first reaches b. From base 4 up there is always a detour round such points. In base 3 there is no room for one.
 
 ## The sets S(1) to S(8)
 

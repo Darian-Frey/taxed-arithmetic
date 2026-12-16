@@ -442,7 +442,59 @@ Notation is defined in SPEC.md. Unless an entry says otherwise, Authors is: Shan
 
 **Falsification conditions.** A base with wider spread than base 2 at comparable n, or base 10 showing spread at larger n (which would not refute the comparison but would change its reading).
 
-**Current evidence.** Runs to n = 2,000 in bases 2 to 13 (2026-12-15, F-007). The number of totals divided by n, at n = 2,000, falls steadily: 1.328, 0.470, 0.164, 0.083 and 0.050 in bases 2 to 6, and 0.014 in base 10. Base 10 does have a spread, from n = 99 on (C-049); the first run, to n = 30 on 2026-11-30, was too short to show it.
+**Current evidence.** Runs to n = 2,000 in bases 2 to 13 (2026-12-15, F-007). The number of totals divided by n, at n = 2,000, falls steadily: 1.328, 0.470, 0.164, 0.083 and 0.050 in bases 2 to 6, and 0.014 in base 10. Base 10 does have a spread, from n = 99 on (C-049); the first run, to n = 30 on 2026-11-30, was too short to show it. Since 2026-12-16 the figures for b ≥ 3 are explained: by Propositions 15 and 16 all totals lie between n + (n − 1)/(b − 1) − 1 and (b − 1)n/(b − 2), so at most about n/((b − 1)(b − 2)) values are possible, that is 0.5, 0.167, 0.084 and 0.05 times n in bases 3 to 6. What is missing for a proof is a lower bound on the number of totals in base 2.
+
+**Reversal conditions.** Refuted if the falsification condition fires.
+
+### C-051 The dearest ratio in every base from 4 up
+**Status:** Supported
+**Domain:** Mathematical
+**Related:** THEOREMS.md Proposition 16, C-010, C-031, C-052, C-053, AV-004, F-032
+
+**Statement.** In base b ≥ 3 every total of n ones is less than (b − 1)n/(b − 2). For b ≥ 4 this is the best possible: max S(n)/n tends to exactly (b − 1)/(b − 2).
+
+**Falsification conditions.** A base b ≥ 3 and a total at or above the bound; an error in the proof.
+
+**Current evidence.** Proved by hand 2026-12-16 (THEOREMS.md Proposition 16(a), (b)); not yet refereed. The constructions are checked by `tools/base_dearest.py` in bases 4 to 12.
+
+**Reversal conditions.** Refuted if a falsification condition fires.
+
+### C-052 In no base is the chain always the dearest
+**Status:** Supported
+**Domain:** Mathematical
+**Related:** THEOREMS.md Proposition 16, C-009, C-050, C-051, C-054
+
+**Statement.** In every base b ≥ 2 there is an n with max S(n) > chain(n).
+
+**Falsification conditions.** A base in which the chain is the dearest for every n; an error in the proof.
+
+**Current evidence.** Proved 2026-12-16 (THEOREMS.md Proposition 16(c)): by hand for b ≥ 4, and by the computed examples n = 4 and n = 19 in bases 2 and 3. Not yet refereed.
+
+**Reversal conditions.** Refuted if a falsification condition fires.
+
+### C-053 In base 3 the dearest ratio is below 2
+**Status:** Proposed
+**Domain:** Mathematical
+**Related:** THEOREMS.md Proposition 16, C-051
+
+**Statement.** In base 3 the limit of max S(n)/n is strictly less than 2, the value the formula of C-051 would give.
+
+**Falsification conditions.** Totals in base 3 with v/n tending to 2.
+
+**Current evidence.** Computed to n = 20,000 (2026-12-16). The waste of the dearest total is between 1.2% and 1.4% of n at n = 1,000, 3,000, 5,000, 10,000, 15,000 and 20,000, which would put the limit near 1.974. At n = 20,000 the ratio is 1.97335. Only 40 numbers in base 3 are totals with no waste, the largest 134 (exhaustive computation). That does not prove the claim: the waste could still be a vanishing share of n.
+
+**Reversal conditions.** Refuted if the falsification condition fires; Supported if a bound below 2 is proved.
+
+### C-054 The chain first fails just after b^b
+**Status:** Proposed
+**Domain:** Mathematical
+**Related:** THEOREMS.md Proposition 16, C-050, C-052, AV-001
+
+**Statement.** In base b the chain is the dearest bracketing until it has passed b^b, and first fails at most b ones later: if N is the number of ones at which the chain stands at b^b − 1, the first n with max S(n) > chain(n) satisfies N < n ≤ N + b.
+
+**Falsification conditions.** A base in which the first failure is outside this range.
+
+**Current evidence.** First failures at n = 4, 19, 177, 2,352 and 37,334 in bases 2 to 6, where N = 2, 16, 174, 2,348 and 37,330. The base 6 value was found after the rule was suggested by the others: the prediction was 37,335 and the first failure 37,334 (exhaustive run to n = 37,500, 2026-12-16). In base 7 it would be near n = 686,000. Five bases are little evidence (AV-001).
 
 **Reversal conditions.** Refuted if the falsification condition fires.
 
@@ -568,7 +620,7 @@ Notation is defined in SPEC.md. Unless an entry says otherwise, Authors is: Shan
 
 **Current evidence.** True for n ≤ 2,000 in bases 5, 7, 8, 10, 12 and 27, the first data seen.
 
-**Refutation.** The same day, by a longer run: in base 5 it fails first at n = 2,352. The first failure moves out quickly with the base: n = 4, 19, 177 and 2,352 in bases 2, 3, 4 and 5 (confirmed by the fifteenth review's own code). None was found in base 7 or 11 up to n = 20,000, nor in the other bases from 6 to 40 in shorter runs, which after base 5 says little. Whether it fails in every base is open.
+**Refutation.** The same day, by a longer run: in base 5 it fails first at n = 2,352. The first failure moves out quickly with the base: n = 4, 19, 177 and 2,352 in bases 2, 3, 4 and 5 (confirmed by the fifteenth review's own code). None was found in base 7 or 11 up to n = 20,000, nor in the other bases from 6 to 40 in shorter runs, which after base 5 says little. Whether it fails in every base was open until 2026-12-16: it does (C-052).
 
 ### C-046 Two values of each S(n) determine the dearest totals
 **Status:** Refuted (2026-12-15)
