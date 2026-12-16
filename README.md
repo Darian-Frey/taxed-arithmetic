@@ -1,7 +1,7 @@
 > **Status:** Active
 > **Provenance:** Shane Hartley (direction, review, repository); Claude (definitions, proofs, code and documents, from 2026-11-30); Claude subagent (adversarial review of THEOREMS.md, 2026-12-02)
 > **Last reviewed:** 2026-12-16
-> **Why this status:** Definition fixed, main theorems proved and refereed by AI reviewers only (the lower bound on totals also checked in Lean), every S(n) computed to n = 100,000 by two programs. Phase 2 (the dearest totals) has its main result; Phase 4 (other bases) is next.
+> **Why this status:** Definition fixed, main theorems proved and refereed by AI reviewers only (Theorem 1 and Proposition 15 also checked in Lean), every S(n) computed to n = 100,000 by two programs. Phase 2 (the dearest totals) has its main result; Phase 4 (other bases) is next.
 
 # Taxed Arithmetic
 
@@ -77,7 +77,7 @@ tools/             Python scripts
   complexity.py      taxed complexity: fewest 1s for each m
   primes_test.py     chain and pair tests against the primes
 taxed-rs/          fast core in Rust: same output as tools/taxed.py, two algorithms; also cutgen, the case checker for potential_cut.py
-lean/              machine-checked proofs of the lower bound, in the Lean proof assistant; see lean/README.md
+lean/              machine-checked proofs of Theorem 1 and Proposition 15, in the Lean proof assistant; see lean/README.md
 review/            independent code written by the reviewer; shares nothing with the other code
 data/
   results.csv        n, size, min, max, chain, holes for n <= 30000

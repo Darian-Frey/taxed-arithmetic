@@ -3,7 +3,7 @@
 > **Status:** Active
 > **Provenance:** Proofs written 2026-12-02; constructions machine-checked by `check_window.py`; revised the same day after an adversarial review
 > **Last reviewed:** 2026-12-16
-> **Why this status:** Two theorems, nine propositions and four corollaries proved (Propositions 8, 10 and 11 and Corollary 9 computer-assisted; Proposition 12 by hand, refereed 2026-12-12, and in substance known: Huang and Lehtonen 2023; Proposition 13 by hand, part (e) using a published theorem, refereed 2026-12-15; Proposition 14 by hand, refereed 2026-12-15; Proposition 15, for every base b ≥ 3, by hand, refereed 2026-12-15), with the base cases 9 ≤ n ≤ 64 and the sets S(1) to S(8) by computation; Theorems 1–2 and Corollaries 3–4 reviewed adversarially on 2026-12-02, Proposition 5 and Corollary 6, Proposition 7, and Proposition 8, and Corollary 9, on 2026-12-03, and Proposition 10, on 2026-12-03, and Proposition 11 on 2026-12-12; Theorem 1, Lemma 15.1 and Proposition 15(a) also checked by the Lean proof assistant, 2026-12-16; no outside review
+> **Why this status:** Two theorems, nine propositions and four corollaries proved (Propositions 8, 10 and 11 and Corollary 9 computer-assisted; Proposition 12 by hand, refereed 2026-12-12, and in substance known: Huang and Lehtonen 2023; Proposition 13 by hand, part (e) using a published theorem, refereed 2026-12-15; Proposition 14 by hand, refereed 2026-12-15; Proposition 15, for every base b ≥ 3, by hand, refereed 2026-12-15), with the base cases 9 ≤ n ≤ 64 and the sets S(1) to S(8) by computation; Theorems 1–2 and Corollaries 3–4 reviewed adversarially on 2026-12-02, Proposition 5 and Corollary 6, Proposition 7, and Proposition 8, and Corollary 9, on 2026-12-03, and Proposition 10, on 2026-12-03, and Proposition 11 on 2026-12-12; Theorem 1 and all of Proposition 15 also checked by the Lean proof assistant, 2026-12-16; no outside review
 
 ## Definitions
 
@@ -405,7 +405,7 @@ Now let b ≥ 3.
 
 **Proof of (a).** φ(1) = 1. By Lemma 15.1 and induction, every v in S(n) has φ(v) ≥ n, so v ≥ g(n). ∎ (For b = 2, g(n) = 2n − 1, and this is another proof of Theorem 1.)
 
-**Checked in Lean (2026-12-16).** Lemma 15.1 in its first form, part (a) and Theorem 1 (by this route) are also proved in the Lean proof assistant, for every b ≥ 2 (`lean/Taxed/LowerBound.lean`, F-031). Lean checks each step, so what is left to check by eye is the definitions, in `lean/Taxed/Defs.lean`, and the three statements. Parts (b) to (d) are not in Lean.
+**Checked in Lean (2026-12-16).** The whole of Proposition 15 is also proved in the Lean proof assistant: Lemma 15.1 in its first form and part (a) for every b ≥ 2, with Theorem 1 as the case b = 2, and Lemma 15.2 and parts (b), (c) and (d) for every b ≥ 3 (`lean/`, F-031). Lean checks each step, so what is left to check by eye is the definitions, in `lean/Taxed/Defs.lean`, and the statements; `lean/README.md` lists them. The Lean proof follows the one below, with one simplification: in the last case of Lemma 15.2, when m is not a power of b, it splits m into any two parts that add without a carry, and neither has to be a power of b.
 
 From here on b ≥ 3.
 

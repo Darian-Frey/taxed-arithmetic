@@ -64,10 +64,10 @@ The author and any AI partner working on the project; later, anyone who wants to
 ### F-031 Lean proofs
 **Priority:** Should
 **Acceptance:**
-- `lean/` builds with `lake build` and proves Lemma 15.1, Proposition 15(a) (both for every base b ≥ 2) and Theorem 1, with no gaps and only Lean's standard axioms
-- `python3 tools/lean_check.py` checks that, compares Lean's taxed addition with `taxed.py`, and confirms that three false statements are rejected, in about 3 s
+- `lean/` builds with `lake build` and proves Lemma 15.1 and Proposition 15(a) for every base b ≥ 2, Theorem 1, and Lemma 15.2 and Proposition 15(b) to (d) for every base b ≥ 3, with no gaps and only Lean's standard axioms
+- `python3 tools/lean_check.py` checks that, compares Lean's taxed addition with `taxed.py`, and confirms that eight false statements are rejected, in about 15 s
 **Status:** Complete (2026-12-16)
-**Notes:** C-004, C-047, AV-004. Lean 4.37.0, no Mathlib. In the full tier of `run_checks.py`, because it needs Lean. Proposition 15(b) to (d) are not included.
+**Notes:** C-004, C-047, C-048, C-049, AV-004. Lean 4.37.0, no Mathlib. In the full tier of `run_checks.py`, because it needs Lean.
 
 ### F-008 Dearest-tree exception check
 **Priority:** Should

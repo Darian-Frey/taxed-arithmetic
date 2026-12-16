@@ -455,7 +455,7 @@ Notation is defined in SPEC.md. Unless an entry says otherwise, Authors is: Shan
 
 **Falsification conditions.** A base b ≥ 3 and an n where the minimum is anything else.
 
-**Current evidence.** Found 2026-12-15 from bases 3, 5, 7, 8, 10, 12 and 27 (n ≤ 2,000), then tested unchanged on bases not used to find it, 4, 6, 9, 11, 13, 17 and 25 (n ≤ 3,000), and then on every base from 3 to 40 (n ≤ b² + 2,000; n ≤ 20,000 for 3, 5, 7 and 11). No failure. Then proved by hand for every b ≥ 3, the same day (THEOREMS.md Proposition 15(a), (b)), refereed the same day (fourteenth review). Part (a), the lower bound, is also machine-checked in Lean (2026-12-16, F-031); that it is reached, and the exceptions, are not.
+**Current evidence.** Found 2026-12-15 from bases 3, 5, 7, 8, 10, 12 and 27 (n ≤ 2,000), then tested unchanged on bases not used to find it, 4, 6, 9, 11, 13, 17 and 25 (n ≤ 3,000), and then on every base from 3 to 40 (n ≤ b² + 2,000; n ≤ 20,000 for 3, 5, 7 and 11). No failure. Then proved by hand for every b ≥ 3, the same day (THEOREMS.md Proposition 15(a), (b)), refereed the same day (fourteenth review). Also machine-checked in Lean for every b ≥ 3 (2026-12-16, F-031).
 
 **Reversal conditions.** Refuted if the falsification condition fires.
 
@@ -468,7 +468,7 @@ Notation is defined in SPEC.md. Unless an entry says otherwise, Authors is: Shan
 
 **Falsification conditions.** A base b ≥ 3 in which one of these is reached, or another number is not.
 
-**Current evidence.** The same runs as C-047, over every number up to the largest n of each run. No failure. Then proved by hand for every b ≥ 3, the same day (THEOREMS.md Proposition 15(d)), refereed the same day (fourteenth review). Whether b is prime makes no difference.
+**Current evidence.** The same runs as C-047, over every number up to the largest n of each run. No failure. Then proved by hand for every b ≥ 3, the same day (THEOREMS.md Proposition 15(d)), refereed the same day (fourteenth review). Whether b is prime makes no difference. Also machine-checked in Lean for every b ≥ 3 (2026-12-16, F-031).
 
 **Reversal conditions.** Refuted if the falsification condition fires.
 
@@ -481,7 +481,7 @@ Notation is defined in SPEC.md. Unless an entry says otherwise, Authors is: Shan
 
 **Falsification conditions.** A base b ≥ 3 where the first n with two totals is not b² − 1.
 
-**Current evidence.** The same runs as C-047. No failure. Then proved by hand for every b ≥ 3, the same day (THEOREMS.md Proposition 15(c)), refereed the same day (fourteenth review).
+**Current evidence.** The same runs as C-047. No failure. Then proved by hand for every b ≥ 3, the same day (THEOREMS.md Proposition 15(c)), refereed the same day (fourteenth review). Also machine-checked in Lean for every b ≥ 3 (2026-12-16, F-031).
 
 **Reversal conditions.** Refuted if the falsification condition fires.
 
