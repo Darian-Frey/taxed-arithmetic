@@ -5,6 +5,7 @@ Format follows [Keep a Changelog](https://keepachangelog.com). No versions relea
 ## [Unreleased]
 
 ### Added
+- 2026-12-16: the note says which results are checked in Lean (Section 8, with a pointer in Section 6); not yet refereed in that form.
 - 2026-12-16: the rest of Proposition 15 proved in Lean for every base b ≥ 3: Lemma 15.2, the minimum, the first n with two totals and the unreachable numbers (F-031). One step is simpler than on paper.
 - 2026-12-16: F-031 `lean/`: Lemma 15.1, Proposition 15(a) (every base b ≥ 2) and Theorem 1 proved in the Lean proof assistant; `tools/lean_check.py`, in the full tier of `run_checks.py`.
 - 2026-12-15: fifteenth adversarial review, of Section 6 of the note and the new proof in Section 2 (Claude Sonnet): correct; four steps lost in shortening restored, and five wording fixes.

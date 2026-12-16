@@ -28,7 +28,7 @@
 \pdfstringdefDisableCommands{\def\oplus{+}}
 \title{Taxed arithmetic: adding with a charge for every carry}
 \author{Shane Hartley, with Claude}
-\date{15 December 2026}
+\date{16 December 2026}
 
 \begin{document}
 \maketitle
@@ -576,7 +576,7 @@ Every other $x$ not divisible by $b$ is reached, by Lemma~\ref{lem:tight}, or by
 
 We have not found the operation $\tx_b$, or Theorem~\ref{thm:bases}, in the literature. The nearest question we know is that of Kaprekar's self numbers, the numbers not of the form $x$ plus the sum of the digits of $x$; see Alekseyev and Sloane~\cite{AS}.
 
-The theorem was checked by machine, against slips: the pairs used in the proof for all $x < 30{,}000$ in bases $3$ to $20$ and for larger random $x$, and, in a separate run, the sets $S_b(n)$ themselves for $3 \le b \le 40$ and $n \le b^2 + 2{,}000$. The command in Section~\ref{sec:computed} repeats the first of these, and the second only for $b \le 12$ and $n \le b^2 + 60$.
+The theorem was checked by machine, against slips: the pairs used in the proof for all $x < 30{,}000$ in bases $3$ to $20$ and for larger random $x$, and, in a separate run, the sets $S_b(n)$ themselves for $3 \le b \le 40$ and $n \le b^2 + 2{,}000$. The command in Section~\ref{sec:computed} repeats the first of these, and the second only for $b \le 12$ and $n \le b^2 + 60$. The proof itself, for all $b \ge 3$, has been checked in the Lean proof assistant; see Section~\ref{sec:computed}.
 
 \section{Open problems}\label{sec:open}
 
@@ -632,6 +632,8 @@ Section~\ref{sec:exceptions}, table & all exceptions $n \le 100{,}000$, and ever
 
 All the checks use exact integer or rational arithmetic. The repository's THEOREMS.md gives the same results with fuller proofs, under different numbers. Theorems~\ref{thm:lower} and~\ref{thm:window} (apart from the base cases), Propositions~\ref{prop:fekete}, \ref{prop:four} and~\ref{prop:exceptions}, Lemma~\ref{lem:units} and Lemmas~\ref{lem:potential}--\ref{lem:digits}, Proposition~\ref{prop:series} and Sections~\ref{sec:spectrum} and~\ref{sec:bases} entire, are proved by hand; so is Theorem~\ref{thm:transcendental}, given the criterion of~\cite{DN}. The certificates themselves were found by linear programming (with constraint generation) and by heuristic search. Their correctness depends only on the exact checks, not on how they were found.
 
+\paragraph{Proofs checked in Lean.} Lemma~\ref{lem:units} and Theorem~\ref{thm:lower}, for every $b \ge 2$, and Lemma~\ref{lem:tight} and all of Theorem~\ref{thm:bases}, for every $b \ge 3$, are also proved in the proof assistant Lean~4~\cite{Lean}, which checks every step of a proof mechanically. The files are under \file{lean/}; they use no library beyond Lean itself, and no axioms beyond its three standard ones. A reader who trusts Lean need not follow our proofs of these results, only confirm that the definitions in \file{lean/Taxed/Defs.lean}, about 50 lines, and the statements listed in \file{lean/README.md} say what this note says. The Lean proofs, like the rest, were written by Claude. The other results of this note have not been checked in this way. With Lean installed, \texttt{python3 tools/lean\_check.py} repeats the check; the command above does not include it.
+
 The reviewers' programs, under \file{review/}, were written separately, from the statements alone, and share no code with the rest. They count carries column by column, where the main tools use F3. The data $S(n)$ for $n \le 100{,}000$ come from an exhaustive computation by the author's code (a Rust program, checked against the Python reference and a brute-force search). The repository holds them for $n \le 30{,}000$; the rest take about eight minutes to regenerate. A second program, \file{review/recompute.c}, reads none of these data, builds its carries from column-by-column addition and searches in a different way. It agrees on every $S(n)$ with $n \le 100{,}000$. Unlike the rest of \file{review/}, it was not written by a reviewer. The reviewers' own code has computed $S(n)$ for $n \le 700$. Nothing in the proofs depends on the data beyond $n = 64$.
 
 \begin{thebibliography}{9}
@@ -640,6 +642,7 @@ The reviewers' programs, under \file{review/}, were written separately, from the
 \bibitem{CW} B.~Cs\'ak\'any and T.~Waldhauser, Associative spectra of binary operations, \emph{Mult.-Valued Log.} 5 (2000) 175--200.
 \bibitem{DN} D.~Duverney and K.~Nishioka, An inductive method for proving the transcendence of certain series, \emph{Acta Arith.} 110 (2003) 305--330.
 \bibitem{HL23} J.~Huang and E.~Lehtonen, The associative-commutative spectrum of a binary operation, \emph{Discrete Math.} 346(10) (2023) 113535, arXiv:2202.11826.
+\bibitem{Lean} L.~de Moura and S.~Ullrich, The Lean 4 theorem prover and programming language, in \emph{Automated Deduction -- CADE 28}, Lecture Notes in Comput. Sci. 12699, Springer (2021) 625--635.
 \end{thebibliography}
 
 \section*{Acknowledgements}
