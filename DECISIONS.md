@@ -357,6 +357,6 @@ No Tier 1 document is exempted.
 **Consequences.**
 - The front page states results, so it must be kept in step with THEOREMS.md and the note, as the README is.
 - If `results.csv` changes, rerun `tools/calculator_data.py`; the checker fails until then.
-- Switching on GitHub Pages makes the site public and is a separate step, taken by the author. Linking it from the note is another.
+- Switching on GitHub Pages makes the site public and was a separate step, approved by the author; done 2026-12-20, at https://darian-frey.github.io/taxed-arithmetic/. Linking it from the note is another, still open.
 
 **Reversal conditions.** GitHub Pages becoming unsuitable (the files work from any static host), or the live computation proving too slow on readers' machines (lower the limits).

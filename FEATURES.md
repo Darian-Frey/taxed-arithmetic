@@ -267,7 +267,7 @@ The author and any AI partner working on the project; later, anyone who wants to
 - A base selector for every part; no external libraries or tracking; everything calculated in the browser
 - `python3 tools/calculator_check.py` runs `docs/core.js` under Node and agrees with `taxed.py` and `data/results.csv`: additions to 10^60 in bases 2 to 16, bracketed sums, S(n) to n = 150, every bracketing for n ≤ 36 in bases 2 to 6, the fewest ones to 3,000 and the unreachable numbers; in about 3 s
 **Status:** Complete (2026-12-20)
-**Notes:** D-017. `docs/index.html` (front page) and `docs/calculator.html`, with `core.js` (the arithmetic), `app.js` (the drawing) and `style.css`. Live to n = 150 in base 2, 300 in base 3, 400 above; in base 2 to n = 30,000 from `docs/sets-base2.txt` (`tools/calculator_data.py`), without bracketings. In the quick tier of `run_checks.py`; without Node it reports a skip. Not yet public: GitHub Pages is not switched on.
+**Notes:** D-017. `docs/index.html` (front page) and `docs/calculator.html`, with `core.js` (the arithmetic), `app.js` (the drawing) and `style.css`. Live to n = 150 in base 2, 300 in base 3, 400 above; in base 2 to n = 30,000 from `docs/sets-base2.txt` (`tools/calculator_data.py`), without bracketings. In the quick tier of `run_checks.py`; without Node it reports a skip. Public on GitHub Pages since 2026-12-20: https://darian-frey.github.io/taxed-arithmetic/
 
 ### F-013 Tax rate for real numbers
 **Priority:** Could

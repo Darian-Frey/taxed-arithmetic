@@ -5,6 +5,8 @@
 
 # Taxed Arithmetic
 
+**[Try the calculator](https://darian-frey.github.io/taxed-arithmetic/calculator.html)** · [the web site](https://darian-frey.github.io/taxed-arithmetic/), with what is proved in plain terms · [the note](note/taxed.pdf) (PDF)
+
 A non-associative arithmetic in which every binary carry adds 1 to the sum:
 
     a ⊕ b = a + b + (number of carries when adding a and b in binary)
@@ -81,7 +83,7 @@ tools/             Python scripts
   calculator_data.py writes docs/sets-base2.txt from data/results.csv, for the calculator
   calculator_check.py  checks the calculator's arithmetic (docs/core.js, under Node) against taxed.py
 taxed-rs/          fast core in Rust: same output as tools/taxed.py, two algorithms; also cutgen, the case checker for potential_cut.py
-docs/              the web site (F-012): index.html (front page), calculator.html; all in the browser, no libraries
+docs/              the web site (F-012), live at https://darian-frey.github.io/taxed-arithmetic/: index.html (front page), calculator.html; all in the browser, no libraries
 lean/              machine-checked proofs of Theorem 1 and Proposition 15, in the Lean proof assistant; see lean/README.md
 review/            independent code written by the reviewer; shares nothing with the other code
 data/
@@ -96,6 +98,7 @@ data/
 
 ## Documentation
 
+- [Web site and calculator](https://darian-frey.github.io/taxed-arithmetic/): the results in plain terms, and a calculator that runs in the browser
 - [Claims](CLAIMS.md): every assertion, with status and falsification conditions
 - [Theorems](THEOREMS.md): the proofs
 - [Roadmap](ROADMAP.md): phased plan
