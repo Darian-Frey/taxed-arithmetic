@@ -248,6 +248,8 @@ print(f"self-test: {len(MUST_FAIL) + 1} planted errors caught, {len(MUST_PASS)} 
 # ---------- documents and script output ----------
 texts = {p.name: normalise(p.read_text()) for p in sorted(ROOT.glob("*.md"))}
 texts["note/taxed.tex"] = normalise((ROOT / "note/taxed.tex").read_text(), tex=True)
+for p in sorted((ROOT / "docs").glob("*.html")):           # the web pages (F-012), tags removed
+    texts[f"docs/{p.name}"] = normalise(re.sub(r"<[^>]+>", " ", p.read_text()).replace("&lt;", "<"))
 for f in SCRIPTS:
     r = subprocess.run([sys.executable, str(ROOT / "tools" / f)], capture_output=True, text=True, cwd=ROOT)
     if r.returncode:

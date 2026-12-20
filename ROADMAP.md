@@ -2,8 +2,8 @@
 
 > **Status:** Active
 > **Provenance:** Shane Hartley with Claude; invented in conversation 2026-11-30; extended 2026-12-02; restructured 2026-12-03 when the claims register moved to CLAIMS.md (D-010)
-> **Last reviewed:** 2026-12-16
-> **Why this status:** Phase 1 complete and Phase 0 nearly so; Phase 2 has its main result (3.3352798 ≤ λ < 3.33914) and its remaining questions are hard; Phase 3 has its two hardest items proved; Phase 4 is under way with the other bases (D-016); the short note of Phase 5 is written and refereed
+> **Last reviewed:** 2026-12-20
+> **Why this status:** Phase 1 complete and Phase 0 nearly so; Phase 2 has its main result (3.3352798 ≤ λ < 3.33914) and its remaining questions are hard; Phase 3 has its two hardest items proved; Phase 4 is under way with the other bases (D-016); the short note and the calculator of Phase 5 are done
 
 ## 1. What it is
 
@@ -38,7 +38,7 @@ In brief, as of 2026-12-16 (55 claims: 36 Supported, 9 Proposed, 10 Refuted):
 | 2 The hard sequence | Main result done | Narrowing λ, C-027, C-045, tree shapes, bracketings per value |
 | 3 Structure | Hardest items done | Other number sets, more prime tests, π, size of the non-associativity, compounding, other generators |
 | 4 Variations | Started | Review of Section 6.2 of the note, then the other variations |
-| 5 Uses and write-up | Note done | A human reader, OEIS submissions, calculator, hardware and floating-point comparisons |
+| 5 Uses and write-up | Note and calculator done | A human reader, OEIS submissions, publishing the calculator, hardware and floating-point comparisons |
 
 ## 3. Phases
 
@@ -151,11 +151,11 @@ Each of these changes one rule. They waited for Phase 1, so that there is someth
 
 ### Phase 5 — Uses and write-up
 **Status:** In progress
-**Features delivered:** F-023 (the short note); F-012 not started
+**Features delivered:** F-023 (the short note); F-012 (the calculator, 2026-12-20)
 
 - Test the cost-model reading: does the cheapest bracketing say anything true about the cheapest order in which to add numbers in hardware?
 - Compare with floating-point summation order as another commutative, non-associative system.
-- **Calculator.** Added 2026-12-02. An interactive tool for trying the system by hand. It does not depend on any open question, so it can be built at any time.
+- ~~**Calculator.**~~ Done 2026-12-20: a static site in `docs/`, a front page and the calculator (F-012, D-017). Not yet public: switching on GitHub Pages, and a link from the note, are for the author. As planned: Added 2026-12-02. An interactive tool for trying the system by hand. It does not depend on any open question, so it can be built at any time.
   - Core: enter a and b, get a ⊕ b, with the binary column working shown and each carry marked, as in the worked examples.
   - Expressions with brackets, such as (1 ⊕ 2) ⊕ 3 against 1 ⊕ (2 ⊕ 3), evaluated step by step.
   - Sums of n ones: list every reachable total for a chosen n, and show a bracketing that produces a chosen total.
@@ -182,13 +182,15 @@ Updated 2026-12-16.
 
 1. **More proofs in Lean, if wanted.** All of Proposition 15 is done (F-031). Candidates: Theorem 2 with Corollaries 3 and 4, the base 2 counterpart, whose base cases are computed; Proposition 14; λ ≤ 4 (Proposition 7). Left out for now: the computer-assisted bounds on λ, and the transcendence result (Proposition 13(e)), which rests on a published theorem.
 2. **Review Section 6.2 of the note** (Proposition 17).
-3. **By hand, by the author.** Put `note/taxed.pdf` in front of a person for review (AV-004; all eighteen reviews so far are by Claude models); read Etherington on commutative non-associative arithmetic; compare OEIS A010062 and A233271 with the chain; submit the max, chain and size sequences to the OEIS (automated searches and submissions are blocked).
+3. **By hand, by the author.** Switch on GitHub Pages for `docs/` to make the calculator public, and decide whether the note links to it; Put `note/taxed.pdf` in front of a person for review (AV-004; all eighteen reviews so far are by Claude models); read Etherington on commutative non-associative arithmetic; compare OEIS A010062 and A233271 with the chain; submit the max, chain and size sequences to the OEIS (automated searches and submissions are blocked).
 
 After these: other Phase 4 variations, or the rest of Phase 3; ask first (D-016).
 
 Left open in Phase 2: narrowing λ, which needs a new kind of argument (THEOREMS.md Proposition 10, "What did not help"); a proof of C-045; holes near the top (C-027); the shapes of the dearest trees; the count of bracketings per value.
 
 Finished actions, newest first:
+
+- 2026-12-20: the calculator, a static web site in `docs/` with a front page (F-012, D-017); checked against `taxed.py` by `tools/calculator_check.py`.
 
 - 2026-12-16: base 3: the limit is below 2, between 1.97357 and 1.97405 (Proposition 17, C-053, C-055; eighteenth review).
 - 2026-12-16: the dearest totals in other bases: the limit is exactly (b − 1)/(b − 2) for b ≥ 4, and the chain fails in every base (Proposition 16, C-051, C-052; sixteenth review), and in the note as Section 6.1 (seventeenth review).

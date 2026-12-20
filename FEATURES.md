@@ -10,7 +10,7 @@ The author and any AI partner working on the project; later, anyone who wants to
 
 - A general computer-algebra system or arbitrary-precision library.
 - Performance work beyond what is needed to reach the n the claims require.
-- Any hosted service. The calculator (F-012), if built, is a static page.
+- Any hosted service. The calculator (F-012) is a static site in `docs/` (D-017).
 
 ## Features
 
@@ -264,8 +264,10 @@ The author and any AI partner working on the project; later, anyone who wants to
 - Evaluates a ⊕ b showing the binary column working with carries marked
 - Evaluates bracketed expressions step by step
 - Lists S(n) and a bracketing for a chosen total; reverse lookup for a target number
-**Status:** Not started
-**Notes:** ROADMAP Phase 5. Platform undecided.
+- A base selector for every part; no external libraries or tracking; everything calculated in the browser
+- `python3 tools/calculator_check.py` runs `docs/core.js` under Node and agrees with `taxed.py` and `data/results.csv`: additions to 10^60 in bases 2 to 16, bracketed sums, S(n) to n = 150, every bracketing for n ≤ 36 in bases 2 to 6, the fewest ones to 3,000 and the unreachable numbers; in about 3 s
+**Status:** Complete (2026-12-20)
+**Notes:** D-017. `docs/index.html` (front page) and `docs/calculator.html`, with `core.js` (the arithmetic), `app.js` (the drawing) and `style.css`. Live to n = 150 in base 2, 300 in base 3, 400 above; in base 2 to n = 30,000 from `docs/sets-base2.txt` (`tools/calculator_data.py`), without bracketings. In the quick tier of `run_checks.py`; without Node it reports a skip. Not yet public: GitHub Pages is not switched on.
 
 ### F-013 Tax rate for real numbers
 **Priority:** Could

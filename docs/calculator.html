@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Taxed arithmetic: the calculator</title>
+<meta name="description" content="Add numbers with a charge for every carry, bracket sums of ones every way, and find the fewest ones that make a number.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top">
+  <div class="wrap h-in">
+    <a class="nm" href="index.html"><span class="logo" aria-hidden="true"></span>Taxed Arithmetic</a>
+    <nav aria-label="Main">
+      <a href="index.html#research">Research</a>
+      <a href="calculator.html" aria-current="page">Calculator</a>
+      <a href="index.html#questions">Questions</a>
+      <a class="btn" href="https://github.com/Darian-Frey/taxed-arithmetic">Source on GitHub</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap" style="--max: 60rem">
+
+<section class="calc-head">
+  <p class="kicker">Calculator · everything runs in your browser</p>
+  <h1>The calculator</h1>
+  <p class="lead muted">Add with the tax and watch each carry, try different brackets, list every total of
+    <span class="math">n</span> ones and build any number from as few ones as possible.</p>
+</section>
+
+<div class="console">
+
+  <div class="dial">
+    <span class="lamp" aria-hidden="true"></span>
+    <label for="base">Count carries in base</label>
+    <select id="base"></select>
+    <span class="note" id="base-note"></span>
+  </div>
+
+  <section class="module" aria-labelledby="m1">
+    <div class="plate"><span class="no">01</span><span class="ti" id="m1">The operation</span><span class="trim"></span></div>
+    <p>Add the two numbers by the column method and count the carries. Then add that count to the answer:</p>
+    <p style="text-align:center"><span class="inline-crt">a ⊕ b = a + b + (number of carries)</span></p>
+    <p>So 1 ⊕ 1 = 3: in binary 1 + 1 = 10, which makes one carry, and 2 + 1 = 3. The order of
+      <span class="math">a</span> and <span class="math">b</span> does not matter, but the brackets do.</p>
+  </section>
+
+  <section class="module" aria-labelledby="m2">
+    <div class="plate"><span class="no">02</span><span class="ti" id="m2">Add two numbers</span><span class="trim"></span></div>
+    <div class="row">
+      <input type="text" id="add-a" class="mid" value="11" aria-label="first number" inputmode="numeric">
+      <span class="op">⊕</span>
+      <input type="text" id="add-b" class="mid" value="7" aria-label="second number" inputmode="numeric">
+    </div>
+    <p class="note">Whole numbers of any size. Commas and spaces are ignored.</p>
+    <div id="add-out" class="out crt" aria-live="polite"></div>
+  </section>
+
+  <section class="module" aria-labelledby="m3">
+    <div class="plate"><span class="no">03</span><span class="ti" id="m3">Brackets</span><span class="trim"></span></div>
+    <p>Type a sum with brackets. Use ⊕ or + between numbers; both mean taxed addition here.</p>
+    <div class="row"><input type="text" id="expr" value="(1 + 2) + 3" aria-label="expression"></div>
+    <div class="row keys">
+      <button data-expr="(1 + 2) + 3">(1 + 2) + 3</button>
+      <button data-expr="1 + (2 + 3)">1 + (2 + 3)</button>
+      <button data-expr="(1 + 1) + (1 + 1)">(1 + 1) + (1 + 1)</button>
+      <button data-expr="((1 + 1) + 1) + 1">((1 + 1) + 1) + 1</button>
+    </div>
+    <div id="expr-out" class="out crt" aria-live="polite"></div>
+  </section>
+
+  <section class="module" aria-labelledby="m4">
+    <div class="plate"><span class="no">04</span><span class="ti" id="m4">Sums of <span class="math">n</span> ones</span><span class="trim"></span></div>
+    <p>Bracket <span class="math">n</span> ones in every possible way. The set of totals is called
+      <span class="math">S</span>(<span class="math">n</span>). Pick a total to see one bracketing that gives it.</p>
+    <div class="row keys">
+      <label for="ones-n"><span class="math">n</span> =</label>
+      <input type="number" id="ones-n" class="short" value="9" min="1" step="1">
+      <button id="ones-prev" aria-label="one fewer">−1</button>
+      <button id="ones-next" aria-label="one more">+1</button>
+    </div>
+    <div class="crt out">
+      <div id="ones-out" aria-live="polite"></div>
+      <div id="pick-out"></div>
+    </div>
+  </section>
+
+  <section class="module" aria-labelledby="m5">
+    <div class="plate"><span class="no">05</span><span class="ti" id="m5">Build a number</span><span class="trim"></span></div>
+    <p>The fewest ones that can be bracketed to make a given number, or a proof that no bracketing makes it.</p>
+    <div class="row"><input type="text" id="build-v" class="short" value="17" aria-label="number to build" inputmode="numeric"></div>
+    <div id="build-out" class="out crt" aria-live="polite"></div>
+  </section>
+
+  <section class="module how" aria-labelledby="m6">
+    <div class="plate"><span class="no">06</span><span class="ti" id="m6">How this works</span><span class="trim"></span></div>
+    <p>Modules 02 and 03 use exact whole numbers of any size. The sets <span class="math">S</span>(<span class="math">n</span>)
+      are built here, by trying every split of <span class="math">n</span> ones into two groups, up to the limit shown
+      for each base. In base 2, beyond that limit and up to <span class="math">n</span> = 30,000, the page reads the sets
+      from the project's own exhaustive computation and does not show a bracketing.</p>
+    <p>The numbers that can never be made are theorems, not searches: Corollary 5 of the note for base 2 and
+      Theorem 25 for other bases. The arithmetic on this page is tested against the project's own programs.</p>
+    <ul>
+      <li><a href="https://github.com/Darian-Frey/taxed-arithmetic/blob/main/note/taxed.pdf">The note</a> (PDF), with the definitions and proofs</li>
+      <li><a href="https://github.com/Darian-Frey/taxed-arithmetic/blob/main/THEOREMS.md">The theorems</a>, with every proof in full</li>
+      <li><a href="https://github.com/Darian-Frey/taxed-arithmetic">The repository</a>: programs, data and the referees' checks</li>
+    </ul>
+  </section>
+
+</div>
+</main>
+
+<footer class="tone-ink">
+  <div class="fs wrap in">
+    <div>
+      <p class="nm">Taxed Arithmetic</p>
+      <p class="muted">Open research. Code under the MIT licence; text and data under CC BY 4.0.</p>
+      <p class="muted">2026</p>
+    </div>
+    <nav aria-label="Footer">
+      <a href="index.html#research">Research</a>
+      <a href="calculator.html">Calculator</a>
+      <a href="https://github.com/Darian-Frey/taxed-arithmetic/blob/main/note/taxed.pdf">The note</a>
+      <a href="https://github.com/Darian-Frey/taxed-arithmetic">GitHub repository</a>
+    </nav>
+  </div>
+</footer>
+
+<script src="core.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

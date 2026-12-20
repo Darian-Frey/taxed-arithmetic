@@ -334,3 +334,29 @@ No Tier 1 document is exempted.
 - Other Phase 4 variations still need asking about first.
 
 **Reversal conditions.** A new idea for λ or C-045, or base-p results that turn out to repeat base 2 with nothing new.
+
+### D-017 The calculator is a static web site in `docs/`, for readers of the note
+**Decided:** 2026-12-20
+**Recorded:** 2026-12-20
+**Status:** Accepted
+**Related:** F-012, F-023, ROADMAP Phase 5, AV-002, AV-012
+
+**Context.** ROADMAP Phase 5 has listed a calculator since 2026-12-02, with the platform undecided. The author chose its readers (readers of the note) and its form (a GitHub page) on 2026-12-20, and then asked for a front page in the layout of an example page, with a cassette-futurism theme.
+
+**Options.**
+- **A. A command-line tool.** Rejected: readers of the note would have to install Python.
+- **B. A desktop or phone app.** Rejected: hard to share, and more to maintain.
+- **C. A static site served by GitHub Pages from `docs/` on main.** Chosen: one link, nothing to install, no server.
+
+**Decision.** Option C. A front page (`docs/index.html`: what the operation is, what is proved, questions) and the calculator (`docs/calculator.html`). Rules:
+- No external libraries, fonts or tracking, and no build step. Everything is calculated in the browser, by `docs/core.js`.
+- S(n) is built live up to n = 150 in base 2, 300 in base 3 and 400 in higher bases. In base 2, up to n = 30,000, the page reads `docs/sets-base2.txt`, made from `data/results.csv` by `tools/calculator_data.py`, and shows no bracketing there.
+- The unreachable numbers are shown as the theorems they are, not as search results.
+- `tools/calculator_check.py`, in the quick tier, runs `core.js` under Node against `taxed.py` and `results.csv`, including the same bracketing as `taxed.py show`. The pages are in `tools/check_bounds.py` (AV-012).
+
+**Consequences.**
+- The front page states results, so it must be kept in step with THEOREMS.md and the note, as the README is.
+- If `results.csv` changes, rerun `tools/calculator_data.py`; the checker fails until then.
+- Switching on GitHub Pages makes the site public and is a separate step, taken by the author. Linking it from the note is another.
+
+**Reversal conditions.** GitHub Pages becoming unsuitable (the files work from any static host), or the live computation proving too slow on readers' machines (lower the limits).

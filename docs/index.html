@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Taxed arithmetic: adding with a charge for every carry</title>
+<meta name="description" content="A new operation on the whole numbers, a + b plus one for every carry, written up as open research, with a calculator.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top">
+  <div class="wrap h-in">
+    <a class="nm" href="#top"><span class="logo" aria-hidden="true"></span>Taxed Arithmetic</a>
+    <nav aria-label="Main">
+      <a href="#research">Research</a>
+      <a href="calculator.html">Calculator</a>
+      <a href="#questions">Questions</a>
+      <a class="btn" href="https://github.com/Darian-Frey/taxed-arithmetic">Source on GitHub</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+
+<section class="sec hero" style="--section: clamp(4rem, 9vw, 8rem)">
+  <div class="wrap layout">
+    <div class="copy">
+      <p class="kicker">Open research · whole numbers · carries</p>
+      <h1>Taxed<span>Arithmetic</span></h1>
+      <p class="lead muted">Ordinary addition with one change: every carry costs one. That small charge makes brackets
+        matter, and it raises questions with surprising answers. Read how it works, then try it on your own numbers.</p>
+      <a class="btn hot" href="#research">Read the research</a>
+      <a class="btn" href="calculator.html">Open the calculator</a>
+      <div class="crt demo" aria-label="Example: 1 taxed-plus 1 is 3">
+        <div><span class="dim">&gt;</span> 1 ⊕ 1</div>
+        <div><span class="dim">&nbsp;&nbsp;binary&nbsp;&nbsp;</span>1 + 1 = 10</div>
+        <div><span class="dim">&nbsp;&nbsp;carries&nbsp;</span><span class="tax">1</span></div>
+        <div><span class="dim">&nbsp;&nbsp;result&nbsp;&nbsp;</span>2 + <span class="tax">1</span> = 3</div>
+        <div><span class="dim">&gt;</span> <span class="cursor"></span></div>
+      </div>
+      <div class="stripes" aria-hidden="true"></div>
+    </div>
+    <aside>
+      <h2>Where to start</h2>
+      <ul>
+        <li>
+          <h3>Read the research</h3>
+          <p class="muted">The operation, what is known about it and how it was proved, in plain terms below.</p>
+          <a href="#research">Go to the research</a>
+        </li>
+        <li>
+          <h3>Read the note</h3>
+          <p class="muted">The full write-up, with every definition and proof: about twenty pages.</p>
+          <a href="https://github.com/Darian-Frey/taxed-arithmetic/blob/main/note/taxed.pdf">Open the note (PDF)</a>
+        </li>
+        <li>
+          <h3>Try the calculator</h3>
+          <p class="muted">Add numbers with the tax, see each carry, and bracket sums of ones every possible way.</p>
+          <a href="calculator.html">Open the calculator</a>
+        </li>
+        <li>
+          <h3>Read the source</h3>
+          <p class="muted">Programs, data, the machine-checked proofs and the referees' checks.</p>
+          <a href="https://github.com/Darian-Frey/taxed-arithmetic">View the repository on GitHub</a>
+        </li>
+      </ul>
+    </aside>
+  </div>
+</section>
+
+<div class="tone-surface" id="research" style="--max: 64rem">
+<section class="sec story">
+  <div class="wrap grid">
+    <p class="kicker">The research</p>
+    <h2>Adding with a charge for every carry</h2>
+    <div class="body">
+      <p>Add two numbers in binary, the way you add in columns at school, and count how many times you carry.
+        Then add that count to the answer. That is the whole definition:</p>
+      <p style="text-align:center"><span class="inline-crt">a ⊕ b = a + b + (number of carries)</span></p>
+      <p>So <span class="inline-crt">1 ⊕ 1 = 3</span>: in binary 1 + 1 = 10, which needs one carry, and 2 + 1 = 3.
+        The carries are a tax on the sum.</p>
+
+      <h3>The brackets matter</h3>
+      <p>Swapping the two numbers never changes the answer, but moving the brackets usually does:
+        <span class="inline-crt">(1 ⊕ 2) ⊕ 3 = 8</span>, while <span class="inline-crt">1 ⊕ (2 ⊕ 3) = 7</span>.
+        So a sum of many ones has many values, one for each way of bracketing it. Write <span class="math">S</span>(<span class="math">n</span>)
+        for the set of totals of <span class="math">n</span> ones. The project asks which numbers these sets contain.
+        The total is never less than 2<span class="math">n</span> − 1, and for large <span class="math">n</span> the dearest bracketing gives between 3.33 and 3.34 times <span class="math">n</span>.</p>
+
+      <h3>What has been proved</h3>
+      <ul class="facts">
+        <li data-n="01">Every total of <span class="math">n</span> ones is at least 2<span class="math">n</span> − 1, and the sets have no gaps near the bottom: from <span class="math">n</span> = 9 on, every number from 2<span class="math">n</span> − 1 to 2<span class="math">n</span> + 5 is a total.</li>
+        <li data-n="02">Exactly five positive whole numbers can never be made by bracketing ones: 2, 4, 5, 10 and 12.</li>
+        <li data-n="03">The greatest total divided by <span class="math">n</span> tends to a limit λ, with 3.3352798 ≤ λ ≤ 384/115 &lt; 3.33914. This refuted an earlier guess that λ = 10/3.</li>
+        <li data-n="04">Two bracketings of <span class="math">x</span>₁ ⊕ <span class="math">x</span>₂ ⊕ … ⊕ <span class="math">x</span><sub><span class="math">n</span></sub> give different answers for some choice of the numbers, unless they differ only by swapping the two sides of a ⊕. So the operation is as far from associative as it can be.</li>
+        <li data-n="05">The chain 1, 1 ⊕ 1, (1 ⊕ 1) ⊕ 1, …, which adds one more 1 each time, hits a share of all whole numbers that lies within 2.33 × 10⁻¹⁰ of 86/255 without being equal to it. That share is transcendental.</li>
+        <li data-n="06">With carries counted in any base <span class="math">b</span> ≥ 3, the numbers that are never made are <span class="math">b</span>, 2<span class="math">b</span>, …, <span class="math">b</span>² and <span class="math">b</span>² + 1. For <span class="math">b</span> ≥ 4 the dearest ratio tends to exactly (<span class="math">b</span> − 1)/(<span class="math">b</span> − 2); in base 3 it lies between 1.97357 and 1.97405.</li>
+      </ul>
+
+      <h3>How it was done</h3>
+      <p>Most of the proofs are by hand. Where a step is computer-assisted, as for the bounds on λ, the base cases of the
+        window and the chain densities, the certificate and the program that checks it are in the repository.
+        The lower bound and the results for other bases have also been checked by machine in the Lean proof assistant.
+        The sets <span class="math">S</span>(<span class="math">n</span>) were computed exhaustively up to <span class="math">n</span> = 100,000 and confirmed by a second, separately written program.</p>
+      <p>The work was carried out with Claude, an AI model made by Anthropic, under the author's direction, and each
+        result was refereed by separate instances of Claude. No human mathematician has yet checked the proofs, so
+        corrections are welcome.</p>
+    </div>
+    <blockquote>What happens to addition when every carry costs one?
+      <small>The question behind the project, which began on 30 November 2026.</small></blockquote>
+  </div>
+</section>
+</div>
+
+<div class="tone-accent">
+<section class="sec band" style="--section: clamp(2.5rem, 5vw, 3.5rem)">
+  <div class="wrap in">
+    <p>Try taxed arithmetic on your own numbers.</p>
+    <a class="btn" href="calculator.html">Open the calculator</a>
+  </div>
+</section>
+</div>
+
+<div id="questions" style="--max: 64rem">
+<section class="sec faq">
+  <div class="wrap grid">
+    <div>
+      <p class="kicker">Questions</p>
+      <h2>Questions</h2>
+    </div>
+    <div>
+      <details open>
+        <summary>Does taxed arithmetic replace ordinary arithmetic?</summary>
+        <p class="muted">No. It is one new operation, studied for its own sake: what it does to familiar laws, and
+          which numbers it can and cannot make.</p>
+      </details>
+      <details>
+        <summary>Why binary?</summary>
+        <p class="muted">Carries depend on the base you write numbers in. Binary is the simplest case and the one most
+          of the results are about; the note also treats every other base, and the calculator lets you switch.</p>
+      </details>
+      <details>
+        <summary>Are the results proved, or only tested?</summary>
+        <p class="muted">The statements above are proved. Patterns seen only in the data are kept separately, in the
+          repository's list of claims, until they are proved or refuted.</p>
+      </details>
+      <details>
+        <summary>Is anything I type sent anywhere?</summary>
+        <p class="muted">No. The calculator works entirely in your browser. There is no tracking and nothing is loaded
+          from other sites.</p>
+      </details>
+      <details>
+        <summary>Where can I see the code behind the calculator?</summary>
+        <p class="muted">Everything is in the <a href="https://github.com/Darian-Frey/taxed-arithmetic">GitHub repository</a>,
+          including the calculator, the note and a test that checks the calculator against the project's own programs.</p>
+      </details>
+      <details>
+        <summary>Can I suggest a correction or a new result?</summary>
+        <p class="muted">Yes. Open an <a href="https://github.com/Darian-Frey/taxed-arithmetic/issues">issue on GitHub</a>
+          with your working, and it will be read and discussed there.</p>
+      </details>
+    </div>
+  </div>
+</section>
+</div>
+
+</main>
+
+<footer class="tone-ink">
+  <div class="fs wrap in">
+    <div>
+      <p class="nm">Taxed Arithmetic</p>
+      <p class="muted">Open research. Code under the MIT licence; text and data under CC BY 4.0.</p>
+      <p class="muted">2026</p>
+    </div>
+    <nav aria-label="Footer">
+      <a href="#research">Research</a>
+      <a href="calculator.html">Calculator</a>
+      <a href="https://github.com/Darian-Frey/taxed-arithmetic/blob/main/note/taxed.pdf">The note</a>
+      <a href="https://github.com/Darian-Frey/taxed-arithmetic">GitHub repository</a>
+    </nav>
+  </div>
+</footer>
+</body>
+</html>

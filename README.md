@@ -1,6 +1,6 @@
 > **Status:** Active
 > **Provenance:** Shane Hartley (direction, review, repository); Claude (definitions, proofs, code and documents, from 2026-11-30); Claude subagent (adversarial review of THEOREMS.md, 2026-12-02)
-> **Last reviewed:** 2026-12-16
+> **Last reviewed:** 2026-12-20
 > **Why this status:** Definition fixed, main theorems proved and refereed by AI reviewers only (Theorem 1 and Proposition 15 also checked in Lean), every S(n) computed to n = 100,000 by two programs. Phase 2 (the dearest totals) has its main result; Phase 4 (other bases) is under way.
 
 # Taxed Arithmetic
@@ -43,6 +43,7 @@ python3 tools/primes_test.py        # first prime-distribution tests
 python3 tools/chain.py 1e9          # chain density and odd fraction up to 10^9
 python3 tools/complexity.py         # fewest 1s for each number; needs data/witnesses.csv
 python3 review/brute.py             # the reviewer's independent brute force
+(cd docs && python3 -m http.server 8000)   # the calculator and front page, at http://localhost:8000
 ```
 
 `python3 tools/taxed.py N` is the original, slower Python version of the core: same output, 11 minutes for N = 1,000. Any run of either core with a smaller N than before shortens `data/results.csv`.
@@ -77,7 +78,10 @@ tools/             Python scripts
   chain_density.py   the exact chain densities (Proposition 11), which refute 86/255
   complexity.py      taxed complexity: fewest 1s for each m
   primes_test.py     chain and pair tests against the primes
+  calculator_data.py writes docs/sets-base2.txt from data/results.csv, for the calculator
+  calculator_check.py  checks the calculator's arithmetic (docs/core.js, under Node) against taxed.py
 taxed-rs/          fast core in Rust: same output as tools/taxed.py, two algorithms; also cutgen, the case checker for potential_cut.py
+docs/              the web site (F-012): index.html (front page), calculator.html; all in the browser, no libraries
 lean/              machine-checked proofs of Theorem 1 and Proposition 15, in the Lean proof assistant; see lean/README.md
 review/            independent code written by the reviewer; shares nothing with the other code
 data/

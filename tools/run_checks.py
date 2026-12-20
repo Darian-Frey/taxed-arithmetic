@@ -38,6 +38,7 @@ CHECKS = [
     ("tools/dearest.py", r"just below the other maximum: confirmed", "quick", False),
     ("tools/check_bounds.py", r"all quoted bounds safe", "quick", False),
     ("tools/chain_series.py", r"confirmed for L < 1200", "quick", False),
+    ("tools/calculator_check.py", r"calculator: (confirmed|skipped, Node not found)", "quick", False),
     ("tools/spectrum.py", r"\(2n - 3\)!! for n <= 8: confirmed", "quick", False),
     ("review/brute.py", None, "quick", False),
     ("review/check_prop5.py", r"3\.33490 <= best: True", "quick", False),
