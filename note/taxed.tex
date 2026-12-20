@@ -804,6 +804,10 @@ All the checks use exact integer or rational arithmetic. The repository's THEORE
 
 The reviewers' programs, under \file{review/}, were written separately, from the statements alone, and share no code with the rest. They count carries column by column, where the main tools use F3. The data $S(n)$ for $n \le 100{,}000$ come from an exhaustive computation by the author's code (a Rust program, checked against the Python reference and a brute-force search). The repository holds them for $n \le 30{,}000$; the rest take about eight minutes to regenerate. A second program, \file{review/recompute.c}, reads none of these data, builds its carries from column-by-column addition and searches in a different way. It agrees on every $S(n)$ with $n \le 100{,}000$. Unlike the rest of \file{review/}, it was not written by a reviewer. The reviewers' own code has computed $S(n)$ for $n \le 700$. Nothing in the proofs depends on the data beyond $n = 64$.
 
+\paragraph{A calculator.} For trying the operation by hand there is a web page,
+\begin{center}\url{https://darian-frey.github.io/taxed-arithmetic/}\end{center}
+It shows $a \tx_b c$ with the column working and each carry marked, evaluates bracketed sums step by step, lists $S_b(n)$ with a bracketing for each total when $n$ is small, and finds the fewest ones that make a given number, as far as its data reach, in any base from $2$ to $16$. It runs in the reader's browser, from the files under \file{docs/}, and \file{tools/calculator_check.py} tests its arithmetic against the main tools. Nothing in this note depends on it.
+
 \begin{thebibliography}{9}
 \bibitem{AS} M.~A. Alekseyev and N.~J.~A. Sloane, On Kaprekar's junction numbers, arXiv:2112.14365 (2022).
 \bibitem{ASSU} A.~V. Aho, Y.~Sagiv, T.~G. Szymanski and J.~D. Ullman, Inferring a tree from lowest common ancestors with an application to the optimization of relational expressions, \emph{SIAM J. Comput.} 10 (1981) 405--421.

@@ -155,7 +155,7 @@ Each of these changes one rule. They waited for Phase 1, so that there is someth
 
 - Test the cost-model reading: does the cheapest bracketing say anything true about the cheapest order in which to add numbers in hardware?
 - Compare with floating-point summation order as another commutative, non-associative system.
-- ~~**Calculator.**~~ Done 2026-12-20: a static site in `docs/`, a front page and the calculator (F-012, D-017). Public since 2026-12-20 at https://darian-frey.github.io/taxed-arithmetic/. Open: whether the note links to it. As planned: Added 2026-12-02. An interactive tool for trying the system by hand. It does not depend on any open question, so it can be built at any time.
+- ~~**Calculator.**~~ Done 2026-12-20: a static site in `docs/`, a front page and the calculator (F-012, D-017). Public since 2026-12-20 at https://darian-frey.github.io/taxed-arithmetic/. Linked from the note's Section 8 the same day. As planned: Added 2026-12-02. An interactive tool for trying the system by hand. It does not depend on any open question, so it can be built at any time.
   - Core: enter a and b, get a ⊕ b, with the binary column working shown and each carry marked, as in the worked examples.
   - Expressions with brackets, such as (1 ⊕ 2) ⊕ 3 against 1 ⊕ (2 ⊕ 3), evaluated step by step.
   - Sums of n ones: list every reachable total for a chosen n, and show a bracketing that produces a chosen total.
@@ -181,8 +181,8 @@ The canonical list of failure modes is [ATTACK_VECTORS.md](ATTACK_VECTORS.md). T
 Updated 2026-12-16.
 
 1. **More proofs in Lean, if wanted.** All of Proposition 15 is done (F-031). Candidates: Theorem 2 with Corollaries 3 and 4, the base 2 counterpart, whose base cases are computed; Proposition 14; λ ≤ 4 (Proposition 7). Left out for now: the computer-assisted bounds on λ, and the transcendence result (Proposition 13(e)), which rests on a published theorem.
-2. **Review Section 6.2 of the note** (Proposition 17).
-3. **By hand, by the author.** Decide whether the note links to the site (a change to the note, so a review after it); put `note/taxed.pdf` in front of a person for review (AV-004; all eighteen reviews so far are by Claude models); read Etherington on commutative non-associative arithmetic; compare OEIS A010062 and A233271 with the chain; submit the max, chain and size sequences to the OEIS (automated searches and submissions are blocked).
+2. **Review Section 6.2 of the note** (Proposition 17), and the new paragraph on the calculator at the end of Section 8.
+3. **By hand, by the author.** Put `note/taxed.pdf` in front of a person for review (AV-004; all eighteen reviews so far are by Claude models); read Etherington on commutative non-associative arithmetic; compare OEIS A010062 and A233271 with the chain; submit the max, chain and size sequences to the OEIS (automated searches and submissions are blocked).
 
 After these: other Phase 4 variations, or the rest of Phase 3; ask first (D-016).
 

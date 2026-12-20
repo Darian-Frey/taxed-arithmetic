@@ -5,6 +5,7 @@ Format follows [Keep a Changelog](https://keepachangelog.com). No versions relea
 ## [Unreleased]
 
 ### Added
+- 2026-12-20: the note links to the web site: a paragraph "A calculator" at the end of Section 8; not yet refereed in that form. Still 20 pages.
 - 2026-12-20: F-012, the calculator: a static web site in `docs/` (D-017), with a front page on what is proved and a calculator for a ⊕ b with the column working, bracketed sums, every total of n ones with a bracketing drawn as a tree, and the fewest ones for a number, in any base 2 to 16. Cassette-futurism theme, no external libraries or tracking. `tools/calculator_check.py` (quick tier) checks it against `taxed.py` and `results.csv`; `tools/calculator_data.py` makes its data file; `tools/check_bounds.py` now reads the pages.
 - 2026-12-20: the site is public, on GitHub Pages at https://darian-frey.github.io/taxed-arithmetic/, served from `docs/` on main; linked from the top of the README.
 - 2026-12-16: Proposition 17 added to the note as Section 6.2, "Base 3", with the table of 81 numbers; not yet refereed in that form. 20 pages.
